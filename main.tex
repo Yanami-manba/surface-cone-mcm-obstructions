@@ -1,0 +1,1550 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\C}{\mathbf C}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\depth}{\operatorname{depth}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\defic}{\operatorname{def}}
+\newcommand{\mfr}{\mathfrak m}
+\newcommand{\nfr}{\mathfrak n}
+\newcommand{\pfr}{\mathfrak p}
+\newcommand{\qfr}{\mathfrak q}
+\newcommand{\epslat}{\varepsilon_{\mathrm{lat}}}
+
+\title{Local Cohen--Macaulay Obstructions, Boundary Ulrich Bundles,\protect\\
+and Quantitative Cohomological Deficiency on Surface Cones}
+\author{Yanami-manba}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begingroup
+\renewcommand\thefootnote{}
+\footnotetext{2020 \emph{Mathematics Subject Classification}. Primary 14J60, 13C14; Secondary 14F06, 13D45.}
+\footnotetext{\emph{Key words and phrases}. Maximal Cohen--Macaulay modules, Ulrich bundles, arithmetically Cohen--Macaulay bundles, completed section rings, Harder--Narasimhan filtrations, local cohomology.}
+\endgroup
+
+\begin{abstract}
+Let $X$ be a smooth integral complex projective surface and let $H$ be an
+ample globally generated Cartier divisor on $X$. Write $h=H^2$,
+$\Theta=K_X^2-2c_2(X)$, and $\lambda=K_XH/h$. Let $R_H$ denote the
+completed local ring at the vertex of the full section ring
+$T_H=\bigoplus_{n\ge 0}H^0(X,\OO_X(nH))$, without assuming that $T_H$ is
+generated in degree one. We prove that the existence of any nonzero
+finitely generated maximal Cohen--Macaulay (MCM) $R_H$-module, with no
+grading or algebraization hypothesis, forces the sharp numerical bound
+$\Theta\le 3h$, resolving the factor-of-two gap between the graded and
+local obstructions noted by Anghel. At the boundary $\Theta=3h$, existence
+of a rank-$r$ MCM module over $R_H$ is equivalent, separately for each
+$r\ge 1$, to the existence of a rank-$r$ $H$-Ulrich vector bundle on $X$.
+The key mechanism is a fractional-part inequality for divisor lattices on
+the completed cone model, together with a rigidity theorem that requires
+the actual scheme-theoretic restriction to be torsion-free. Equality in
+this lattice bound yields adjacent line-bundle splitting and implies that
+on the wider band $0\le 3h-\Theta<24/r$, rank-$r$ local MCM existence is
+equivalent to rank-$r$ arithmetically Cohen--Macaulay (ACM) vector-bundle
+existence.
+
+For arbitrary nonzero finitely generated reflexive $R_H$-modules $M$ of
+rank $r$, we prove that whenever $\lambda<5$, the local cohomology
+deficiency $\defic(M)=\dim_{\C}H^2_{\mfr}(M)$ satisfies
+\[
+ \defic(M)\ge\max\left\{0,\left\lceil\frac{r(\Theta-3h)}{24}\right\rceil\right\},
+\]
+retaining explicit nonnegative Harder--Narasimhan, Bogomolov, and Hodge
+contributions and removing the numerical proportionality assumption
+$K_X\equiv 4H$ of Liang Chen. At the boundary $\lambda=5$, a controlled
+estimate loses at most $2r$, and restriction of scalars along Veronese
+subrings extends the effective range to higher slopes. We also exhibit
+explicit Kummer-cover examples with nonproportional canonical class, as
+well as counterexamples showing why torsion-freeness in lattice rigidity
+and the slope restriction in the two-section tail estimate cannot be
+dropped.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Recent breakthroughs in algebraic geometry and commutative algebra have
+resolved two classical problems in characteristic zero: the
+Eisenbud--Schreyer--Weyman problem on the existence of Ulrich bundles and
+Hochster's small (maximal) Cohen--Macaulay (MCM) module conjecture over
+complete local domains. On a smooth integral complex projective surface
+$X$ polarized by an ample globally generated Cartier divisor $H$, define
+\begin{gather}
+ T_H=\bigoplus_{n\ge 0}H^0(X,\OO_X(nH)),\qquad
+ \mfr_T=(T_H)_{>0},\qquad
+ R_H=\widehat{(T_H)_{\mfr_T}},\qquad
+ \mfr=\mfr_T R_H,                                                        \label{eq:ring}\\
+ h=H^2,\qquad k=K_XH,\qquad \lambda=\frac{k}{h},\qquad
+ \Theta=K_X^2-2c_2(X),\qquad \delta=\frac{\Theta-3h}{24}.                \label{eq:numbers}
+\end{gather}
+Notice that $\Theta=3\sigma(X)$, where $\sigma(X)=\frac{1}{3}(K_X^2-2c_2(X))$
+is the signature of $X$. By Anghel \cite[Theorem~1.1]{AnghelACM}, the
+existence of an arithmetically Cohen--Macaulay (ACM) vector bundle on
+$(X,H)$---equivalently, of a nonzero finitely generated graded MCM module
+over $T_H$---forces $\Theta\le 3h$ (that is, $\sigma(X)\le H^2$). By
+contrast, the arbitrary-local obstruction over the completed vertex ring
+$R_H$ established in the September~2026 OpenAI manuscript \cite{OpenAI}
+(as reviewed in \cite[\S\S 8, 10]{AnghelSurvey}) yields the weaker bound
+$\Theta\le 6h$ (that is, $\sigma(X)\le 2H^2$). In his survey
+\cite[\S 12(1), p.~23]{AnghelSurvey}, Anghel explicitly asks whether the
+sharp bound $\Theta\le 3h$ persists for arbitrary, not necessarily graded,
+finitely generated MCM modules over $R_H$, noting that this reduces to
+establishing Euler nonnegativity for the restriction of a punctured-trivial
+lattice along the exceptional plane.
+
+Independently, Liang Chen \cite{Chen} introduced a local-cohomology
+obstruction for reflexive $R_H$-modules under the subcanonical numerical
+hypothesis $K_X\equiv 4H$, obtaining a linear deficiency bound of the form
+$\dim_{\C}H^2_{\mfr}(M)\ge (\frac{15}{8}h-\chi(\OO_X))\rk(M)$ via
+elementary transforms, a two-section Koszul estimate, and a persistence
+argument.
+
+The distinction relevant to both developments is between graded MCM
+modules (or vector bundles on $X$) and arbitrary finitely generated
+modules over the completed vertex ring $R_H$, where neither a grading nor
+algebraizability is available. Table~\ref{tab:comparison} summarizes the
+scope of existing results and the theorems proved in this paper.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.23\textwidth}p{0.20\textwidth}p{0.19\textwidth}p{0.14\textwidth}p{0.16\textwidth}@{}}
+\toprule
+Source & Module class & Numerical bound & Endpoint rank equiv. & Deficiency bound \\
+\midrule
+Anghel \cite{AnghelACM} & Graded MCM / ACM bundle & $\Theta\le 3h$ & No & None \\
+OpenAI \cite{OpenAI} (see \cite[\S\S 8, 10]{AnghelSurvey}) & Arbitrary completed local MCM & $\Theta\le 6h$ & No & None \\
+L.~Chen \cite{Chen} & Completed local reflexive, $K_X\equiv 4H$ & $\Theta\le 3h$ (when $K_X\equiv 4H$) & No & $\ge r\delta$ for $K_X\equiv 4H$ \\
+Present paper & Arbitrary completed local MCM / reflexive & $\Theta\le 3h$ (all $\lambda$) & Ulrich at $\Theta=3h$; ACM on $0\le 3h-\Theta<24/r$ & $\ge\lceil r\delta\rceil$ ($\lambda<5$); $\ge\lceil r(\delta-2)\rceil$ ($\lambda=5$); Veronese \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of obstructions and module classes over $T_H$ and $R_H$. Here $\Theta=K_X^2-2c_2(X)=3\sigma(X)$ and $\delta=(\Theta-3h)/24$.}
+\label{tab:comparison}
+\end{table}
+
+\subsection*{Conventions and statements}
+
+Throughout this paper, $X$ is a smooth integral projective surface over
+$\C$, $H$ is an ample globally generated Cartier divisor on $X$, and
+``module'' means finitely generated module. An $R_H$-module $M$ is
+\emph{maximal Cohen--Macaulay (MCM)} if $M\ne 0$ and
+$\depth_{\mfr}(M)=\dim R_H=3$. For a finitely generated reflexive
+$R_H$-module $M$, we define its cohomological deficiency by
+\[
+ \defic(M):=\dim_{\C}H^2_{\mfr}(M),
+\]
+whose finiteness is proved in Lemma~\ref{lem:length}. We reserve
+$\len_A(-)$ or $\len_{R_H}(-)$ for the usual module length; since the
+residue field is $\C$, $\defic(M)=\len_{R_H}H^2_{\mfr}(M)$.
+
+For an ample globally generated polarization $H$, a vector bundle $\cU$ on
+$X$ is called \emph{$H$-Ulrich} if $H^i(X,\cU(-H))=H^i(X,\cU(-2H))=0$ for
+all $i\ge 0$. As shown in Section~\ref{sec:endpoint}, this is equivalent
+to the triviality of $f_*\cU$ for a finite morphism $f:X\to\PP^2$ defined by
+a basepoint-free three-dimensional linear subsystem of $|H|$. A vector
+bundle $E$ on $X$ is called \emph{$H$-ACM} if $H^1(X,E(tH))=0$ for all
+$t\in\Z$. Numerical equivalence of divisors is written $\equiv$, and the
+Bogomolov discriminant of a torsion-free sheaf $G$ of rank $u\ge 1$ is
+\[
+ \Delta(G)=2u\,c_2(G)-(u-1)c_1(G)^2.
+\]
+
+\begin{theorem}[Sharp local obstruction and boundary ranks]\label{thm:sharp}
+Let $X$ be a smooth integral complex projective surface and $H$ an ample
+globally generated Cartier divisor. For every integer $r\ge 1$, the
+existence of a rank-$r$ MCM $R_H$-module implies
+\[
+ \Theta\le 3h,
+\]
+and the constant $3$ is sharp, attained by $(\PP^2,\OO_{\PP^2}(1))$.
+Moreover, when $\Theta=3h$, the following three existence statements are
+equivalent, separately for each fixed rank $r\ge 1$:
+\begin{enumerate}
+\item there exists a rank-$r$ MCM module over the completed ring $R_H$;
+\item there exists a rank-$r$ MCM module over the localized section ring
+      $(T_H)_{\mfr_T}$;
+\item there exists a rank-$r$ $H$-Ulrich vector bundle $\cU$ on $X$.
+\end{enumerate}
+Every rank-$r$ $H$-Ulrich vector bundle $\cU$ on $(X,H)$ at $\Theta=3h$
+is automatically $\mu_H$-semistable and satisfies $\Delta(\cU)=0$ and
+$c_1(\cU)/r\equiv (K_X+3H)/2$.
+\end{theorem}
+
+Theorem~\ref{thm:sharp} is a same-rank existence equivalence; it does not
+assert that an arbitrary local MCM module is itself algebraizable or
+graded. In Section~\ref{sec:endpoint} we also establish two positive-surplus
+replacement bands:
+\begin{itemize}
+\item On the band $0\le 3h-\Theta<24/r$, rank-$r$ local MCM existence is
+      equivalent to rank-$r$ $H$-ACM vector-bundle existence
+      (Corollary~\ref{cor:ACMband}).
+\item For $h\ge 2$, on the narrower band $0\le 3h-\Theta<12(h-1)/(rh)$,
+      rank-$r$ local MCM existence is equivalent to rank-$r$ $H$-Ulrich
+      existence, and the right endpoint cannot uniformly be included
+      (Corollary~\ref{cor:band}).
+\end{itemize}
+We do not claim that the constant $24$ in Corollary~\ref{cor:ACMband} is
+optimal.
+
+\begin{theorem}[Quantitative deficiency for $\lambda<5$]\label{thm:quant}
+Assume $\lambda=K_XH/h<5$. Then every nonzero finitely generated reflexive
+$R_H$-module $M$ of rank $r$ satisfies
+\begin{equation}\label{eq:quantbasic}
+ \defic(M)\ge\max\bigl\{0,\lceil r\delta\rceil\bigr\},
+ \qquad \delta=\frac{\Theta-3h}{24}.
+\end{equation}
+More precisely, on the completed cone model $p:W\to\Spec R_H$ constructed
+in Section~\ref{sec:model}, there exists a reflexive extension $\cE$ of
+$\widetilde M|_U$ whose actual torsion-free restriction $Q=\cE/\cJ\cE$ has
+Harder--Narasimhan factors $G_i$ of ranks $u_i$, weights $w_i=u_i/r$, and
+centered normalized slopes
+\[
+ a_i=\frac{c_1(G_i)H}{u_i h}-\frac{\lambda}{2}\in\bigl[-\tfrac12,\tfrac12\bigr).
+\]
+Setting
+\begin{equation}\label{eq:defectdef}
+ Z_i=\frac{c_1(G_i)}{u_i}-\frac{K_X}{2}-a_i H,
+ \qquad D_i=\frac{\Delta(G_i)}{u_i^2 h}-\frac{Z_i^2}{h}\ge 0,
+\end{equation}
+one has the exact integer lower bound
+\begin{equation}\label{eq:quantstrong}
+ \defic(M)\ge -\chi(Q)
+ =r\delta+\frac{rh}{2}\sum_i w_i\left(\frac14-a_i^2+D_i\right).
+\end{equation}
+\end{theorem}
+
+The two theorems have distinct hypotheses: Theorem~\ref{thm:sharp} requires
+no bound on $\lambda$, whereas Theorem~\ref{thm:quant} uses $\lambda<5$ to
+control the cohomological tails. At the exact slope boundary $\lambda=5$,
+Proposition~\ref{prop:boundary} proves the controlled loss bound
+$\defic(M)\ge\max\{0,\lceil r(\delta-2)\rceil\}$, and
+Corollary~\ref{cor:veronese} uses restriction of scalars along Veronese
+subrings $R_{dH}\subset R_H$ to obtain positive deficiency bounds even
+when $\lambda>5$. Neither the threshold $\lambda<5$ nor the boundary loss
+$2r$ is claimed to be sharp in general.
+
+\subsection*{Overview of the proofs and relation to earlier work}
+
+The completed cone model, finite elementary transforms along the
+exceptional surface, and variance decomposition draw on ideas from
+Xuemiao Chen and Song Sun \cite{ChenSun}, Anghel
+\cite{AnghelACM,AnghelSurvey}, OpenAI \cite{OpenAI}, and Liang Chen
+\cite{Chen}. In particular, prescribed Harder--Narasimhan windows and
+finite termination of elementary transforms already appear in
+\cite{ChenSun,Chen,AnghelSurvey}, and are not claimed as new methods here.
+
+The new ingredients of this paper are:
+\begin{enumerate}
+\item A sharp fractional-part inequality and rigidity theorem for
+      punctured-trivial divisor lattices on the completed blowup
+      $V\to\Spec\C[[x_0,x_1,x_2]]$ (Lemma~\ref{lem:lattice}), yielding
+      the exact integer Euler minimum $\min_{t\in\Z}\chi(F(t))=N\epslat(F)/2\ge 0$
+      needed for \cite[\S 12(1)]{AnghelSurvey}, together with adjacent
+      splitting at equality.
+\item The exact endpoint equivalence with $H$-Ulrich bundles at
+      $\Theta=3h$ and the ACM replacement band $0\le 3h-\Theta<24/r$,
+      requiring no degree-one generation of $T_H$ and no algebraization
+      of the local module.
+\item The extension of Liang Chen's quantitative deficiency bound from
+      $K_X\equiv 4H$ to all polarizations with $\lambda<5$ (retaining the
+      orthogonal Hodge defect $-Z_i^2/h$ in \eqref{eq:quantstrong}),
+      together with the $\lambda=5$ boundary bound, the Veronese
+      extension, and explicit counterexamples delimiting the rigidity and
+      tail mechanisms.
+\end{enumerate}
+We include self-contained proofs of all extension, local-cohomology, and
+persistence statements used in the paper so that every logical dependency
+is transparent.
+
+\section{The completed cone model and local modules}\label{sec:model}
+
+Since $H$ is ample and globally generated over the infinite field $\C$, we
+may choose three global sections $s_0,s_1,s_2\in H^0(X,\OO_X(H))$ without
+a common zero: pick $s_0\ne 0$, pick $s_1$ avoiding all divisorial
+components of $\operatorname{div}(s_0)$, and pick $s_2$ avoiding the
+resulting finite intersection $V(s_0,s_1)$. This basepoint-free
+three-dimensional linear subsystem of $|H|$ defines a morphism
+\[
+ f:X\longrightarrow D=\PP^2,\qquad f^*\OO_D(1)=\OO_X(H).
+\]
+Any positive-dimensional fiber of $f$ would contain a curve of $H$-degree
+zero, contradicting ampleness of $H$. Hence $f$ has finite fibers; being
+projective, $f$ is finite. Since $\dim X=\dim\PP^2=2$ and $X$ is integral,
+$f$ is surjective of degree $\deg f=H^2=h$. Furthermore, $X$ is smooth
+(hence Cohen--Macaulay), $D=\PP^2$ is regular, and every fiber of $f$ has
+dimension zero; by miracle flatness \cite[Theorem~23.1]{Matsumura}
+(see also \cite[Exercise~III.10.9]{Hartshorne}), $f$ is \emph{finite and
+flat}. Consequently, for any vector bundle $E$ on $X$, the pushforward
+$f_*E$ is a vector bundle on $\PP^2$ of rank $h\rk(E)$.
+
+Let $x_0,x_1,x_2$ be the images of $s_0,s_1,s_2$ in $(T_H)_1$, and set
+\[
+ S=\C[x_0,x_1,x_2]\subset T_H,\qquad
+ A=\C[[x_0,x_1,x_2]],\qquad
+ \nfr=(x_0,x_1,x_2)A.
+\]
+Because $f$ is surjective, there is no nonzero homogeneous polynomial
+relation among $s_0,s_1,s_2$, and grading rules out inhomogeneous
+relations; thus $S$ is a polynomial subring of $T_H$. By the projection
+formula, $T_H=\bigoplus_{n\ge 0}H^0(\PP^2,(f_*\OO_X)(n))$, which is a
+finitely generated graded $S$-module by Serre's finiteness theorem. If
+$T_H$ is generated over $S$ by homogeneous elements of degrees at most
+$b$, then for every $q\ge 0$,
+\[
+ (T_H)_{\ge q+b}\subseteq (x_0,x_1,x_2)^q T_H\subseteq (T_H)_{\ge q}.
+\]
+In particular, $T_H/(x_0,x_1,x_2)T_H$ is a finite-dimensional nonnegatively
+graded $\C$-algebra with degree-zero piece $\C$, so
+$\sqrt{(x_0,x_1,x_2)T_H}=\mfr_T=(T_H)_{>0}$. Thus the $\mfr_T$-adic
+completion of $(T_H)_{\mfr_T}$, the $(x_0,x_1,x_2)$-adic completion of
+$T_H$, and the degree completion coincide:
+\begin{equation}\label{eq:completion}
+ R_H\simeq T_H\otimes_S A\simeq\prod_{n\ge 0}(T_H)_n.
+\end{equation}
+Since $X$ is integral, $T_H$ is a domain; inspecting the lowest nonzero
+homogeneous terms in a product shows that $R_H$ is a complete Noetherian
+local domain (hence excellent and equidimensional). Before completion,
+$[\Frac T_H:\Frac S]=\deg f=h$ (since $T_H$ and $S$ share the same
+degree-$1$ cone parameter along $X_{s_0}$); by flatness of $S\to A$,
+$R_H$ is a finite $A$-module of generic rank $h$.
+
+Consider the line-bundle total spaces
+\[
+ V_0=\Tot\OO_D(-1)=\underline{\Spec}_D\Bigl(\bigoplus_{n\ge 0}\OO_D(n)\Bigr),
+ \qquad
+ W_0=\Tot\OO_X(-H)=\underline{\Spec}_X\Bigl(\bigoplus_{n\ge 0}\OO_X(nH)\Bigr)
+ \simeq X\times_D V_0.
+\]
+Here $V_0$ is the blowup of $\Spec S=\mathbf A^3$ at the origin. The
+canonical algebra homomorphism $T_H\to\Gamma(W_0,\OO_{W_0})$ defines a
+morphism $W_0\to\Spec T_H$ over $\Spec S$. Taking scheme-theoretic base
+change along $\Spec A\to\Spec S$ yields schemes (not merely formal schemes)
+\[
+ V=V_0\times_{\Spec S}\Spec A,\qquad
+ W=W_0\times_{\Spec S}\Spec A,
+\]
+equipped with a finite flat morphism $g:W\to V$ and a morphism
+$p:W\to\Spec R_H$ over $\Spec A$. Because $V_0\to\Spec S$ is projective
+and $W_0\to V_0$ is finite, $W\to\Spec A$ is proper. Since $\Spec R_H\to\Spec A$
+is separated, the graph of $p$ over $\Spec A$ is closed in
+$W\times_{\Spec A}\Spec R_H$, so $p:W\to\Spec R_H$ is also proper.
+
+The zero sections give closed immersions $D\hookrightarrow V$ and
+$X\hookrightarrow W$. Because $A$ is flat over $S$, the local equations of
+the zero sections remain nonzerodivisors after base change. Hence
+$D\hookrightarrow V$ and $X\hookrightarrow W$ are effective Cartier
+divisors, with ideal sheaves $\cI=\OO_V(-D)$ and $\cJ=\OO_W(-X)$
+satisfying
+\begin{equation}\label{eq:ideals}
+ \cJ=\cI\OO_W,\qquad
+ \cI|_D\simeq\OO_D(1),\qquad
+ \cJ|_X\simeq\OO_X(H),
+\end{equation}
+and the scheme-theoretic closed fibers over $\nfr$ and $\mfr$ are $D$ and
+$X$, respectively. Note that $\cJ|_X\simeq\OO_X(+H)$ is the \emph{conormal}
+bundle, and $\cJ$ is $p$-ample because it is the finite pullback of the
+relatively ample exceptional ideal sheaf $\cI$ on the blowup
+$V\to\Spec A$.
+
+Both $V$ and $W$ are regular and integral. Indeed, at any point of the
+closed fiber $X$ (resp.\ $D$), the local Cartier equation is a
+nonzerodivisor whose quotient ring is a local ring of the smooth surface
+$X$ (resp.\ $D$), hence regular; therefore the ambient local ring is
+regular. By properness over the local base $\Spec A$, the closure of any
+point of $W$ (resp.\ $V$) meets the closed fiber, so regularity passes to
+every point by localization. The irreducible components of a Noetherian
+regular scheme are pairwise disjoint; since every component meets the
+integral closed fiber, $V$ and $W$ are integral.
+
+We now identify the punctured spectrum without assuming degree-one
+generation of $T_H$. For each $i\in\{0,1,2\}$, choose $m\gg 0$ so that
+$|mH|$ is very ample; including $s_i^m$ among projective coordinates
+realizes $X_{s_i}=X\setminus V(s_i)$ as a closed subscheme of a standard
+affine chart of projective space, so $X_{s_i}$ is affine. Clearing poles
+along $V(s_i)$ gives
+\begin{equation}\label{eq:puncturedchart}
+ T_H[1/s_i]=\Gamma(X_{s_i},\OO_X)[s_i,s_i^{-1}],
+\end{equation}
+which identifies $W_0|_{X_{s_i}}\setminus X\simeq\Spec T_H[1/s_i]$. Since
+$\sqrt{(s_0,s_1,s_2)T_H}=\mfr_T$, the affine opens $\Spec T_H[1/s_i]$
+cover $\Spec T_H\setminus\{\mfr_T\}$, so $W_0\setminus X\to\Spec T_H\setminus\{\mfr_T\}$
+is an isomorphism. Flat base change along $\Spec A\to\Spec S$ shows that
+$p$ restricts to an isomorphism
+\[
+ U:=W\setminus X\xrightarrow{\;\sim\;}\Spec R_H\setminus\{\mfr\}.
+\]
+In particular, $K(W)=\Frac R_H$. Moreover, flat base change on the
+degree-zero kernel of the finite affine \v{C}ech complex for
+$\{W_0|_{X_{s_i}}\}$ gives $\Gamma(W,\OO_W)=\Gamma(W_0,\OO_{W_0})\otimes_S A=R_H$.
+Any element of $\Frac R_H=K(W)$ integral over $R_H$ lies in every regular
+local ring $\OO_{W,w}$, hence in $\Gamma(W,\OO_W)=R_H$. Thus $R_H$ is a
+normal three-dimensional complete local domain with regular punctured
+spectrum $U$.
+
+For later use in both Theorem~\ref{thm:sharp} and Corollary~\ref{cor:ACMband},
+we record the local cohomology of section modules without assuming
+degree-one generation of $T_H$.
+
+\begin{lemma}[Section modules without degree-one generation]\label{lem:secmod}
+Let $E$ be a vector bundle on $X$, and let
+\[
+ N(E):=\bigoplus_{t\in\Z}H^0(X,E(tH))
+\]
+be its full graded section module over $T_H$. Then $N(E)$ is a finitely
+generated graded $T_H$-module of rank $\rk(E)$ satisfying
+\[
+ H^0_{\mfr_T}(N(E))=H^1_{\mfr_T}(N(E))=0,
+ \qquad
+ H^{i+1}_{\mfr_T}(N(E))_t\simeq H^i(X,E(tH))\quad(i\ge 1,\;t\in\Z).
+\]
+\end{lemma}
+\begin{proof}
+Since $f_*E$ is a vector bundle on $\PP^2$, Serre's finiteness theorem
+shows that $N(E)=\bigoplus_{t\in\Z}H^0(\PP^2,(f_*E)(t))$ is bounded below
+and finitely generated as a graded $S$-module, hence also over $T_H$.
+Because $\sqrt{(s_0,s_1,s_2)T_H}=\mfr_T$, the local cohomology
+$H^\bullet_{\mfr_T}(N(E))$ is computed by the graded \v{C}ech complex
+associated to $s_0,s_1,s_2$. By the same pole-clearing argument as in
+\eqref{eq:puncturedchart} on the affine opens $X_{s_i}$ (and their affine
+intersections), the degree-$t$ piece of $N(E)[1/(s_{i_0}\cdots s_{i_p})]$
+is canonically $\Gamma(X_{s_{i_0}}\cap\cdots\cap X_{s_{i_p}},E(tH))$.
+Thus the truncated \v{C}ech complex in degree $t$ computes
+$H^\bullet(X,E(tH))$, and the canonical map
+$N(E)_t\to H^0(X,E(tH))$ is an isomorphism by definition of $N(E)$. The
+standard exact sequence relating \v{C}ech and local cohomology therefore
+gives $H^0_{\mfr_T}(N(E))=H^1_{\mfr_T}(N(E))=0$ and
+$H^{i+1}_{\mfr_T}(N(E))_t\simeq H^i(X,E(tH))$ for all $i\ge 1$.
+\end{proof}
+
+We now pass from an arbitrary reflexive or MCM $R_H$-module to a reflexive
+sheaf on $W$ with torsion-free actual restriction to $X$.
+
+\begin{lemma}[Reflexive extension, actual restriction, and $A$-freeness]\label{lem:restriction}
+Let $M$ be a nonzero finitely generated reflexive $R_H$-module of rank
+$r\ge 1$. Then there exists a reflexive coherent sheaf $\cE$ on $W$ with
+$\cE|_U\simeq\widetilde M|_U$ whose actual restriction $P=\cE/\cJ\cE$ is a
+torsion-free coherent sheaf of rank $r$ on $X$.
+
+If moreover $M$ is an MCM $R_H$-module, then $M$ is reflexive of rank
+$r\ge 1$, is free of rank $N=rh$ as an $A$-module, and the pushforward
+$L'=g_*\cE$ is a reflexive sheaf on $V$ trivialized off $D$ whose actual
+restriction
+\begin{equation}\label{eq:pushrestriction}
+ F:=L'/\cI L'\simeq f_*P
+\end{equation}
+is torsion-free of rank $N=rh$ on $D=\PP^2$.
+\end{lemma}
+\begin{proof}
+Since $U$ is regular of dimension at most two, the reflexive sheaf
+$\widetilde M|_U$ is locally free of rank $r$. Put
+$\cE=(p^*\widetilde M)^{**}$ on the regular scheme $W$; then $\cE$ is
+reflexive, satisfies $\cE|_U\simeq\widetilde M|_U$, and has generic rank
+$r$. At the generic point of $X$, the local ring of $W$ is a discrete
+valuation ring and $\cE$ is free of rank $r$, so $P=\cE/\cJ\cE$ has
+generic rank $r$. At any nongeneric point $x\in X$, reflexivity on the
+regular scheme $W$ gives $\depth_{\OO_{W,x}}\cE_x\ge 2$
+\cite[Tag~0AVT]{Stacks}. Since the local Cartier equation of $X$ is
+$\cE_x$-regular,
+\[
+ \depth_{\OO_{X,x}}P_x=\depth_{\OO_{W,x}}\cE_x-1\ge 1.
+\]
+Hence $P$ has no nongeneric associated points on the integral surface $X$,
+so $P$ is torsion-free.
+
+Now suppose $M$ is MCM over $R_H$. Because $\sqrt{\nfr R_H}=\mfr$, the
+sequence $x_0,x_1,x_2$ is a system of parameters of $R_H$ and hence an
+$M$-regular sequence. Therefore $\depth_{\nfr}(M)=3=\dim A$, and
+Auslander--Buchsbaum over the regular local ring $A$
+\cite[Theorem~19.1]{Matsumura} (see also \cite[Tag~090U]{Stacks}) yields
+$M\simeq A^N$ for some $N\ge 1$. For any $0\ne a\in R_H$, the finite
+integral algebra $R_H\otimes_A\Frac A$ is a field, so clearing
+denominators in $a^{-1}$ gives $aa'=c\ne 0$ with $a'\in R_H$ and
+$c\in A$. Since $M\simeq A^N$ is $A$-torsion-free, $am=0$ implies
+$cm=0$ and hence $m=0$. Thus $M$ is $R_H$-torsion-free of positive rank
+$r$, with $N=rh$. Because $R_H$ is an excellent equidimensional local
+domain (being complete), the maximal Cohen--Macaulay condition on a
+module of full support localizes \cite[Theorem~2.1.3]{BrunsHerzog}; hence
+$M$ satisfies Serre's condition $S_2$ and is reflexive on the normal
+domain $R_H$ \cite[Tag~0AVB]{Stacks}.
+
+Finally, set $L'=g_*\cE$. Choosing an $A$-basis of $M\simeq A^N$ fixes a
+trivialization $L'|_{V\setminus D}\simeq\OO_{V\setminus D}^N$. Because
+$g:W\to V$ is finite, $g_*$ is exact and $g_*(\cJ\cE)=\cI\,g_*\cE$ by
+\eqref{eq:ideals}, giving $L'/\cI L'\simeq f_*P$. Since $f:X\to D$ is
+finite and dominant, $f_*$ preserves torsion-freeness and multiplies rank
+by $\deg f=h$, so $F=f_*P$ is torsion-free of rank $N=rh$. As $F$ is
+torsion-free and $L'$ is free off $D$, $L'$ has depth at least $2$ at
+every nongeneric point of $D$ and is reflexive on $V$.
+\end{proof}
+
+We emphasize that the MCM hypothesis is used \emph{only} here to obtain a
+punctured-trivial lattice $L'$ on $V$. A general reflexive $R_H$-module
+need not be free over $A$, so Section~\ref{sec:quantitative} does not
+invoke Lemma~\ref{lem:lattice}.
+
+\section{Prescribed Harder--Narasimhan windows}\label{sec:window}
+
+For a nonzero torsion-free coherent sheaf $G$ on $X$, define its
+normalized $H$-slope by
+\[
+ \mu(G):=\frac{c_1(G)H}{\rk(G)\,h},
+\]
+so that $\mu(G(H))=\mu(G)+1$. Let $\mu_{\max}(G)$ and $\mu_{\min}(G)$
+denote the maximal and minimal normalized slopes of its
+Harder--Narasimhan (HN) filtration \cite[Theorem~1.3.4]{HL}.
+
+\begin{lemma}[Finite alignment to a prescribed window]\label{lem:window}
+Let $\cE$ be a nonzero reflexive coherent sheaf on $W$ of rank $r\ge 1$
+whose actual restriction $P=\cE/\cJ\cE$ is torsion-free. For any real
+number $\alpha$, finitely many integral twists by $\cJ$ and elementary
+transforms along $X$ produce a reflexive sheaf $\cE_{\mathrm{al}}$ on $W$
+with $\cE_{\mathrm{al}}|_U=\cE|_U$ whose actual torsion-free restriction
+$P_{\mathrm{al}}=\cE_{\mathrm{al}}/\cJ\cE_{\mathrm{al}}$ has all HN
+slopes in $[\alpha,\alpha+1)$.
+\end{lemma}
+\begin{proof}
+Replacing $\cE$ by $\cE\otimes\cJ^m$ shifts all HN slopes of $P$ by $m$,
+so we may first twist so that $\mu_{\max}(P)<\alpha+1$. If
+$\mu_{\min}(P)<\alpha$, let $P\twoheadrightarrow G$ be the last semistable
+quotient of the HN filtration of $P$, with kernel $P_0=\ker(P\to G)$, and
+set
+\[
+ \cE':=\ker(\cE\longrightarrow i_*G),
+\]
+where $i:X\hookrightarrow W$ is the inclusion. Applying
+$-\otimes_{\OO_W}i_*\OO_X$ to $0\to\cE'\to\cE\to i_*G\to 0$ and using
+$\operatorname{Tor}_1^{\OO_W}(\cE,i_*\OO_X)=0$ (since the Cartier equation
+of $X$ is $\cE$-regular) together with
+\[
+ \operatorname{Tor}_1^{\OO_W}(i_*G,i_*\OO_X)
+ \simeq i_*\bigl(G\otimes_{\OO_X}\cJ|_X\bigr)
+ \simeq i_*G(H),
+\]
+we obtain the exact sequence on $X$:
+\begin{equation}\label{eq:transform}
+ 0\longrightarrow G(H)\longrightarrow P'
+  \longrightarrow P_0\longrightarrow 0,
+ \qquad P':=\cE'/\cJ\cE'.
+\end{equation}
+Here the twist is $+H$ because $\cJ|_X\simeq\OO_X(H)$ is the conormal
+bundle. Both $G(H)$ and $P_0$ are torsion-free, so $P'$ is torsion-free.
+We check that $\cE'$ remains reflexive on $W$: on $U=W\setminus X$,
+$\cE'=\cE$ is locally free; at the generic point of $X$, $\cE'$ is
+torsion-free over a discrete valuation ring; and at any nongeneric point
+$x\in X$, torsion-freeness of $P'$ gives $\depth_{\OO_{X,x}}P'_x\ge 1$ and
+hence $\depth_{\OO_{W,x}}\cE'_x\ge 2$. Thus $\cE'$ is torsion-free and
+$S_2$, hence reflexive \cite[Tag~0AVT]{Stacks}, with no reflexive hull
+needed.
+
+Since $P_0\subset P$, we have $\mu_{\max}(P_0)\le\mu_{\max}(P)<\alpha+1$.
+Since $G$ is semistable with $\mu(G)=\mu_{\min}(P)<\alpha$, we also have
+$\mu_{\max}(G(H))=\mu(G)+1<\alpha+1$. Hence \eqref{eq:transform} implies
+$\mu_{\max}(P')<\alpha+1$. Meanwhile,
+\[
+ \mu(P')-\mu(P)=\frac{\rk(G)}{r}\ge\frac{1}{r}.
+\]
+Starting from initial average slope $\mu_0=\mu(P)$, after $t$ elementary
+transforms the current restriction $P_t$ satisfies
+\[
+ \mu_0+\frac{t}{r}\le\mu(P_t)\le\mu_{\max}(P_t)<\alpha+1.
+\]
+Therefore $t<r(\alpha+1-\mu_0)$, and the process terminates in finitely
+many steps with $\mu_{\min}\ge\alpha$ and $\mu_{\max}<\alpha+1$. (When $P$ is already semistable, $G=P$ and
+$\cE'=\cJ\cE$ is simply a $\cJ$-twist.)
+\end{proof}
+
+Finite elementary-transform algorithms for reflexive extensions go back to
+Xuemiao Chen and Song Sun \cite[Theorem~1.4(I), Proposition~2.6]{ChenSun};
+prescribed half-open windows with bounded-degree termination also appear
+in \cite[Proposition~3.3]{Chen} and \cite[\S 12(1)]{AnghelSurvey}.
+
+\section{The fractional-part divisor-lattice inequality}\label{sec:lattice}
+
+For a coherent sheaf $F$ of rank $N\ge 1$ on $D=\PP^2$, write its first
+and second Chern classes as integers via $H^2(\PP^2,\Z)=\Z\cdot\ell$ and
+$H^4(\PP^2,\Z)=\Z\cdot\mathrm{pt}$, and define
+\[
+ m(F):=\frac{c_1(F)}{N},\qquad
+ v(F):=\frac{2\ch_2(F)}{N}-m(F)^2,\qquad
+ \epslat(F):=v(F)-\{m(F)\}\bigl(1-\{m(F)\}\bigr),
+\]
+where $\{x\}=x-\lfloor x\rfloor\in[0,1)$ denotes the fractional part.
+Integral twists $F\mapsto F(t)$ translate $m(F)$ by $t$ and leave $v(F)$
+and $\epslat(F)$ unchanged.
+
+\begin{lemma}[Sharp lattice bound, rigidity, and Euler nonnegativity]\label{lem:lattice}
+Let $L'$ be a torsion-free coherent sheaf of rank $N\ge 1$ on $V$ equipped
+with a fixed trivialization $L'|_{V\setminus D}\simeq\OO_{V\setminus D}^N$,
+and let $F:=L'/\cI L'$ be its actual restriction to $D=\PP^2$. Then:
+\begin{enumerate}
+\item One has $\epslat(F)\ge 0$, i.e.,
+      \begin{equation}\label{eq:lattice}
+       v(F)\ge\{m(F)\}\bigl(1-\{m(F)\}\bigr),
+      \end{equation}
+      and $N\epslat(F)$ is a nonnegative even integer.
+\item For every integer $t$, $\chi(F(t))\ge 0$, with exact minimum
+      \[
+       \min_{t\in\Z}\chi(F(t))=\frac{N\epslat(F)}{2}\in\Z_{\ge 0},
+      \]
+      attained at $t=-\lfloor m(F)\rfloor-2$.
+\item If in addition $F$ is torsion-free and $\epslat(F)=0$, write
+      $q=\lfloor m(F)\rfloor$ and $s=N\{m(F)\}\in\{0,1,\ldots,N-1\}$.
+      Then
+      \begin{equation}\label{eq:adjacent}
+       F\simeq\OO_D(q)^{N-s}\oplus\OO_D(q+1)^s.
+      \end{equation}
+      In particular, if $F$ is torsion-free, $m(F)\in\Z$, and $v(F)=0$,
+      then $L'=\cI^{m(F)}\OO_V^N$ inside the fixed rational trivialization
+      and $F\simeq\OO_D(m(F))^N$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Set $L:=\OO_V^N$. Clearing poles on a finite affine cover of $V$ gives
+$\cI^a L\subset L'\subset\cI^{-a}L$ for some $a\ge 0$. Twisting $L'$ by
+$\cI^a$ translates $m(F)$ by an integer and leaves $v(F)$ and $\epslat(F)$
+invariant, so we may assume $L'\subset L$. The quotient $\cC:=L/L'$ is
+supported on $D$ and annihilated by a power of $\cI$. Its finitely many
+associated graded layers
+\[
+ \cC_j:=\cI^j\cC/\cI^{j+1}\cC\qquad(j\ge 0)
+\]
+are quotients of $\cI^j L/\cI^{j+1}L\simeq\OO_D(j)^N$. Set
+$n_j:=\rk(\cC_j)$ and $c_j:=c_1(\cC_j)$. Since $\cC_j(-j)$ is globally
+generated on $\PP^2$, we have
+\begin{equation}\label{eq:layers}
+ 0\le n_j\le N,\qquad c_j\ge j n_j.
+\end{equation}
+Indeed, if $T_j\subset\cC_j(-j)$ is the torsion subsheaf, then the
+torsion-free quotient $\cC_j(-j)/T_j$ is globally generated of rank $n_j$,
+so its determinant is globally generated and has $c_1\ge 0$; meanwhile,
+$c_1(T_j)$ is the class of an effective curve (zero-dimensional torsion
+does not affect $c_1$), so $c_1(T_j)\ge 0$, whence
+$c_j-j n_j=c_1(\cC_j(-j))\ge 0$.
+
+Since the Cartier equation of $D$ is regular on both $L'$ and $L$, derived
+restriction along $i_D:D\hookrightarrow V$ has no higher Tor on $L'$ or
+$L$, whereas $[Li_D^* i_{D*}\cC_j]=[\cC_j]-[\cC_j(1)]$ because
+$\cI|_D\simeq\OO_D(1)$. Therefore in $K_0(D)$,
+\[
+ [F]=N[\OO_D]+\sum_{j\ge 0}\bigl([\cC_j(1)]-[\cC_j]\bigr).
+\]
+Using $\ch(\cC_j(1))-\ch(\cC_j)=(0,\,n_j,\,c_j+n_j/2)$, we read off
+\begin{equation}\label{eq:layerchern}
+ c_F:=c_1(F)=\sum_{j\ge 0}n_j,\qquad
+ 2\ch_2(F)=\sum_{j\ge 0}(2c_j+n_j).
+\end{equation}
+Write $c_F=Nq+s$ with $q=\lfloor m(F)\rfloor$ and $s\in\{0,1,\ldots,N-1\}$.
+Substituting $s=c_F-Nq=\sum_j n_j-Nq$ yields the exact integer identity
+\begin{align}\label{eq:packing}
+ \sum_{j\ge 0}(2j+1)n_j - Nq^2 - (2q+1)s
+ &=2\sum_{j<q}(q-j)(N-n_j)+2\sum_{j>q}(j-q)n_j\ge 0.
+\end{align}
+Note that
+\[
+ N\epslat(F)
+ =2\ch_2(F)-\frac{c_F^2}{N}-N\frac{s}{N}\left(1-\frac{s}{N}\right)
+ =2\ch_2(F)-Nq^2-(2q+1)s.
+\]
+Combining \eqref{eq:layerchern} and \eqref{eq:packing} gives the exact
+nonnegative decomposition
+\begin{equation}\label{eq:layerdefects}
+ N\epslat(F)
+ =2\sum_{j\ge 0}(c_j-jn_j)
+  +2\sum_{j<q}(q-j)(N-n_j)
+  +2\sum_{j>q}(j-q)n_j.
+\end{equation}
+Each term on the right is a nonnegative even integer by \eqref{eq:layers},
+proving (1).
+
+For (2), Hirzebruch--Riemann--Roch on $\PP^2$ gives
+\begin{equation}\label{eq:planeEuler}
+ \frac{\chi(F(t))}{N}
+ =1+\frac{3}{2}(m+t)+\frac{\ch_2(F(t))}{N}
+ =\frac{1}{2}\left[\left(m+t+\frac{3}{2}\right)^2+v-\frac{1}{4}\right],
+\end{equation}
+where $m=m(F)$ and $v=v(F)$. Writing $m=q+p$ with $p=\{m\}\in[0,1)$ and
+$t\in\Z$, the integer $q+t+1$ satisfies
+$(p+(q+t+1)+1/2)^2\ge (p-1/2)^2$, with equality at $t=-q-2$ (and also at
+$t=-q-1$ when $p=0$). Since $(p-1/2)^2-1/4=-p(1-p)$, equation
+\eqref{eq:planeEuler} gives
+\[
+ \chi(F(t))\ge\frac{N}{2}\bigl(v-p(1-p)\bigr)=\frac{N\epslat(F)}{2}\ge 0,
+\]
+with equality at $t=-q-2$. This proves (2).
+
+For (3), assume that $F$ is torsion-free and $\epslat(F)=0$. Since $F$ is
+torsion-free, $L'$ has depth at least $2$ at every nongeneric point of $D$,
+is free off $D$, and is torsion-free over the DVR $\OO_{V,\eta_D}$ at the
+generic point $\eta_D$ of $D$; hence $L'$ is reflexive on $V$
+\cite[Tag~0AVT]{Stacks}. Vanishing of \eqref{eq:layerdefects} forces
+$c_j=j n_j$ for all $j$, $n_j=N$ for $j<q$, $n_j=0$ for $j>q$, and
+$n_q=s$. At $\eta_D$, choose a Smith basis of $L'_{\eta_D}\subset L_{\eta_D}$
+with exponents $0\le a_1\le\cdots\le a_N$. Then
+\[
+ n_j=\dim_{\kappa(\eta_D)}(\cC_j)_{\eta_D}=\#\{\nu:a_\nu>j\}.
+\]
+Consequently, $N-s$ of the Smith exponents equal $q$ and $s$ of them equal
+$q+1$, so $\cI_{\eta_D}^{q+1}L_{\eta_D}\subset L'_{\eta_D}\subset\cI_{\eta_D}^q L_{\eta_D}$.
+At every other height-one prime $\xi\in V\setminus D$, all three sheaves
+coincide with the fixed trivial lattice $L_\xi$. Because reflexive
+submodules of $K(V)^N$ on the regular scheme $V$ are the intersections of
+their height-one localizations \cite[Tag~0AVB, Tag~0AVT]{Stacks}, we
+deduce globally
+\[
+ \cI^{q+1}L\subset L'\subset\cI^q L.
+\]
+Twisting by $\cI^{-q}$ reduces to $q=0$, so $\cI L\subset L'\subset L$.
+Let $\cC':=L/L'$; it is annihilated by $\cI$, is a globally generated
+quotient of $\OO_D^N$ of rank $s$, and satisfies $c_1(\cC')=c_0=0$.
+Tensoring $0\to L'\to L\to\cC'\to 0$ with $\OO_D$ yields the Cartier Tor
+exact sequence
+\[
+ 0\longrightarrow\cC'(1)\longrightarrow F\longrightarrow\OO_D^N
+  \longrightarrow\cC'\longrightarrow 0.
+\]
+Since $F$ is torsion-free, the injection $\cC'(1)\hookrightarrow F$ forces
+$\cC'$ to be torsion-free. If $s=0$, then $\cC'=0$, so $L'=L$ in the fixed
+trivialization and $F\simeq\OO_D^N$; undoing the twist gives the
+integer-mean rigidity claim. If $s\ge 1$, choose $s$ generically
+independent global sections of $\cC'$, giving an injection
+$\phi:\OO_D^s\to\cC'\hookrightarrow(\cC')^{**}$. Because $\cC'$ is
+torsion-free on the smooth surface $\PP^2$, $(\cC')^{**}$ is a vector
+bundle of rank $s$ with $c_1((\cC')^{**})=c_1(\cC')=0$. Hence
+$\det\phi\in H^0(\PP^2,\OO_{\PP^2})=\C$ is a nonzero constant, so
+$\OO_D^s\to(\cC')^{**}$ is an isomorphism. Since it factors through the
+injection $\cC'\hookrightarrow(\cC')^{**}$, we obtain $\cC'\simeq\OO_D^s$.
+Any surjection $\OO_D^N\twoheadrightarrow\OO_D^s$ is given by a constant
+matrix of rank $s$, with kernel $\OO_D^{N-s}$. The remaining exact sequence
+\[
+ 0\longrightarrow\OO_D(1)^s\longrightarrow F\longrightarrow\OO_D^{N-s}\longrightarrow 0
+\]
+splits because $\operatorname{Ext}^1_{\PP^2}(\OO_D^{N-s},\OO_D(1)^s)
+=H^1(\PP^2,\OO_{\PP^2}(1))^{s(N-s)}=0$. Undoing the twist proves
+\eqref{eq:adjacent}.
+\end{proof}
+
+\begin{remark}[Indispensability of both rigidity hypotheses]\label{rem:shortcuts}
+Neither torsion-freeness of $F$ nor the lattice origin can be dropped in
+Lemma~\ref{lem:lattice}(3):
+\begin{enumerate}
+\item Let $z\in D$ be a closed point and $L'=I_{z,V}\subset\OO_V$. In
+      local coordinates $(x,y,t)$ with $D=(t)$, the restriction
+      $F=(x,y,t)/t(x,y,t)$ has the nonzero class of $t$ annihilated by
+      $(x,y)$ and fits into $0\to k_z\to F\to I_{z,D}\to 0$. Thus
+      $[F]=[\OO_D]$ and $m(F)=v(F)=0$, yet $L'\ne\OO_V$.
+\item On $D=\PP^2$, the torsion-free sheaf $\OO_D(1)\oplus I_{z,D}(-1)$
+      has rank $2$ and $c_1=\ch_2=0$ (so $m=v=0$), yet is not locally free
+      at $z$ and hence not trivial. Thus numerical Chern equalities alone
+      do not imply triviality without the lattice hypothesis.
+\end{enumerate}
+\end{remark}
+
+\section{Exact defect identity, endpoint Ulrich equivalence, and replacement bands}\label{sec:endpoint}
+
+Let $G$ be a $\mu_H$-semistable torsion-free sheaf of rank $u\ge 1$ on $X$.
+Decompose $c_1(G)/u-K_X/2$ orthogonally with respect to $H$:
+\begin{equation}\label{eq:orthodecomp}
+ a_G:=\frac{(c_1(G)/u-K_X/2)H}{h}=\mu(G)-\frac{\lambda}{2},
+ \qquad
+ Z_G:=\frac{c_1(G)}{u}-\frac{K_X}{2}-a_G H,
+ \qquad
+ D_G:=\frac{\Delta(G)}{u^2 h}-\frac{Z_G^2}{h}.
+\end{equation}
+In characteristic zero, Bogomolov's inequality gives $\Delta(G)\ge 0$
+\cite[Theorem~3.4.1, Theorem~7.3.3]{HL}, and the Hodge index theorem
+\cite[Theorem~V.1.9]{Hartshorne} gives $Z_G^2\le 0$ (since $Z_G\cdot H=0$);
+hence $D_G\ge 0$, with $D_G=0$ if and only if $\Delta(G)=0$ and
+$Z_G\equiv 0$. By Hirzebruch--Riemann--Roch on $X$
+\cite[Appendix~A, Theorem~4.1]{Hartshorne} and Noether's formula
+$\chi(\OO_X)-K_X^2/8=-\Theta/24$, we have
+\begin{align}\label{eq:RRsurface}
+ \frac{\chi(G)}{u}
+ &=\chi(\OO_X)+\frac{1}{2}\left[
+   \left(\frac{c_1(G)}{u}\right)^2-\frac{c_1(G)K_X}{u}-\frac{\Delta(G)}{u^2}
+   \right]\notag\\
+ &=-\frac{\Theta}{24}+\frac{h}{2}a_G^2-\frac{h}{2}D_G.
+\end{align}
+Since $f:X\to\PP^2$ is finite, $\chi(f_*G(t))=\chi(G(tH))$ for all
+$t\in\Z$. Comparing the linear and constant coefficients of the
+Riemann--Roch polynomials \eqref{eq:planeEuler} (for $N=uh$) and
+\eqref{eq:RRsurface} (applied to $G(tH)$) gives
+\begin{equation}\label{eq:RRpush}
+ m(f_*G)=a_G-\frac{3}{2}=\mu(G)-\frac{\lambda}{2}-\frac{3}{2},
+ \qquad
+ v(f_*G)=\frac{1}{4}-\frac{\Theta}{12h}-D_G.
+\end{equation}
+Indeed, replacing $G$ by $G(tH)$ replaces $a_G$ by $a_G+t$ and leaves
+$D_G$ unchanged, so the identity $-2-3m-m^2=\frac{1}{4}-a_G^2$ yields
+\eqref{eq:RRpush} immediately.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+Suppose $M$ is a rank-$r$ MCM $R_H$-module. By Lemmas~\ref{lem:restriction}
+and~\ref{lem:window}, there exists a reflexive extension $\cE$ of
+$\widetilde M|_U$ whose actual torsion-free restriction $P=\cE/\cJ\cE$
+has all HN slopes in $[\frac{\lambda}{2}+\frac{3}{2},\,\frac{\lambda}{2}+\frac{5}{2})$,
+and whose pushforward $F=f_*P=L'/\cI L'$ is the torsion-free restriction
+of a punctured-trivial lattice $L'=g_*\cE$ of rank $N=rh$ on $V$. Let
+$G_i$ be the HN factors of $P$, of ranks $u_i$ and weights $w_i=u_i/r$.
+By \eqref{eq:RRpush}, $m_i:=m(f_*G_i)\in[0,1)$, so
+$m:=m(F)=\sum_i w_i m_i\in[0,1)$. Additivity of Chern characters across
+the HN filtration and the fact that $f_*$ scales all ranks by $h$ yield
+\begin{equation}\label{eq:variance}
+ v(F)=\frac{1}{4}-\frac{\Theta}{12h}-\sum_i w_i D_{G_i}
+      +\sum_i w_i(m_i-m)^2.
+\end{equation}
+Using the algebraic identity $m(1-m)-\sum_i w_i(m_i-m)^2=\sum_i w_i m_i(1-m_i)$
+together with $\epslat(F)=v(F)-m(1-m)$, we obtain the master defect
+identity
+\begin{equation}\label{eq:master}
+ \frac{3h-\Theta}{12h}
+ =\epslat(F)+\sum_i w_i\bigl(m_i(1-m_i)+D_{G_i}\bigr).
+\end{equation}
+Every term on the right-hand side is nonnegative by Lemma~\ref{lem:lattice}(1)
+and \eqref{eq:orthodecomp}, proving $\Theta\le 3h$. For
+$(X,H)=(\PP^2,\OO_{\PP^2}(1))$, we have $h=1$, $K_X^2=9$, $c_2(X)=3$,
+$\Theta=3=3h$, and $R_H\simeq\C[[x_0,x_1,x_2]]$ is itself a rank-$1$ MCM
+module; thus the constant $3$ is sharp. Notice also that
+\eqref{eq:planeEuler} at $t=-2$ gives
+\begin{equation}\label{eq:eulerdefect}
+ \chi(P(-2H))=\chi(F(-2))=\frac{rh}{2}\epslat(F)\in\Z_{\ge 0}.
+\end{equation}
+
+Now assume $\Theta=3h$. We prove the equivalence of (1), (2), and (3) for
+a fixed rank $r\ge 1$.
+\begin{itemize}
+\item \emph{(1) $\Rightarrow$ (3).} Vanishing of \eqref{eq:master} forces
+      $\epslat(F)=0$, $m_i(1-m_i)=0$, and $D_{G_i}=0$ for every $i$.
+      Since $m_i\in[0,1)$, the value $1$ is excluded, so $m_i=0$ for all
+      $i$. Distinct HN factors have strictly decreasing slopes, so $P$
+      has a single HN factor; hence $P$ is $\mu_H$-semistable with
+      $a_P=3/2$, $\Delta(P)=0$, and $Z_P\equiv 0$, i.e.,
+      $c_1(P)/r\equiv (K_X+3H)/2$. Furthermore $m(F)=v(F)=0$, so
+      Lemma~\ref{lem:lattice}(3) yields $f_*P=F\simeq\OO_D^{rh}$.
+
+      This forces $P$ to be locally free. Let $x\in X$ be a closed point,
+      put $y=f(x)$ and $B_y=(f_*\OO_X)_y$, and let $\pfr_x\subset B_y$ be
+      the maximal ideal corresponding to $x$. A regular system of
+      parameters of $\OO_{D,y}$ is regular on $F_y=(f_*P)_y$, since $F_y$
+      is free over $\OO_{D,y}$. Localization over $B_y$ preserves this
+      regularity on $(F_y)_{\pfr_x}=P_x$. Since $f$ is finite, these
+      parameters form a system of parameters of the two-dimensional
+      regular local ring $\OO_{X,x}$. Thus $\depth_{\OO_{X,x}}P_x=2$, and
+      Auslander--Buchsbaum implies that $P_x$ is free. (Equivalently, at
+      the boundary $\Theta=3h$, $P^{**}$ is semistable and
+      $\Delta(P^{**})=\Delta(P)-2r\len(P^{**}/P)=-2r\len(P^{**}/P)\ge 0$
+      by Bogomolov's inequality, forcing $P=P^{**}$, which is locally free
+      on a smooth surface.) By the projection formula,
+      $H^i(X,P(tH))\simeq H^i(\PP^2,\OO_{\PP^2}(t))^{rh}$ for all $i,t$,
+      which vanishes for $t=-1,-2$ and all $i$; hence $\cU:=P$ is a
+      rank-$r$ $H$-Ulrich vector bundle with the stated invariants.
+
+\item \emph{(3) $\Rightarrow$ (2).} Let $\cU$ be any rank-$r$ $H$-Ulrich
+      vector bundle on $X$. Because $f$ is finite and flat, $f_*\cU$ is a
+      vector bundle of rank $rh$ on $\PP^2$. By the projection formula,
+      $H^i(\PP^2,(f_*\cU)(-1))=H^i(\PP^2,(f_*\cU)(-2))=0$ for all $i\ge 0$.
+      In particular, $f_*\cU$ is $0$-regular in the sense of
+      Castelnuovo--Mumford, hence globally generated with
+      $H^1(f_*\cU)=H^2(f_*\cU)=0$. Its Hilbert polynomial $\chi((f_*\cU)(t))$
+      is a quadratic polynomial with leading term $\frac{rh}{2}t^2$ and
+      roots at $t=-1,-2$, so it equals $rh\binom{t+2}{2}$; hence
+      $h^0(\PP^2,f_*\cU)=\chi(f_*\cU)=rh$. The evaluation map
+      $\OO_{\PP^2}^{rh}\to f_*\cU$ is therefore a surjection between vector
+      bundles of equal rank, hence an isomorphism $f_*\cU\simeq\OO_D^{rh}$.
+
+      This also establishes the last statement of Theorem~\ref{thm:sharp}
+      for an \emph{arbitrary} rank-$r$ $H$-Ulrich bundle $\cU$ at
+      $\Theta=3h$: for any nonzero torsion-free subsheaf $G\subset\cU$,
+      the injection $f_*G\hookrightarrow\OO_D^{rh}$ forces $c_1(f_*G)\le 0$,
+      so comparing linear Hilbert coefficients via \eqref{eq:RRpush} gives
+      $\mu(G)\le (\lambda+3)/2=\mu(\cU)$, proving that $\cU$ is
+      $\mu_H$-semistable; then \eqref{eq:RRpush} with $v(f_*\cU)=0$ and
+      $\Theta=3h$ gives $D_{\cU}=0$, hence $\Delta(\cU)=0$ and
+      $c_1(\cU)/r\equiv (K_X+3H)/2$.
+
+      Applying Lemma~\ref{lem:secmod} to $\cU$ shows that the full graded
+      section module $N(\cU)$ is a finitely generated $T_H$-module of rank
+      $r$ with $H^0_{\mfr_T}(N(\cU))=H^1_{\mfr_T}(N(\cU))=0$ and
+      $H^2_{\mfr_T}(N(\cU))_t\simeq H^1(X,\cU(tH))\simeq H^1(\PP^2,\OO_{\PP^2}(t))^{rh}=0$
+      for all $t\in\Z$. Therefore $\depth_{\mfr_T}(N(\cU))=3$, so the
+      localization $N(\cU)_{\mfr_T}$ is a rank-$r$ MCM module over
+      $(T_H)_{\mfr_T}$.
+
+\item \emph{(2) $\Rightarrow$ (1).} Completion of $(T_H)_{\mfr_T}$ at
+      $\mfr_T$ is faithfully flat and preserves depth, dimension, and
+      generic rank (as both $(T_H)_{\mfr_T}$ and $R_H$ are domains).
+\end{itemize}
+This completes the proof of Theorem~\ref{thm:sharp}.
+\end{proof}
+
+\begin{corollary}[ACM replacement band]\label{cor:ACMband}
+Fix an integer $r\ge 1$. If
+\begin{equation}\label{eq:ACMband}
+ 0\le 3h-\Theta<\frac{24}{r},
+\end{equation}
+then the existence of a rank-$r$ MCM $R_H$-module is equivalent to the
+existence of a rank-$r$ $H$-ACM vector bundle on $X$. Moreover, from a
+rank-$r$ MCM $R_H$-module one obtains a rank-$r$ $H$-ACM bundle $P$
+satisfying $f_*P\simeq\OO_D^{rh-s}\oplus\OO_D(1)^s$ for some
+$0\le s<rh$.
+\end{corollary}
+\begin{proof}
+For a rank-$r$ MCM $R_H$-module, \eqref{eq:master} and \eqref{eq:eulerdefect}
+give
+\[
+ 0\le\chi(F(-2))=\frac{rh}{2}\epslat(F)
+ \le\frac{r(3h-\Theta)}{24}<1.
+\]
+Since $\chi(F(-2))$ is an integer, $\epslat(F)=0$. Lemma~\ref{lem:lattice}(3)
+then yields $f_*P=F\simeq\OO_D^{rh-s}\oplus\OO_D(1)^s$ with $0\le s<rh$.
+The same parameter-sequence argument as in the proof of
+Theorem~\ref{thm:sharp} shows that $P$ is locally free on $X$. By the
+projection formula, $H^1(X,P(tH))\simeq H^1(\PP^2,F(t))=0$ for all
+$t\in\Z$, so $P$ is an $H$-ACM bundle of rank $r$.
+
+Conversely, if $E$ is a rank-$r$ $H$-ACM vector bundle on $X$,
+Lemma~\ref{lem:secmod} gives $H^i_{\mfr_T}(N(E))=0$ for $i=0,1,2$, so
+$N(E)\otimes_{T_H}R_H$ is a rank-$r$ MCM $R_H$-module.
+\end{proof}
+
+\begin{corollary}[Ulrich replacement band]\label{cor:band}
+Let $h\ge 2$ and $r\ge 1$. If
+\[
+ 0\le 3h-\Theta<\frac{12(h-1)}{rh},
+\]
+then the existence of a rank-$r$ MCM $R_H$-module is equivalent to the
+existence of a rank-$r$ $H$-Ulrich vector bundle on $X$. The right
+endpoint cannot uniformly be included.
+\end{corollary}
+\begin{proof}
+(Note that $h=1$ occurs only when $f:X\to\PP^2$ is a finite degree-$1$
+morphism to the normal variety $\PP^2$, i.e., $(X,H)\simeq(\PP^2,\OO(1))$,
+which is already covered by Theorem~\ref{thm:sharp}.) By surface
+Riemann--Roch, $k+h=K_XH+H^2$ is even, so $\kappa:=(k+3h)/2\in\Z$. In
+\eqref{eq:master}, each $m_i=(c_1(G_i)H-u_i\kappa)/(u_i h)$ has the form
+$b_i/(u_i h)$ with $b_i\in\{0,1,\ldots,u_i h-1\}$. If $b_i\ge 1$, then
+$b_i(u_i h-b_i)\ge u_i h-1$, whence
+\[
+ w_i m_i(1-m_i)
+ =\frac{b_i(u_i h-b_i)}{r u_i h^2}
+ \ge\frac{u_i h-1}{r u_i h^2}
+ \ge\frac{h-1}{rh^2},
+\]
+contradicting $(3h-\Theta)/(12h)<(h-1)/(rh^2)$ in \eqref{eq:master}. Thus
+$m_i=0$ for all $i$, so $P$ is semistable and $c_1(F)=0$. Consequently
+$z:=\ch_2(F)=-c_2(F)\in\Z$, and \eqref{eq:master} gives
+\[
+ 0\le\frac{2z}{rh}=v(F)\le\frac{3h-\Theta}{12h}
+ <\frac{h-1}{rh^2}<\frac{2}{rh}.
+\]
+Hence $z=0$, so $m(F)=v(F)=0$, and Lemma~\ref{lem:lattice}(3) produces a
+rank-$r$ $H$-Ulrich bundle exactly as in Theorem~\ref{thm:sharp}.
+
+To see that the right endpoint cannot uniformly be included, take
+$(X,H,r)=(\PP^2,\OO_{\PP^2}(2),1)$. Here $h=4$, $k=-6$, $\Theta=3$, and
+$3h-\Theta=9=12(h-1)/h$. The second Veronese ring $R_H$ is Cohen--Macaulay
+(hence admits a rank-$1$ MCM module, namely $R_H$ itself), but an
+$H$-Ulrich line bundle $\cU$ would satisfy $c_1(\cU)H=(k+3h)/2=3$, which is
+impossible because $H=2\ell$ has even intersection with every divisor.
+Notice also that $3h-\Theta=9<24$, confirming that the ACM conclusion of
+Corollary~\ref{cor:ACMband} cannot be strengthened to Ulrichness.
+\end{proof}
+
+\section{From Euler deficits to local cohomology}\label{sec:quantitative}
+
+We now drop the MCM hypothesis and work with an arbitrary nonzero finitely
+generated reflexive $R_H$-module $M$ of rank $r\ge 1$.
+
+\begin{lemma}[Finiteness of deficiency and local duality]\label{lem:length}
+For every finitely generated reflexive $R_H$-module $M$, the local
+cohomology module $H^2_{\mfr}(M)$ has finite length, and
+\[
+ H^2_{\mfr}(M)\simeq H^1(U,\widetilde M|_U).
+\]
+\end{lemma}
+\begin{proof}
+The exact sequence relating local cohomology and punctured-spectrum
+cohomology on $\Spec R_H$ \cite[Exercise~III.3.3]{Hartshorne} gives
+$H^2_{\mfr}(M)\simeq H^1(U,\widetilde M|_U)$ directly. Regard $M$ as a
+finitely generated $A$-module. Because $M$ is reflexive on the normal
+three-dimensional local domain $R_H$, $\depth_{\mfr}(M)\ge 2$; since
+$\sqrt{\nfr R_H}=\mfr$, independence of base for local cohomology gives
+$H^i_{\nfr}(M)\simeq H^i_{\mfr}(M)$ for all $i$ and $\depth_{\nfr}(M)\ge 2$.
+For every nonmaximal prime $\qfr\subsetneq\nfr$ of $A$, each prime
+$\pfr\subset R_H$ lying over $\qfr$ lies in $U$, so $(R_H)_{\pfr}$ is
+regular of dimension $\dim A_{\qfr}\le 2$ and $M_{\pfr}$ is free over
+$(R_H)_{\pfr}$. Any regular system of parameters of $A_{\qfr}$ maps to a
+system of parameters in each $(R_H)_{\pfr}$, which is regular on
+$M_{\pfr}$ since $(R_H)_{\pfr}$ is Cohen--Macaulay. By finite-map depth
+comparison \cite[Tag~0AUK]{Stacks} and Auslander--Buchsbaum over
+$A_{\qfr}$, $M_{\qfr}$ is free over $A_{\qfr}$.
+
+Thus the finitely generated $A$-module $\operatorname{Ext}^1_A(M,A)$ is
+supported only at the maximal ideal $\nfr$ and therefore has finite length.
+Local duality over the three-dimensional complete regular local ring $A$
+\cite[Theorem~3.5.8]{BrunsHerzog} yields
+\[
+ H^2_{\mfr}(M)\simeq H^2_{\nfr}(M)
+ \simeq\operatorname{Hom}_A\bigl(\operatorname{Ext}^1_A(M,A),\,E_A(\C)\bigr),
+\]
+where $E_A(\C)$ is the injective hull of $\C$. Matlis duality preserves
+finite length, so $\defic(M)=\dim_{\C}H^2_{\mfr}(M)<\infty$.
+\end{proof}
+
+Apply Lemmas~\ref{lem:restriction} and~\ref{lem:window} with
+$\alpha=\frac{\lambda}{2}-\frac{1}{2}$ to obtain a reflexive extension
+$\cE$ of $\widetilde M|_U$ on $W$ whose actual torsion-free restriction
+$Q:=\cE/\cJ\cE$ has HN factors $G_i$ with normalized slopes in the
+centered window
+\begin{equation}\label{eq:centered}
+ \mu(G_i)\in\left[\frac{\lambda}{2}-\frac{1}{2},\,\frac{\lambda}{2}+\frac{1}{2}\right),
+ \qquad
+ a_i:=\mu(G_i)-\frac{\lambda}{2}\in\left[-\frac{1}{2},\,\frac{1}{2}\right).
+\end{equation}
+Summing \eqref{eq:RRsurface} over the HN factors $G_i$ of ranks $u_i$
+($w_i=u_i/r$) yields the exact identity
+\begin{equation}\label{eq:Eulercentered}
+ -\chi(Q)=r\delta+\frac{rh}{2}\sum_i w_i\left(\frac{1}{4}-a_i^2+D_{G_i}\right),
+\end{equation}
+where $D_{G_i}=\Delta(G_i)/(u_i^2 h)-Z_{G_i}^2/h\ge 0$ is defined in
+\eqref{eq:orthodecomp}. Completing the square around $K_X/2$ avoids any
+proportionality hypothesis between $K_X$ and $H$.
+
+\subsection{Two-section Koszul estimate for the cohomological tails}
+
+\begin{lemma}[Two-section estimate]\label{lem:koszul}
+Let $T$ be a torsion-free coherent sheaf on $X$. If $H^0(X,T(-3H))=0$, then
+\[
+ h^0(X,T(-H))+h^0(X,T(-2H))\le h^0(X,T).
+\]
+\end{lemma}
+\begin{proof}
+Since $T$ is torsion-free on the smooth surface $X$, its non-locally-free
+locus is finite. Because $H$ is globally generated over $\C$, we can pick
+a section $\sigma_1\in H^0(X,\OO_X(H))$ nonvanishing at every point of
+that finite locus, and a second section $\sigma_2\in H^0(X,\OO_X(H))$
+whose zero locus meets $V(\sigma_1)$ in a finite set disjoint from the
+non-locally-free locus of $T$. At every point of $V(\sigma_1,\sigma_2)$,
+$T$ is locally free and $(\sigma_1,\sigma_2)$ is a regular sequence;
+away from $V(\sigma_1,\sigma_2)$, at least one of $\sigma_1,\sigma_2$ is
+a local unit. Therefore the Koszul complex
+\[
+ 0\longrightarrow T(-2H)\longrightarrow T(-H)^{\oplus 2}\longrightarrow T
+\]
+is exact at its first two terms. Writing $b_j:=h^0(X,T(-jH))$, taking
+global sections gives $b_0\ge 2b_1-b_2$, and twisting once more by $-H$
+gives $b_1\ge 2b_2-b_3=2b_2$. Adding $b_0-2b_1+b_2\ge 0$ and
+$b_1-2b_2\ge 0$ yields $b_1+b_2\le b_0$.
+\end{proof}
+
+Define the negative and positive cohomological tails of $Q$ by
+\[
+ T_-(Q):=\sum_{j\ge 1}h^0(X,Q(-jH)),\qquad
+ T_+(Q):=\sum_{j\ge 1}h^2(X,Q(jH)).
+\]
+Both sums are automatically finite: $H^0(X,Q(-jH))=0$ for $j\gg 0$ by
+slope negativity, and $H^2(X,Q(jH))=0$ for $j\gg 0$ by Serre vanishing.
+Now assume $\lambda<5$. From \eqref{eq:centered},
+\[
+ \mu_{\max}(Q)<\frac{\lambda+1}{2}<3.
+\]
+Let $Q^D:=Q^\vee\otimes\omega_X$. Since $Q$ is torsion-free on the smooth
+surface $X$, $Q^\vee\simeq (Q^{**})^\vee$ is locally free, passing to
+$Q^{**}$ does not change HN slopes, and dualizing negates and reverses the
+HN filtration \cite[\S 1.3]{HL}. Hence
+\[
+ \mu_{\max}(Q^D)=\lambda-\mu_{\min}(Q)\le\frac{\lambda+1}{2}<3.
+\]
+Consequently, for all $j\ge 3$, $\mu_{\max}(Q(-jH))<0$ and
+$\mu_{\max}(Q^D(-jH))<0$, so
+\begin{equation}\label{eq:cutoff}
+ H^0(X,Q(-jH))=0,\qquad
+ H^2(X,Q(jH))\simeq H^0(X,Q^D(-jH))^*=0\qquad(j\ge 3),
+\end{equation}
+where the isomorphism is top-degree Serre duality for coherent sheaves on
+the smooth projective surface $X$ \cite[Corollary~III.7.7]{Hartshorne}.
+Applying Lemma~\ref{lem:koszul} to $Q$ and $Q^D$ gives
+\begin{equation}\label{eq:tails}
+ T_-(Q)\le h^0(X,Q),\qquad T_+(Q)\le h^2(X,Q).
+\end{equation}
+
+\subsection{Fixed-source persistence}\label{sec:persistence}
+
+The following persistence argument follows the mechanism of Liang Chen
+\cite[Proposition~5.1]{Chen}; we give a self-contained proof.
+
+\begin{proposition}[Fixed-source persistence]\label{prop:persist}
+Let $\cE$ be a reflexive coherent sheaf on $W$ with actual restriction
+$Q=\cE/\cJ\cE$. Then
+\begin{equation}\label{eq:persistence}
+ \dim_{\C}H^1(U,\cE|_U)\ge h^1(X,Q)-T_+(Q)-T_-(Q).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For every $j\in\Z$, set $\cE_j:=\cE\otimes\cJ^j=\cE(-jX)$. Since the
+Cartier equation of $X$ is $\cE$-regular and $\cJ|_X\simeq\OO_X(H)$, we
+have short exact sequences
+\begin{equation}\label{eq:Cartierseq}
+ 0\longrightarrow\cE_{j+1}\longrightarrow\cE_j
+  \longrightarrow i_*Q(jH)\longrightarrow 0.
+\end{equation}
+Because $p:W\to\Spec R_H$ is proper and an isomorphism away from $\{\mfr\}$,
+every higher cohomology group $H^a(W,\cE_j)$ ($a>0$) is a finitely
+generated $R_H$-module supported at $\{\mfr\}$, hence of finite length
+over $R_H$ (equal to its $\C$-dimension). Since $\cJ$ is $p$-ample,
+relative Serre vanishing \cite[Theorem~III.5.2]{Hartshorne} implies
+$H^a(W,\cE_j)=0$ for all $a>0$ and $j\gg 0$. Summing the $H^2$-segment of
+\eqref{eq:Cartierseq} downward from such a $j$ to $j=1$ gives
+\[
+ \dim_{\C}H^2(W,\cE_1)\le\sum_{j\ge 1}h^2(X,Q(jH))=T_+(Q).
+\]
+Writing $H_{\cE}:=H^1(W,\cE)$ for our fixed source group, the $j=0$ exact
+sequence $H_{\cE}\to H^1(X,Q)\to H^2(W,\cE_1)$ yields
+\begin{equation}\label{eq:source}
+ \dim_{\C}H_{\cE}\ge h^1(X,Q)-T_+(Q).
+\end{equation}
+
+Next, for any integer $s\ge 0$, the quotient $\cE_{-s}/\cE=\cE(sX)/\cE$
+admits a filtration whose successive quotients are
+$i_*Q(-H),\ldots,i_*Q(-sH)$. Therefore
+$\dim_{\C}H^0(W,\cE(sX)/\cE)\le\sum_{j=1}^s h^0(X,Q(-jH))\le T_-(Q)$.
+The exact sequence $0\to\cE\to\cE(sX)\to\cE(sX)/\cE\to 0$ therefore bounds
+the kernel from the fixed source $H_{\cE}$:
+\begin{equation}\label{eq:kernel}
+ \dim_{\C}\ker\bigl(H_{\cE}\longrightarrow H^1(W,\cE(sX))\bigr)
+ \le T_-(Q)\qquad(\forall\,s\ge 0).
+\end{equation}
+
+We claim that the kernel of the restriction map
+$H_{\cE}\to H^1(U,\cE|_U)$ equals the increasing union of the kernels in
+\eqref{eq:kernel}. Since $W$ is separated and quasi-compact, we may cover
+$W$ by finitely many affine opens $\{W_a\}$ on each of which $X$ is cut
+out by a single regular element $t_a\in\OO_W(W_a)$. All finite
+intersections $W_{a_0\cdots a_p}$ are affine, and the principal open
+subsets $U_a=W_a\setminus V(t_a)$ form an affine cover of $U$ whose finite
+intersections are likewise affine. Thus $H^1(W,\cE(sX))$ and
+$H^1(U,\cE|_U)$ are computed by the \v{C}ech complexes on $\{W_a\}$ and
+$\{U_a\}$, respectively. For a \v{C}ech $1$-cocycle of $\cE$ whose image
+in $\cE|_U$ is the coboundary of a $0$-cochain on $\{U_a\}$, the finitely
+many local cochains have bounded pole orders in the $t_a$, hence come from
+a $0$-cochain of $\cE(sX)$ for some $s\ge 0$. Subtracting its coboundary
+gives a $1$-cocycle of $\cE(sX)$ that vanishes after inverting the Cartier
+equations; because those equations act injectively on $\cE(sX)$, the
+difference already vanishes on $\{W_{ab}\}$. Hence every class in
+$\ker(H_{\cE}\to H^1(U,\cE|_U))$ dies in $H^1(W,\cE(sX))$ for some finite
+$s$. Because $H_{\cE}$ is finite-dimensional, the increasing union of the
+subspaces in \eqref{eq:kernel} has dimension at most $T_-(Q)$. Subtracting
+this from \eqref{eq:source} proves \eqref{eq:persistence}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quant}]
+Combining Lemma~\ref{lem:length}, Proposition~\ref{prop:persist},
+\eqref{eq:tails}, and \eqref{eq:Eulercentered} yields
+\[
+ \defic(M)
+ \ge h^1(X,Q)-h^0(X,Q)-h^2(X,Q)
+ =-\chi(Q)
+ =r\delta+\frac{rh}{2}\sum_i w_i\left(\frac{1}{4}-a_i^2+D_{G_i}\right).
+\]
+Since $-\chi(Q)\in\Z$ and $\defic(M)\ge 0$, taking the ceiling gives
+\eqref{eq:quantbasic}.
+\end{proof}
+
+\subsection{Boundary estimate at $\lambda=5$}
+
+\begin{proposition}[Controlled boundary loss at $\lambda=5$]\label{prop:boundary}
+Assume $\lambda=5$. Then every nonzero finitely generated reflexive
+$R_H$-module $M$ of rank $r$ satisfies
+\[
+ \defic(M)\ge\max\bigl\{0,\lceil r(\delta-2)\rceil\bigr\}.
+\]
+More precisely, for the centered restriction $Q$ with HN slopes in
+$[2,3)$ and $a_3:=h^0(X,Q^\vee\otimes\omega_X(-3H))$, one has
+$\defic(M)\ge -\chi(Q)-2a_3$ and $a_3\le r$.
+\end{proposition}
+\begin{proof}
+Since $\mu_{\max}(Q)<3$, the negative tail still satisfies
+$T_-(Q)\le h^0(X,Q)$ by Lemma~\ref{lem:koszul}. Put
+$T:=Q^\vee\otimes\omega_X$ and $a_j:=h^0(X,T(-jH))$. Now
+$\mu_{\max}(T)=\lambda-\mu_{\min}(Q)\le 3$, so $a_j=0$ for $j\ge 4$.
+The exact Koszul sequence of Lemma~\ref{lem:koszul} gives
+$a_0\ge 2a_1-a_2$ and $a_1\ge 2a_2-a_3$; adding them gives
+$a_1+a_2\le a_0+a_3$, hence
+\[
+ T_+(Q)=a_1+a_2+a_3\le a_0+2a_3=h^2(X,Q)+2a_3.
+\]
+Proposition~\ref{prop:persist} and Lemma~\ref{lem:length} therefore yield
+$\defic(M)\ge -\chi(Q)-2a_3$.
+
+It remains to show that any torsion-free sheaf $\cF$ on $X$ with
+$\mu_{\max}(\cF)\le 0$ satisfies $h^0(X,\cF)\le\rk(\cF)$. Let $a\ge 0$ be the
+generic rank of the image of $H^0(X,\cF)\otimes\OO_X\to\cF$. If $a=0$, then
+$h^0(X,\cF)=0\le\rk(\cF)$. Otherwise choose $a$ generically independent
+sections and let $\cF_0\subset\cF$ be the saturation of their image in $\cF$,
+so that $\cF/\cF_0$ is torsion-free and $\rk(\cF_0)=a$. Since $\mu_{\max}(\cF)\le 0$,
+we have $c_1(\cF_0)H\le 0$. Meanwhile, the induced map
+$\OO_X^a\to\cF_0\hookrightarrow\cF_0^{**}$ has generically nonzero
+determinant, so its zero divisor is effective of $H$-degree
+$c_1(\cF_0^{**})H=c_1(\cF_0)H\le 0$. By ampleness of $H$, this zero divisor is
+empty. Because $\cF_0^{**}$ is locally free on the smooth surface $X$,
+$\OO_X^a\to\cF_0^{**}$ is an isomorphism, forcing $\cF_0=\OO_X^a$. Every
+global section of $\cF$ maps to zero at the generic point of the
+torsion-free quotient $\cF/\cF_0$, hence factors through $\cF_0=\OO_X^a$; thus
+$h^0(X,\cF)=a\le\rk(\cF)$. Applying this to $\cF=T(-3H)$ gives $a_3\le r$, and
+combining with \eqref{eq:Eulercentered} completes the proof.
+\end{proof}
+
+\begin{remark}
+At $\lambda=5$, the third dual twist can genuinely have sections: on a
+smooth degree-$9$ hypersurface $X\subset\PP^3$ with hyperplane class $H$,
+$K_X=5H$ and $Q=\OO_X(2H)$ lies in $[2,3)$, yet
+$Q^\vee\otimes\omega_X(-3H)=\OO_X$ has $a_3=1$. This shows why the proof
+of Theorem~\ref{thm:quant} cannot be extended verbatim to $\lambda=5$,
+though it does not disprove a lossless bound at $\lambda=5$.
+\end{remark}
+
+\section{An effective Veronese consequence}\label{sec:veronese}
+
+\begin{corollary}[Veronese restriction of scalars]\label{cor:veronese}
+For any $(X,H)$ and any nonzero finitely generated reflexive $R_H$-module
+$M$ of rank $r$:
+\begin{enumerate}
+\item Every integer $d\ge 1$ with $5d>\lambda$ satisfies
+      \begin{equation}\label{eq:Veronese}
+       \defic(M)\ge\max\left\{0,
+       \left\lceil\frac{dr(\Theta-3d^2 h)}{24}\right\rceil\right\}.
+      \end{equation}
+\item If $5d=\lambda$, then
+      \[
+       \defic(M)\ge\max\left\{0,
+       \left\lceil dr\left(\frac{\Theta-3d^2 h}{24}-2\right)\right\rceil\right\}.
+      \]
+\end{enumerate}
+In particular, $\defic(M)\ge\lceil r\,C_{\mathrm{eff}}^+(X,H)\rceil$,
+where $C_{\mathrm{eff}}^+(X,H)$ is the maximum of $0$,
+$d(\Theta-3d^2 h)/24$ over the finite set $\{d\in\Z_{\ge 1}:5d>\lambda,\,3d^2 h<\Theta\}$,
+and $d((\Theta-3d^2 h)/24-2)$ if $\lambda/5\in\Z_{\ge 1}$.
+\end{corollary}
+\begin{proof}
+Consider the $d$th Veronese subring $T_{dH}\subset T_H$, which is a finite
+inclusion. In the graded function fields,
+$\Frac T_{dH}\simeq\C(X)(t^d)\subset\C(X)(t)\simeq\Frac T_H$ has degree
+$d$. Because $\mfr_T$ is the unique prime of $T_H$ lying over
+$\mfr_{T_{dH}}=(T_{dH})_{>0}$, completion of this finite local extension
+yields
+\[
+ R_H\simeq (T_H)_{\mfr_T}\otimes_{(T_{dH})_{\mfr_{T_{dH}}}}R_{dH}.
+\]
+Both $R_{dH}$ and $R_H$ are domains, so $R_{dH}\subset R_H$ is a finite
+local inclusion of generic rank $d$. Restricting scalars turns $M$ into a
+finitely generated $R_{dH}$-module of rank $dr$.
+
+This restricted $R_{dH}$-module is reflexive: it is torsion-free; at the
+closed point, $\sqrt{\mfr_{dH}R_H}=\mfr$ implies
+$H^i_{\mfr_{dH}}(M)\simeq H^i_{\mfr}(M)$ as $\C$-vector spaces for all
+$i$, so $\depth_{\mfr_{dH}}(M)\ge 2$ and the deficiency $\defic(M)$ is
+unchanged (not multiplied by $d$); Before completion, the map on punctured cones is the $d$th-power map
+between the associated $\C^*$-bundles, hence is finite \'etale in
+characteristic zero. By the displayed completion isomorphism, the map of
+completed punctured spectra is its base change, and is therefore finite
+\'etale as well; consequently, pushforward preserves local freeness there. Hence $M$ is
+torsion-free and $S_2$ over the normal domain $R_{dH}$, hence reflexive.
+Applying Theorem~\ref{thm:quant} (or Proposition~\ref{prop:boundary} when
+$5d=\lambda$) to the polarization $dH$, whose invariants are $h_d=d^2 h$,
+$\lambda_d=\lambda/d$, and the same $\Theta$, yields the result.
+\end{proof}
+
+\section{Examples and failure of unrestricted tail domination}\label{sec:examples}
+
+\subsection{Complete-quadrangle Kummer covers with nonproportional $K_X$}
+
+We construct an explicit example in the range of Theorem~\ref{thm:quant}
+that lies outside the subcanonical condition $K_X\equiv 4H$ of \cite{Chen}.
+Following Hirzebruch \cite{Hirzebruch} and Anghel \cite{AnghelACM}, choose
+four distinct points in $\PP^2$ in general linear position (no three
+collinear), say $(1:0:0)$, $(0:1:0)$, $(0:0:1)$, and $(1:1:1)$, and let
+$\widetilde{\PP}^2\to\PP^2$ be their blowup, with pullback line class $l$
+and exceptional curves $e_1,\ldots,e_4$. The six joining lines have
+equations $z,y,y-z,x,x-z,x-y$; their strict transforms together with
+$e_1,\ldots,e_4$ form a simple normal crossings divisor
+\[
+ \Delta_{\widetilde{\PP}^2}=6l-2\sum_{i=1}^4 e_i=-2K_{\widetilde{\PP}^2}
+\]
+having $10$ smooth rational components and $15$ transverse crossings
+($12$ line--exceptional crossings and $3$ crossings of opposite lines),
+with $3$ crossings on each component.
+
+For any integer $n\ge 2$, let $\pi_n:X_n\to\widetilde{\PP}^2$ be the
+normalized Kummer cover obtained by adjoining $n$th roots of the ratios of
+the first five line equations to the sixth. Evaluating valuations along
+the first five strict transforms yields the $5\times 5$ identity matrix,
+so these five ratios generate a subgroup $(\Z/n)^5\subset\C(\widetilde{\PP}^2)^*/\C(\widetilde{\PP}^2)^{*n}$
+and $\deg\pi_n=n^5$. The inertia labels along the $10$ branch components
+lie in $(\Z/n)^6/\langle(1,\ldots,1)\rangle$: the six strict transforms
+carry the standard basis vectors $v_1,\ldots,v_6$, while each exceptional
+curve carries the sum of the three incident line labels. At each of the
+$15$ crossings, the pair of inertia labels spans a direct summand of
+$(\Z/n)^5$: two opposite lines give the $2\times 2$ identity minor, while
+a line and an incident exceptional curve give a $2\times 2$ minor
+$\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$ of integer
+determinant $1$, which is a unit modulo every $n\ge 2$. Passing to strict
+henselizations (equivalently, \'etale locally or on completed local rings),
+local units admit $n$th roots, so the normalized cover decomposes locally
+into disjoint standard Kummer charts $z_1^n=u_1,\,z_2^n=u_2$ (or their
+one- and zero-branch analogues). Thus $X_n$ is smooth for every integer
+$n\ge 2$, prime or composite.
+
+Let $R_{ij}$ be the reduced inverse image of the strict transform of the
+line joining vertices $i$ and $j$, and $F_i$ the reduced inverse image of
+$e_i$. The six effective divisors $D_{ij}:=R_{ij}+F_i+F_j$ are linearly
+equivalent via the Kummer root functions and have empty common
+intersection; let $J_n$ denote their linear equivalence class, so
+$n J_n\sim\pi_n^* l$. Put $E_n:=\sum_{i=1}^4 F_i$ and
+$C_n:=2J_n-E_n$, so $n C_n\sim\pi_n^*(2l-\sum e_i)$. For each of the
+three partitions $\{1,2,3,4\}=\{i,j\}\sqcup\{k,l\}$, the divisor
+$D_{ij}+D_{kl}-E_n=R_{ij}+R_{kl}$ is an effective representative of $C_n$,
+and these three representatives have empty common intersection on $X_n$.
+Thus both $J_n$ and $C_n$ are globally generated.
+
+Consider the divisor $H_b:=J_n+b C_n$ for any integer $b\ge 1$, which is
+globally generated. Setting $C:=2l-\sum_{i=1}^4 e_i$ on $\widetilde{\PP}^2$,
+the class $C$ is nef (being the basepoint-free conic pencil through the
+four vertices), every irreducible curve $\Gamma\subset\widetilde{\PP}^2$
+not equal to an $e_i$ satisfies $l\cdot\Gamma>0$, each exceptional curve
+satisfies $(l+bC)\cdot e_i=b>0$, and $(l+bC)^2=1+4b>0$. By the
+Nakai--Moishezon criterion, $l+bC$ is ample on $\widetilde{\PP}^2$, so its
+finite pullback $n H_b\sim\pi_n^*(l+bC)$---and hence $H_b$---is ample.
+
+The projection formula, Hurwitz ramification formula, and topological
+Euler stratification (the branch complement has Euler characteristic $2$,
+each of the $10$ punctured $\PP^1$ strata has Euler characteristic $-1$,
+and the $15$ crossings contribute $15$, with covering degrees
+$n^5,n^4,n^3$) give
+\begin{gather*}
+ J_n^2=n^3,\qquad J_n C_n=2n^3,\qquad C_n^2=0,\qquad
+ K_{X_n}\sim (n-2)(J_n+C_n),\\
+ K_{X_n}^2=5n^3(n-2)^2,\qquad
+ c_2(X_n)=n^3(2n^2-10n+15),\qquad
+ \Theta(X_n)=n^3(n^2-10).
+\end{gather*}
+
+\begin{example}[Nonproportional canonical class in $\lambda<5$]\label{ex:n7b2}
+Take $n=7$ and $H=H_2=J_7+2C_7$. The invariants are:
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$h$ & $k$ & $K_X^2$ & $c_2(X)$ & $\Theta$ & $\lambda$ & $\delta$ \\
+\midrule
+$3087$ & $12005$ & $42875$ & $14749$ & $13377$ & $35/9$ & $343/2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\lambda=35/9<5$, and $K_X=5(J_7+C_7)$ is not numerically
+proportional to $H=J_7+2C_7$: indeed $K_X C_7/(H C_7)=5\ne 35/9$ (and
+$K_X^2 h-k^2=-11{,}764{,}900\ne 0$). Theorem~\ref{thm:quant} yields
+\[
+ \defic(M)\ge\left\lceil\frac{343\,r}{2}\right\rceil
+\]
+for every nonzero reflexive $R_H$-module $M$ of rank $r$ (in particular,
+$\defic(M)\ge 172$ for $r=1$). On the same surface $X_7$, the polarization
+$H'=H_1=J_7+C_7$ has $(H')^2=1715$, $K_X\sim 5H'$ ($\lambda=5$), and
+$\delta'=343$; Proposition~\ref{prop:boundary} gives
+$\defic_{R_{H'}}(M)\ge 341\,r$.
+\end{example}
+
+\begin{example}[Recovery of Liang Chen's coefficient and Veronese range]
+When $K_X\equiv 4H$, we have $\lambda=4<5$ and $K_X^2=16h$, so Noether's
+formula gives
+\[
+ \delta=\frac{\Theta-3h}{24}=\frac{15h}{8}-\chi(\OO_X),
+\]
+recovering the numerical coefficient of \cite[Main claim~1.1]{Chen}. For
+instance, the $n=6$ member of the quadrangle Kummer family with
+$H=J_6+C_6$ has $h=1080$, $\chi(\OO_X)=1926$, and $\delta=99$.
+
+At higher slope, take the $n=20$ member with $H=J_{20}+C_{20}$, where
+$h=40{,}000$, $\Theta=3{,}120{,}000$, and $\lambda=18$. Choosing $d=4$
+satisfies $5d=20>\lambda$ and $3d^2 h=1{,}920{,}000<\Theta$, so
+Corollary~\ref{cor:veronese} yields $\defic(M)\ge 200{,}000\,r$ for every
+nonzero reflexive $R_H$-module of rank $r$.
+\end{example}
+
+\subsection{Failure of unrestricted tail domination for $\lambda\ge 5$}
+
+The slope cutoff $\lambda<5$ in \eqref{eq:tails} is genuinely needed for
+the two-section tail argument. Let $X\subset\PP^3$ be a smooth
+degree-$13$ hypersurface with hyperplane class $H$. Then $K_X=9H$
+($\lambda=9$), and $Q:=\OO_X(4H)$ (the restriction of the reflexive
+extension $\cJ^4$) has slope $4\in[\frac{9}{2}-\frac{1}{2},\,\frac{9}{2}+\frac{1}{2})=[4,5)$.
+For $0\le a<13$, $h^0(X,\OO_X(aH))=\binom{a+3}{3}$, whereas
+$H^0(X,\OO_X(aH))=0$ for $a<0$; Serre duality gives
+$h^2(X,\OO_X(bH))=h^0(X,\OO_X((9-b)H))$. Hence
+\[
+ h^0(Q)=35,\qquad h^2(Q)=56,\qquad
+ T_-(Q)=20+10+4+1=35,
+\]
+\[
+ T_+(Q)=35+20+10+4+1=70>56=h^2(Q).
+\]
+Thus $T_+(Q)\le h^2(Q)$ fails for an arbitrary centered restriction when
+$\lambda\ge 5$. Notice that here $\Theta=13(4-13^2)=-2145$ and
+$\delta=-91<0$, so this example refutes the unconditional tail inequality
+rather than the possibility of a general deficiency bound when
+$\Theta>3h$.
+
+Note also that when $\Theta>3h$, Theorem~\ref{thm:sharp} already implies
+$\defic(M)\ge 1$ for every nonzero reflexive $R_H$-module $M$ regardless
+of $\lambda$, since $\defic(M)=0$ would force $\depth_{\mfr}(M)=3$ and
+make $M$ an MCM module. Conversely, a positive surplus $3h-\Theta>0$ alone
+never forces positive deficiency, as shown by $(\PP^2,\OO_{\PP^2}(2))$
+where $3h-\Theta=9>0$ and $R_H$ itself has $\defic(R_H)=0$.
+
+\section{Further questions}\label{sec:questions}
+
+We conclude with four natural questions left open by the methods above.
+
+\begin{enumerate}
+\item \emph{Unrestricted quantitative deficiency.} When $\Theta>3h$ and
+      $\lambda\ge 5$, does every nonzero reflexive $R_H$-module of rank
+      $r$ still satisfy $\defic(M)\ge\lceil r(\Theta-3h)/24\rceil$? As
+      Section~\ref{sec:examples} shows, answering this affirmatively
+      requires replacing the naive two-section bound $T_+(Q)\le h^2(Q)$
+      by a sharper persistence or cohomological control.
+\item \emph{Sharpness at $\lambda=5$.} Can the loss term $2r$ in
+      Proposition~\ref{prop:boundary} be improved or eliminated, for
+      instance on the $n=7$, $H'=J_7+C_7$ Kummer-cover surface where $\delta'=343$
+      and our bound gives $341r$?
+\item \emph{Optimality of the ACM replacement band.} Is the threshold
+      $24/r$ in Corollary~\ref{cor:ACMband} optimal, or does local-to-ACM
+      same-rank replacement hold on a wider positive-surplus region?
+\item \emph{Geometry of boundary Ulrich bundles.} When $\Theta=3h$,
+      Theorem~\ref{thm:sharp} characterizes boundary MCM existence by
+      $\mu_H$-semistable $H$-Ulrich bundles $\cU$ with $\Delta(\cU)=0$ and
+      $c_1(\cU)/r\equiv (K_X+3H)/2$; by discriminant additivity, the Hodge
+      index theorem, and the Kobayashi--Hitchin correspondence
+      \cite[Theorem~3.4.1, Chapter~7]{HL}, their stable Jordan--H\"older
+      factors are locally free and projectively flat. What is the
+      geometric classification of polarized surfaces $(X,H)$ with
+      $\Theta=3h$ admitting such bundles?
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Computational note.} All proofs in this paper are
+purely algebraic-geometric and self-contained. An auxiliary
+standard-library Python script verifying the integer packing identities,
+Riemann--Roch expansions, Kummer-surface invariants, Veronese bounds, and
+hypersurface tail counts is archived alongside the source files.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{AnghelACM}
+C.~Anghel,
+\emph{Polarized varieties without arithmetically Cohen--Macaulay bundles
+and section rings without graded maximal Cohen--Macaulay modules in
+characteristic zero},
+arXiv:2609.15589v1 (2026).
+
+\bibitem{AnghelSurvey}
+C.~Anghel,
+\emph{The recent counterexamples to the Eisenbud--Schreyer--Weyman Ulrich
+problem (2003) and to Hochster's small Cohen--Macaulay conjecture (1973):
+a survey, with a generalization to arbitrary dimension},
+arXiv:2610.30027v1 (2026).
+
+\bibitem{BrunsHerzog}
+W.~Bruns and J.~Herzog,
+\emph{Cohen--Macaulay Rings},
+Cambridge Studies in Advanced Mathematics~39, Cambridge University Press,
+1993.
+
+\bibitem{Chen}
+L.~Chen,
+\emph{A local cohomology obstruction to small Cohen--Macaulay modules},
+arXiv:2609.24142v1 (2026).
+
+\bibitem{ChenSun}
+X.~Chen and S.~Sun,
+\emph{Algebraic tangent cones of reflexive sheaves},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2020}, no.~24, 10042--10063.
+doi:10.1093/imrn/rny276.
+
+\bibitem{Hartshorne}
+R.~Hartshorne,
+\emph{Algebraic Geometry},
+Graduate Texts in Mathematics~52, Springer-Verlag, New York, 1977.
+
+\bibitem{Hirzebruch}
+F.~Hirzebruch,
+\emph{Arrangements of lines and algebraic surfaces},
+in \emph{Arithmetic and Geometry}, Vol.~II, Progress in Mathematics~36,
+Birkh\"auser, Boston, 1983, pp.~113--140.
+
+\bibitem{HL}
+D.~Huybrechts and M.~Lehn,
+\emph{The Geometry of Moduli Spaces of Sheaves},
+2nd ed., Cambridge Mathematical Library, Cambridge University Press, 2010.
+
+\bibitem{Matsumura}
+H.~Matsumura,
+\emph{Commutative Ring Theory},
+Cambridge Studies in Advanced Mathematics~8, Cambridge University Press,
+1986.
+
+\bibitem{OpenAI}
+OpenAI,
+\emph{A Complete Local Domain without a Small Cohen--Macaulay Module},
+preprint dated September~23, 2026,
+\url{https://github.com/openai/math/blob/faee2cf485a8/preprints/A-Complete-Local-Domain-Without-a-Small-Cohen-Macaulay-Module-September-23-2026/paper.pdf}
+(the local $\Theta\le 6h$ obstruction is also exposited in
+\cite[\S\S 8, 10]{AnghelSurvey}).
+
+\bibitem{Stacks}
+The Stacks Project Authors,
+\emph{The Stacks Project},
+\url{https://stacks.math.columbia.edu},
+Tags \href{https://stacks.math.columbia.edu/tag/090U}{090U},
+\href{https://stacks.math.columbia.edu/tag/0AUK}{0AUK},
+\href{https://stacks.math.columbia.edu/tag/0AVB}{0AVB}, and
+\href{https://stacks.math.columbia.edu/tag/0AVT}{0AVT}.
+
+\end{thebibliography}
+
+\end{document}
