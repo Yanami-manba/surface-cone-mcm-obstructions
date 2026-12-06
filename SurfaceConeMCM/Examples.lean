@@ -60,7 +60,7 @@ theorem prove_segre_products_and_uncovered_cones : SegreProductsAndUncoveredCone
       have hterm1 :
           ((m : ℚ) - 1) * (2 * (Nat.choose (m - 2) 2 : ℚ)) * d_Y =
             ((m : ℚ) - 1) * (((m : ℚ) - 2) * ((m : ℚ) - 3)) * d_Y := by
-        rw [hc2]
+        rw [hc2]; ring
       have hterm2 :
           ((m : ℚ) + 1) * (2 * (Nat.choose m 2 : ℚ)) * d_Y =
             ((m : ℚ) + 1) * ((m : ℚ) * ((m : ℚ) - 1)) * d_Y := by
@@ -132,8 +132,8 @@ theorem prove_kummer_quadrangle_surfaces_and_gap_cones : KummerQuadrangleAndSurf
       exact three_dvd_kummer_theta n
     · intro p b
       refine ⟨?_, ?_⟩
-      · unfold bl4Dot; simp; ring
-      · unfold bl4Dot; simp; ring
+      · congr 1; unfold bl4Dot; simp; ring
+      · congr 1; unfold bl4Dot; simp; ring
   · refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
     exact not_prior_ac2611_of_bounds (by norm_num) (by norm_num) (by norm_num)
   · refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩

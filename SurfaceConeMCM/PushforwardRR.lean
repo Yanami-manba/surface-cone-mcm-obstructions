@@ -63,7 +63,16 @@ theorem prove_todd_and_pushforward_rr : ToddAndPushforwardRRProp := by
       have hdel : (delta_G / (2 * u ^ 2)) * (24 * u ^ 2) = 12 * delta_G := by
         field_simp
         ring
-      linear_combination 24 * u ^ 2 * hv_mul + hdel
+      calc
+        (12 * v + 12 * a_G ^ 2 - (m + 1)) * d * u ^ 2
+            = ((v / 2 + a_G ^ 2 / 2 - (m + 1) / 24) * d) * (24 * u ^ 2) := by ring
+        _ = ((a_G ^ 2 * d + z_sq + nu_K - K2 / 4) / 2 - delta_G / (2 * u ^ 2) -
+              nu_K / 2 + (K2 + c2) / 12) * (24 * u ^ 2) := by rw [hv_mul]
+        _ = 12 * (a_G ^ 2 * d + z_sq + nu_K - K2 / 4) * u ^ 2 -
+              (delta_G / (2 * u ^ 2)) * (24 * u ^ 2) -
+              12 * nu_K * u ^ 2 + 2 * (K2 + c2) * u ^ 2 := by ring
+        _ = 12 * (a_G ^ 2 * d + z_sq + nu_K - K2 / 4) * u ^ 2 - 12 * delta_G -
+              12 * nu_K * u ^ 2 + 2 * (K2 + c2) * u ^ 2 := by rw [hdel]
     dsimp [I_XH, D_G]
     field_simp
     linarith

@@ -145,6 +145,7 @@ lemma cone_master_identity (C : PolarizedConePackage) (r : ℕ) (hr : 0 < r)
       have hu_ne : (f.u : ℚ) ≠ 0 := by exact_mod_cast (ne_of_gt f.hu_pos)
       unfold AlignedHNFactor.slope
       field_simp
+      ring
     rw [hcongr, list_sum_div_const]
     have hsum_b :
         (fs.map (fun f : AlignedHNFactor C.d => (f.b_deg : ℚ))).sum = (F.degF : ℚ) := by
@@ -359,7 +360,7 @@ theorem prove_acm_replacement_band : ACMReplacementBandProp := by
     rw [hFN] at hk_eq
     have hr_pos : (0 : ℚ) < (r : ℚ) := by exact_mod_cast hr
     have hd_pos : (0 : ℚ) < (C.d : ℚ) := by exact_mod_cast C.hd
-    have hd_ne : (C.d : ℚ) ≠ 0 := ne_of_gt hd_pos
+    have _hd_ne : (C.d : ℚ) ≠ 0 := ne_of_gt hd_pos
     have hk_le : (k : ℚ) ≤ -(r : ℚ) * C.I_rat / 24 := by
       have hmul := mul_le_mul_of_nonneg_left heps_le
         (le_of_lt (div_pos (mul_pos hr_pos hd_pos) (by norm_num : (0 : ℚ) < 2)))
@@ -401,7 +402,7 @@ private lemma list_term_le_sum {α : Type} (l : List α) (f : α → ℚ)
 and right-endpoint counterexample invariants in every dimension `m ≥ 2`. -/
 theorem prove_ulrich_replacement_band_and_endpoints : UlrichReplacementBandProp := by
   refine ⟨?_, ?_, ?_⟩
-  · intro C r hr hd2 hnonneg hband
+  · intro C r hr hd2 _hnonneg hband
     have hr_pos : (0 : ℚ) < (r : ℚ) := by exact_mod_cast hr
     have hd_pos : (0 : ℚ) < (C.d : ℚ) := by exact_mod_cast C.hd
     have hd_ge2 : (2 : ℚ) ≤ (C.d : ℚ) := by exact_mod_cast hd2
@@ -529,7 +530,7 @@ theorem prove_ulrich_replacement_band_and_endpoints : UlrichReplacementBandProp 
     · rintro ⟨U⟩
       exact ⟨C.completeMCM r hr (C.sectionModule r hr (C.ulrichToACM r hr U))⟩
   · refine ⟨by norm_num, by norm_num, by omega⟩
-  · intro m hm3
+  · intro m _hm3
     refine ⟨?_, by norm_num, ?_⟩
     · dsimp; ring
     · have h1 : ((-(m : ℤ) + ((m : ℤ) + 1)) * 2 / 2 : ℤ) = 1 := by omega
