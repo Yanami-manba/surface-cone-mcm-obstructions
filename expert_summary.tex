@@ -2,11 +2,11 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=0.62in]{geometry}
+\usepackage[margin=0.60in]{geometry}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,urlcolor=blue!55!black]{hyperref}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{3.5pt}
+\setlength{\parskip}{3.2pt}
 \newcommand{\C}{\mathbf C}
 \newcommand{\Z}{\mathbf Z}
 \newcommand{\PP}{\mathbf P}
@@ -19,19 +19,21 @@
 \newcommand{\rk}{\operatorname{rk}}
 \newcommand{\ch}{\operatorname{ch}}
 \newcommand{\mfr}{\mathfrak m}
+\newcommand{\nfr}{\mathfrak n}
 \newcommand{\epslat}{\varepsilon_{\mathrm{lat}}}
 \pagestyle{empty}
 \begin{document}
 {\large\bfseries Sharp Local Cohen--Macaulay Obstructions and Boundary Ulrich Equivalence}\\[-1pt]
 {\small One-page mathematical summary (synced with \texttt{main.tex}) \hfill December 2026}
-\vspace{2pt}\hrule\vspace{4pt}
+\vspace{2pt}\hrule\vspace{3.5pt}
 
-\textbf{Setup.} Let $X/\C$ be a smooth connected projective variety of dimension $m\ge 2$, $H$ an ample globally generated Cartier divisor, $T_H=\bigoplus_{n\ge 0}H^0(X,\OO_X(nH))$ (not assumed generated in degree $1$), $\mfr_T=(T_H)_{>0}$, and $R_H=\widehat{(T_H)_{\mfr_T}}$. Set
+\textbf{Setup and conventions.} Let $X/\C$ be a smooth connected projective variety of dimension $m\ge 2$, $H$ an ample globally generated Cartier divisor, $T_H=\bigoplus_{n\ge 0}H^0(X,\OO_X(nH))$ (not assumed generated in degree $1$), $\mfr_T=(T_H)_{>0}$, and $R_H=\widehat{(T_H)_{\mfr_T}}$. Set
 \[
- d=H^m,\qquad \lambda=\frac{K_X\cdot H^{m-1}}{d},\qquad
- I(X,H)=\bigl(K_X^2-2c_2(X)\bigr)\cdot H^{m-2}-(m+1)H^m
- \quad\bigl(=3(\sigma(X)-H^2)\text{ when }m=2\bigr).
+ d=H^m,\quad \lambda=\frac{K_X\cdot H^{m-1}}{d},\quad
+ I(X,H)=\bigl(K_X^2-2c_2(X)\bigr)\cdot H^{m-2}-(m+1)H^m,\quad
+ \sigma_{X,H}=d+\frac{I(X,H)}{3},\quad \lambda_{X,H}=\lambda+m-2
 \]
+(when $m=2$, $\sigma_{X,H}=\sigma(X)$ is the topological signature and $\lambda_{X,H}=\lambda$). For a torsion-free sheaf $G$ of rank $u\ge 1$ on $X$, we use the \emph{normalized} $H$-slope $\mu(G)=\frac{c_1(G)\cdot H^{m-1}}{ud}$ and discriminant $\Delta(G)=2uc_2(G)-(u-1)c_1(G)^2$.
 
 \textbf{Theorem 1.1 (Sharp local small-CM obstruction and boundary Ulrich equivalence).}
 \begin{enumerate}
@@ -43,13 +45,13 @@
 On $0\le -I(X,H)<24/r$, rank-$r$ MCM existence over $R_H$ is equivalent to rank-$r$ $H$-ACM vector-bundle existence on $X$. For $d\ge 2$ on $0\le -I(X,H)<12(d-1)/(rd)$, it is equivalent to rank-$r$ $H$-Ulrich vector-bundle existence; $(\PP^2,\OO_{\PP^2}(2),r=1)$ ($m=2$) and smooth quadrics $(Q_m\subset\PP^{m+1},\OO_{Q_m}(1),r=1)$ ($m\ge 3$) show that the right endpoint $12(d-1)/(rd)$ cannot be uniformly included.
 
 \textbf{Proof mechanism (Lemma 4.1 \& Section 5).}
-Choose $m+1$ sections of $\OO_X(H)$ without common zero, giving a finite flat map $f:X\to D=\PP^m$ (with hyperplane class $h=c_1(\OO_D(1))$) and the regular completed cone model $g:W\to V=\operatorname{Bl}_{\mathfrak n}\Spec A\to\Spec A$ ($A=\C[[x_0,\ldots,x_m]]$) with $\cI=\OO_V(-D)$, $\cJ=\cI\OO_W=\OO_W(-X)$, and $\cI|_D\simeq\OO_D(1)$.
+Choose $m+1$ sections of $\OO_X(H)$ without common zero, giving a finite flat map $f:X\to D=\PP^m$ (with hyperplane class $h=c_1(\OO_D(1))$) and the regular completed cone model $g:W\to V=\operatorname{Bl}_{\nfr}\Spec A\to\Spec A$ ($A=\C[[x_0,\ldots,x_m]]$, $\nfr=(x_0,\ldots,x_m)A$) with $\cI=\OO_V(-D)$, $\cJ=\cI\OO_W=\OO_W(-X)$, and $\cI|_D\simeq\OO_D(1)$.
 \begin{itemize}
-\item[(a)] \emph{Fractional-part lattice inequality \& rigidity (Lemma 4.1).} For any torsion-free coherent $L'$ of rank $N$ on $V$ trivialized off $D$, its actual restriction $F=L'/\cI L'$ satisfies $N\epslat(F):=N\bigl(v(F)-\{m(F)\}(1-\{m(F)\})\bigr)\in 2\Z_{\ge 0}$, where $m(F)=\frac{c_1(F)\cdot h^{m-1}}{N}$ and $v(F)=\frac{2\ch_2(F)\cdot h^{m-2}}{N}-m(F)^2$. On $\PP^2$, this gives $\min_{t\in\Z}\chi(\PP^2,F(t))=\frac{N}{2}\epslat(F)\ge 0$ (matching $\chi(X,P_{\mathrm{old}})\ge 0$ in \texttt{arXiv:2610.30027v1}, \S 12(1) via $P_{\mathrm{old}}=P(-2H)$). When $F$ is torsion-free and $\epslat(F)=0$, with $q=\lfloor m(F)\rfloor$ and $s=N\{m(F)\}$, DVR Smith exponents at $\eta_D$ and codimension-two reflexive extension on $V$ and $\PP^m$ force $\cI^{q+1}\OO_V^N\subset L'\subset\cI^q\OO_V^N$ and $F\simeq\OO_D(q)^{N-s}\oplus\OO_D(q+1)^s$.
-\item[(b)] \emph{Cancellation of the $\frac{1}{4}$ variance loss.} For a rank-$r$ MCM $R_H$-module $M$, Auslander--Buchsbaum gives $M\simeq A^{rd}$. Elementary transforms align a reflexive extension $\cE$ on $W$ so that $P=\cE/\cJ\cE$ has $\mu_H$-HN factors $G_i$ (rank weights $w_i=\rk(G_i)/r$) in $[\frac{\lambda+m+1}{2},\frac{\lambda+m+3}{2})$. Then $F=f_*P=(g_*\cE)/\cI(g_*\cE)$ has factor pushforward slopes $m_i\in[0,1)$, so $\{m(F)\}=m(F)$ and $-\frac{I(X,H)}{12d}=\epslat(F)+\sum_i w_i(m_i(1-m_i)+D_{G_i})\ge 0$, where $D_{G_i}\ge 0$ is the combined Bogomolov and Hodge-index defect of $G_i$.
+\item[(a)] \emph{Fractional-part lattice inequality \& rigidity (Lemma 4.1).} For any torsion-free coherent $L'$ of rank $N$ on $V$ trivialized off $D$, its actual restriction $F=L'/\cI L'$ satisfies $N\epslat(F):=N\bigl(v(F)-\{m(F)\}(1-\{m(F)\})\bigr)\in 2\Z_{\ge 0}$ ($\{x\}=x-\lfloor x\rfloor$), where $m(F)=\frac{c_1(F)\cdot h^{m-1}}{N}$ and $v(F)=\frac{2\ch_2(F)\cdot h^{m-2}}{N}-m(F)^2$. On $\PP^2$, $\min_{t\in\Z}\chi(\PP^2,F(t))=\frac{N}{2}\epslat(F)\ge 0$ (matching $\chi(X,P_{\mathrm{old}})\ge 0$ in \texttt{arXiv:2610.30027v1}, \S 12(1) via $P_{\mathrm{old}}=P(-2H)$). When $F$ is torsion-free and $\epslat(F)=0$, with $q=\lfloor m(F)\rfloor$ and $s=N\{m(F)\}$, DVR Smith exponents at $\eta_D$ and codimension-two reflexive extension on $V$ and $\PP^m$ force $\cI^{q+1}\OO_V^N\subset L'\subset\cI^q\OO_V^N$ and $F\simeq\OO_D(q)^{N-s}\oplus\OO_D(q+1)^s$.
+\item[(b)] \emph{Cancellation of the $\frac{1}{4}$ variance loss.} For a rank-$r$ MCM $R_H$-module $M$, Auslander--Buchsbaum gives $M\simeq A^{rd}$. Elementary transforms align a reflexive extension $\cE$ on $W$ so that $P=\cE/\cJ\cE$ has $\mu_H$-HN factors $G_i$ (rank weights $w_i=\rk(G_i)/r$) with normalized slopes $\mu(G_i)\in[\frac{\lambda+m+1}{2},\frac{\lambda+m+3}{2})$. Then $F=f_*P=(g_*\cE)/\cI(g_*\cE)$ has factor pushforward slopes $m_i=m(f_*G_i)\in[0,1)$, so $\{m(F)\}=m(F)$ and $-\frac{I(X,H)}{12d}=\epslat(F)+\sum_i w_i(m_i(1-m_i)+D_{G_i})\ge 0$, where $D_{G_i}=\frac{\Delta(G_i)\cdot H^{m-2}}{\rk(G_i)^2 d}-\frac{Z_{G_i}^2\cdot H^{m-2}}{d}\ge 0$ ($Z_{G_i}=\frac{c_1(G_i)}{\rk(G_i)}-\frac{K_X}{2}-(\mu(G_i)-\frac{\lambda}{2})H$).
 \end{itemize}
 
 \textbf{New examples outside both $I(X,H)>3H^m$ and the combined signature--slope criterion of \texttt{2611.41725v1} (Section 6).}
 (i) For Segre products $Y\times\PP^{m-2}$, small CM modules are excluded whenever $\sigma(Y)>(m-1)^2 H_Y^2$ (Corollary~6.1), settling the Hesse threefold $Y_4\times\PP^1$ ($d=21\cdot 4^9$, $\sigma_{X,H}=30\cdot 4^9<2d$, $\lambda_{X,H}=109/21\in(5,6]$; \texttt{arXiv:2610.30027v1}, Remark~10.11 \& \S 12(5)) and complete-quadrangle products in the newly covered gap for $m\ge 6$ (e.g., $m=6$, $20\le n\le 24$; cf.\ \texttt{arXiv:2611.41725v1}, Remark~7.9(1)).
-(ii) On smooth complete-quadrangle Kummer surfaces $X_n$, $(X_{10},J_{10}+4C_{10})$ ($d=17{,}000$, $\sigma=30{,}000$, $\lambda=88/17$) and $(X_{14},4J_{14}+C_{14})$ ($d=87{,}808$, $\sigma=170{,}128$, $\lambda=21/4$) satisfy $d<\sigma<2d$ and $5<\lambda\le 6$, so neither \texttt{OAI} nor \texttt{arXiv:2611.41725v1} applies, whereas Theorem~1.1 excludes small CM modules.
+(ii) On smooth complete-quadrangle Kummer surfaces $X_n$, $(X_{10},J_{10}+4C_{10})$ ($d=17{,}000$, $\sigma=30{,}000$, $\lambda=88/17$) and $(X_{14},4J_{14}+C_{14})$ ($d=87{,}808$, $\sigma=170{,}128$, $\lambda=21/4$) satisfy $d<\sigma<2d$ and $5<\lambda\le 6$, so neither OpenAI (2026) / \texttt{arXiv:2610.30027v1} nor \texttt{arXiv:2611.41725v1} applies, whereas Theorem~1.1 excludes small CM modules.
 \end{document}

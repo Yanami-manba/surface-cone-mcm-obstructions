@@ -57,9 +57,11 @@ Equivalence on Completed Section Rings}
 \maketitle
 
 \begingroup
+\begin{NoHyper}
 \renewcommand\thefootnote{}
 \footnotetext{2020 \emph{Mathematics Subject Classification}. Primary 13C14, 14J60; Secondary 14F06, 14J29.}
 \footnotetext{\emph{Key words and phrases}. Small Cohen--Macaulay modules, Ulrich bundles, arithmetically Cohen--Macaulay bundles, completed section rings, Harder--Narasimhan filtrations, divisor lattices.}
+\end{NoHyper}
 \endgroup
 
 \begin{abstract}
@@ -192,7 +194,7 @@ results relate to the existing criteria.
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}p{0.25\textwidth}p{0.22\textwidth}p{0.23\textwidth}p{0.23\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
 \toprule
 Source & Objects excluded / characterized & Numerical condition ($\dim X=m\ge 2$) & Slope / polarization hypotheses \\
 \midrule
@@ -323,14 +325,20 @@ $v(F)\ge 0$ was combined with the upper bound $\sum_i w_i(m_i-m(F))^2\le\frac{1}
 for slopes in an interval of length~$1$, losing $\frac{1}{4}$ in variance and
 producing the extra $3H^m$ term in $I(X,H)\le 3H^m$.
 
-In Lemma~\ref{lem:lattice} we observe that because the associated graded
-ranks $n_j=\rk_{\OO_D}(\cI^j(L/L')/\cI^{j+1}(L/L'))$ satisfy $0\le n_j\le N$
-and $\sum_{j\ge 0}n_j=\deg F=Nq+s$ ($0\le s<N$), integer layer packing forces
+In Lemma~\ref{lem:lattice} we observe that, after twisting $L'$ by an integral
+power of $\cI$ so that $L'\subset L=\OO_V^N$ (shifting $F$ and
+$q=\lfloor m(F)\rfloor$ accordingly while leaving $\{m(F)\}$, $v(F)$, and
+$\epslat(F)$ unchanged), the quotient $\cC=L/L'$ has graded layers
+$\cC_j=\cI^j\cC/\cI^{j+1}\cC$ whose ranks $n_j=\rk_{\OO_D}(\cC_j)$ and degrees
+$c_j=c_1(\cC_j)\cdot h^{m-1}$ satisfy $0\le n_j\le N$, $c_j\ge jn_j$, and
+$\sum_{j\ge 0}n_j=\deg F=Nq+s$ ($0\le s<N$). Integer layer packing then forces
 the exact identity
 \[
- N\epslat(F):=N\Bigl(v(F)-\{m(F)\}\bigl(1-\{m(F)\}\bigr)\Bigr)
- =2\sum_{j\ge 0}(c_j-jn_j)+2\sum_{j<q}(q-j)(N-n_j)+2\sum_{j>q}(j-q)n_j
- \in 2\Z_{\ge 0}.
+\begin{aligned}
+ N\epslat(F) &:= N\Bigl(v(F)-\{m(F)\}\bigl(1-\{m(F)\}\bigr)\Bigr) \\
+ &= 2\sum_{j\ge 0}(c_j-jn_j)+2\sum_{j<q}(q-j)(N-n_j)+2\sum_{j>q}(j-q)n_j
+    \in 2\Z_{\ge 0}.
+\end{aligned}
 \]
 Aligning the Harder--Narasimhan slopes of $P=\cE/\cJ\cE$ into the specific
 unit window $[\frac{\lambda+m+1}{2},\frac{\lambda+m+3}{2})$ places all
@@ -345,7 +353,8 @@ is equivalent to $\min_{t\in\Z}\chi(\PP^2,F(t))=\frac{N}{2}\epslat(F)\ge 0$,
 supplying the exact Euler nonnegativity input sought in
 \cite[\S 12(1)]{AnghelSurvey}. When $\epslat(F)=0$ and $F$ is torsion-free,
 height-one Smith exponents and codimension-two reflexive extension on $V$ and
-$\PP^m$ force $F\simeq\OO_D(q)^{N-s}\oplus\OO_D(q+1)^s$, driving both the
+$\PP^m$ force $F\simeq\OO_D(q)^{N-s}\oplus\OO_D(q+1)^s$ (for the original
+untwisted $q=\lfloor m(F)\rfloor$), driving both the
 boundary Ulrich equivalence and Corollaries~\ref{cor:ACMband}--\ref{cor:band}.
 
 Notice why this mechanism has no canonical-slope restriction, yet applies
@@ -428,12 +437,11 @@ $[\Frac T_H:\Frac S]=\deg f=d$; by flatness of $S\to A$, $R_H$ is a finite
 $A$-module of generic rank $d$, and $\sqrt{\nfr R_H}=\mfr$.
 
 Consider the line-bundle total spaces
-\[
- V_0:=\Tot\OO_D(-1)=\underline{\Spec}_D\Bigl(\bigoplus_{n\ge 0}\OO_D(n)\Bigr),
- \qquad
+\begin{gather*}
+ V_0:=\Tot\OO_D(-1)=\underline{\Spec}_D\Bigl(\bigoplus_{n\ge 0}\OO_D(n)\Bigr),\\
  W_0:=\Tot\OO_X(-H)=\underline{\Spec}_X\Bigl(\bigoplus_{n\ge 0}\OO_X(nH)\Bigr)
  \simeq X\times_D V_0,
-\]
+\end{gather*}
 where $V_0\to\Spec S=\mathbf A^{m+1}$ is the blowup of the origin, and base
 change along $\Spec A\to\Spec S$ to form the schemes
 \[
@@ -869,12 +877,11 @@ Since $X$ and $\PP^m$ are smooth projective varieties, finite locally free
 resolutions extend Hirzebruch--Riemann--Roch additively to coherent sheaves
 \cite[Corollary~15.2.1]{Fulton}. Because $f$ is finite,
 $\chi(\PP^m,(f_*G)(t))=\chi(X,G(tH))$ as polynomials in $t$. Recall
-\[
+\begin{gather*}
  \td(\PP^m)=\left(\frac{h}{1-e^{-h}}\right)^{m+1}
- =1+\frac{m+1}{2}h+\frac{(m+1)(3m+2)}{24}h^2+O(h^3),
- \qquad
+ =1+\frac{m+1}{2}h+\frac{(m+1)(3m+2)}{24}h^2+O(h^3),\\
  \td(X)=1-\frac{K_X}{2}+\frac{K_X^2+c_2(X)}{12}+\cdots.
-\]
+\end{gather*}
 Put $b=m(f_*G)$ and $e=\frac{\ch_2(f_*G)\cdot h^{m-2}}{ud}=\frac{1}{2}(v(f_*G)+b^2)$.
 In $\frac{1}{ud}\chi(\PP^m,(f_*G)(t))$, the coefficient of $\frac{t^{m-1}}{(m-1)!}$
 is $b+\frac{m+1}{2}$, and the coefficient of $\frac{t^{m-2}}{(m-2)!}$ is
@@ -1013,8 +1020,8 @@ $b_i(u_i d-b_i)\ge u_i d-1$, whence
  \ge\frac{d-1}{rd^2},
 \]
 contradicting $-\frac{I(X,H)}{12d}<\frac{d-1}{rd^2}$ in \eqref{eq:master}.
-Hence $m_i=0$ for all $i$, so $P$ is $\mu_H$-semistable and $\deg F=0$. Since
-$-I(X,H)<\frac{12(d-1)}{rd}<\frac{24}{r}$, Corollary~\ref{cor:ACMband} yields
+Hence $m_i=0$ for all $i$, so $P$ is $\mu_H$-semistable and $\deg F=0$. Since $-I(X,H)<\frac{12(d-1)}{rd}<\frac{24}{r}$, the proof of
+Corollary~\ref{cor:ACMband}, applied to this aligned restriction $P$, yields
 $f_*P=F\simeq\OO_D^{rd-s}\oplus\OO_D(1)^s$, and $\deg F=s=0$ forces
 $f_*P\simeq\OO_D^{rd}$, making $P$ a rank-$r$ $H$-Ulrich vector bundle as in
 Theorem~\ref{thm:sharp}. The converse follows from Lemma~\ref{lem:secmod}.
@@ -1023,13 +1030,16 @@ To see that the right endpoint cannot be uniformly included in any dimension
 $m\ge 2$:
 \begin{itemize}
 \item For $m=2$, take $(X,H,r)=(\PP^2,\OO_{\PP^2}(2),1)$, where $d=4$ and
-      $-I(X,H)=9=\frac{12(d-1)}{d}$. Here $R_H\simeq\C[[z_0,z_1,z_2]]^{\{\pm 1\}}$
-      is split inside the regular local ring $\C[[z_0,z_1,z_2]]$ by the
-      Reynolds projection $f\mapsto\frac{1}{2}(f(z)+f(-z))$, hence is
-      Cohen--Macaulay and a rank-$1$ MCM module over itself, whereas an
-      $H$-Ulrich line bundle $\cU$ would satisfy
-      $c_1(\cU)\cdot H=\frac{1}{2}(K_{\PP^2}+3H)\cdot H=3$, impossible since
-      $H=2\ell$ has even intersection with every divisor.
+      $-I(X,H)=9=\frac{12(d-1)}{d}$. Here $R_H\simeq\C[[z_0,z_1,z_2]]^{\{\pm 1\}}$,
+      over which the regular local ring $\C[[z_0,z_1,z_2]]$ is finite
+      (generated by the $8$ square-free monomials in $z_0,z_1,z_2$) and splits
+      $R_H$ as an $R_H$-module direct summand via the Reynolds projection
+      $f\mapsto\frac{1}{2}(f(z)+f(-z))$; any system of parameters of $R_H$ is a
+      system of parameters (hence regular) on $\C[[z_0,z_1,z_2]]$, hence remains
+      regular on the direct summand $R_H$, so $R_H$ is Cohen--Macaulay and a
+      rank-$1$ MCM module over itself, whereas an $H$-Ulrich line bundle $\cU$
+      would satisfy $c_1(\cU)\cdot H=\frac{1}{2}(K_{\PP^2}+3H)\cdot H=3$,
+      impossible since $H=2\ell$ has even intersection with every divisor.
 \item For $m\ge 3$, let $Q_m\subset\PP^{m+1}$ be the smooth quadric
       hypersurface $z_0 z_1+z_2^2+\cdots+z_{m+1}^2=0$ with
       $H=\OO_{Q_m}(1)$ and $r=1$. Here $d=H^m=2$, $K_{Q_m}=-mH$, and the
@@ -1124,7 +1134,7 @@ $I(X,H)=3(\sigma(Y)-(m-1)^2 d_Y)$. Apply Theorem~\ref{thm:sharp}(1) and Section~
 \end{enumerate}
 \end{example}
 
-\subsection{Self-contained complete-quadrangle surface cones in $5<\lambda\le 6$}
+\subsection{Self-contained complete-quadrangle surface cones in \texorpdfstring{$5<\lambda\le 6$}{5 < lambda <= 6}}
 
 To keep the surface applications completely self-contained, we briefly record
 the Hirzebruch--Kummer construction \cite{Hirzebruch,AnghelUlrich,OpenAI} for
