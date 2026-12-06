@@ -150,6 +150,7 @@ lemma untwisted_deg_bounds (C : PolarizedConePackage) (r : ℕ) (hr : 0 < r)
     simp at hranks
     omega
   | cons a tl =>
+    rw [hfs] at hranks
     simp only [List.map_cons, List.sum_cons] at hranks ⊢
     obtain ⟨htl0, htl_le⟩ := list_b_deg_bounds tl
     have ha0 := a.hb_nonneg
@@ -220,6 +221,7 @@ lemma cone_master_identity (C : PolarizedConePackage) (r : ℕ) (hr : 0 < r)
           C.hhn_deg r hr P
         have hq := congrArg (fun z : ℤ => (z : ℚ)) h
         push_cast at hq
+        rw [int_list_sum_cast] at hq
         exact hq
       have hcast_sum :
           (fs.map (fun f : AlignedHNFactor C.d => (f.b_deg : ℚ))).sum =

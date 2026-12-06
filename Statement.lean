@@ -417,18 +417,19 @@ def ACMReplacementBandProp : Prop :=
       (C.latticeOf r hr P).epsLat = 0 ∧ 0 ≤ s ∧ s < (r : ℤ) * (C.d : ℤ))
 
 /-- Corollary 1.3: Positive-surplus `H`-Ulrich replacement band `0 ≤ -I(X, H) < 12(d - 1)/(rd)` (`d ≥ 2`),
-together with sharp right-endpoint examples `(P^2, O(2), r=1)` (`m = 2`) and `(Q_m, O(1), r=1)` (`m ≥ 3`). -/
+together with numerical right-endpoint equalities and integer non-divisibility checks for `(P^2, O(2), r=1)` (`m = 2`)
+and `(Q_m, O(1), r=1)` (`m ≥ 3`). -/
 def UlrichReplacementBandProp : Prop :=
   (∀ (C : PolarizedConePackage) (r : ℕ), 0 < r → 2 ≤ C.d →
     0 ≤ -C.I_rat → -C.I_rat < 12 * ((C.d : ℚ) - 1) / ((r : ℚ) * (C.d : ℚ)) →
     (Nonempty (C.LocalMCM r) ↔ Nonempty (C.UlrichBundle r))) ∧
-  -- Right-endpoint non-inclusion for `m = 2`: `(P^2, O(2), r=1)` has `d = 4`, `-I = 9 = 12(d-1)/d`,
-  -- while `((K_{P^2} + 3H) · H) / 2 = 3` is not divisible by `2` (no Ulrich line bundle):
+  -- Numerical right-endpoint data used in the `m = 2` non-inclusion argument (`(P^2, O(2), r=1)`):
+  -- `d = 4`, `-I = 9 = 12(d-1)/d`, and `((K_{P^2} + 3H) · H) / 2 = 3` is not divisible by `2`:
   (let d : ℚ := 4
    let neg_I : ℚ := 3 * d - (9 - 2 * 3)
    neg_I = 9 ∧ neg_I = 12 * (d - 1) / d ∧ ¬ ((2 : ℤ) ∣ ((-3 + 3 * 2) * 2 / 2))) ∧
-  -- Right-endpoint non-inclusion for every `m ≥ 3`: `(Q_m ⊂ P^{m+1}, O(1), r=1)` has `d = 2`,
-  -- `-I = 6 = 12(d-1)/d`, while `((K_{Q_m} + (m+1)H) · H^{m-1}) / 2 = 1` is not divisible by `d = 2`:
+  -- Numerical right-endpoint data used in the `m ≥ 3` non-inclusion argument (`(Q_m ⊂ P^{m+1}, O(1), r=1)`):
+  -- `d = 2`, `-I = 6 = 12(d-1)/d`, and `((K_{Q_m} + (m+1)H) · H^{m-1}) / 2 = 1` is not divisible by `d = 2`:
   (∀ m : ℕ, 3 ≤ m →
     let d : ℚ := 2
     let twoCh2_Q : ℚ := ((m : ℚ) - 2) * d
@@ -445,8 +446,8 @@ def PriorAC2611Applies (d σ lam : ℚ) : Prop :=
      (lam = 5 * (q : ℚ) ∧ (q : ℚ) ^ 2 * d + 16 < σ))
 
 /-- Corollary 6.1 & Example 6.2: Universal Segre product formula `I(Y × P^{m-2}, H) = 3(σ(Y) - (m-1)^2 d_Y)`
-for all `m ≥ 2`, and proof that Hesse `Y_4 × P^1` and quadrangle products `X_n × P^4` (`20 ≤ n ≤ 24`)
-satisfy `I > 0` while failing both `σ_{X,H} > 2d` and `PriorAC2611Applies` for all `q ≥ 1`. -/
+for all `m ≥ 2`, together with numerical gap inequalities and `∀ q ≥ 1` exclusion of `PriorAC2611Applies`
+computed from the stated surface invariants of `Y_4 × P^1` and `X_n × P^4` (`20 ≤ n ≤ 24`). -/
 def SegreProductsAndUncoveredConesProp : Prop :=
   -- (a) Universal product identity in `Q[h_Y, h_P]/(h_Y^3, h_P^{m-1})` for every `m ≥ 2`:
   (∀ (m : ℕ), 2 ≤ m → ∀ (d_Y sig_Y : ℚ),

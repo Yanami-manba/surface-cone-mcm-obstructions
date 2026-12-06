@@ -124,10 +124,9 @@ theorem prove_kummer_quadrangle_surfaces_and_gap_cones : KummerQuadrangleAndSurf
     · rw [hdot_lC]; ring
     · rw [hdot_CC]; ring
     · rw [hdot_KK]
-    · dsimp only []; ring
-    · dsimp only []; rw [hdot_KK]; ring
-    · dsimp only []
-      rw [hdot_KK]
+    · ring
+    · rw [hdot_KK]; ring
+    · rw [hdot_KK]
       have htheta :
           5 * (n - 2) ^ 2 * n ^ 3 -
               2 * (n ^ 5 * ((3 + 4) - (10 * (2 - 3) + 15)) + n ^ 4 * (10 * (2 - 3)) + n ^ 3 * 15) =

@@ -3,9 +3,9 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage[margin=0.98in]{geometry}
+\usepackage[margin=0.97in]{geometry}
 \usepackage{booktabs,array}
-\usepackage{microtype}
+\usepackage[expansion=false]{microtype}
 \usepackage{xcolor}
 \usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{xurl}
@@ -1256,7 +1256,7 @@ tiers:
       $N\epslat(F)$ (sharpening the unfractional bound
       \texttt{OAI.SmallCM.Arithmetic.layer\_square\_le} in \cite{OpenAI}),
       nonnegativity and the exact minimum of the $\PP^2$ Riemann--Roch
-      quadratic~\eqref{eq:eulerP2} for all $t\in\Z$, finite-layer defect
+      quadratic~\eqref{eq:planeEuler} for all $t\in\Z$, finite-layer defect
       vanishing together with the two-adjacent DVR Smith-exponent
       multiplicities $(N-s,s)$ in Lemma~\ref{lem:lattice}(3) (while global
       sheaf splitting via Stacks \texttt{0AVB}, \texttt{0B3N}, \texttt{0EBJ}
@@ -1320,7 +1320,7 @@ Paper result & Declaration in \texttt{Solution.lean} & Formal scope \\
 Lemma~\ref{lem:window} (step bound) & \texttt{window\_alignment\_termination} & Unconditional (\texttt{Mathlib}) \\
 Cor.~\ref{cor:band} \& \S\ref{sec:endpoint} (regular seqs.) & \texttt{reynolds\_summand\_regular\_sequence}, \texttt{free\_module\_regular\_sequence} & Unconditional (\texttt{Mathlib}) \\
 Lemma~\ref{lem:lattice}(1)--(3), Rem.~\ref{rem:shortcuts} & \texttt{layer\_packing\_identity}, \texttt{fractional\_part\_lattice\_bound}, \texttt{plane\_euler\_minimum}, \texttt{layer\_and\_smith\_rigidity}, \texttt{remark\_4\_2\_counterexamples} & Unconditional (\texttt{Mathlib}; layer/Smith/Chern) \\
-Lemma~\ref{lem:rrpush}, eqs.~\eqref{eq:variance}--\eqref{eq:master} & \texttt{todd\_and\_pushforward\_rr}, \texttt{master\_defect\_identity} & Unconditional (\texttt{Mathlib}) \\
+Formal Todd/RR algebra; \eqref{eq:master} from assumed~\eqref{eq:variance} & \texttt{todd\_and\_pushforward\_rr}, \texttt{master\_defect\_identity} & \texttt{Mathlib} (with coeff./var.\ hyps.) \\
 Thm.~\ref{thm:sharp}(1)--(2), Cors.~\ref{cor:ACMband}--\ref{cor:band} & \texttt{sharp\_local\_obstruction}, \texttt{boundary\_ulrich\_equivalence}, \texttt{acm\_replacement\_band}, \texttt{ulrich\_replacement\_band\_and\_endpoints} & Over \texttt{PolarizedConePackage} + endpoint arith. \\
 Cor.~\ref{cor:products}, Exs.~\ref{ex:products}--\ref{ex:surfacegap} & \texttt{segre\_products\_and\_uncovered\_cones}, \texttt{kummer\_quadrangle\_surfaces\_and\_gap\_cones} & Unconditional (\texttt{Mathlib}; intersection/Euler arith.) \\
 \bottomrule
