@@ -49,11 +49,13 @@ jobs:
 
       - name: Build Lean 4 libraries (assert zero sorry outside Challenge.lean)
         run: |
+          set -o pipefail
           lake build 2>&1 | tee "$RUNNER_TEMP/lake-build.log"
           python3 .github/scripts/check-lean-logs.py sorry "$RUNNER_TEMP/lake-build.log"
 
       - name: Check axioms (assert only propext, Classical.choice, Quot.sound)
         run: |
+          set -o pipefail
           lake env lean scripts/PrintAxioms.lean 2>&1 | tee "$RUNNER_TEMP/axioms.log"
           python3 .github/scripts/check-lean-logs.py axioms "$RUNNER_TEMP/axioms.log"
 

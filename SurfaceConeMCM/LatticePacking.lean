@@ -118,24 +118,24 @@ theorem prove_layer_packing_identity : LayerPackingIdentityProp := by
   have hq_le_nat : q ≤ P.L := by omega
 
   have hfilt_lt :
-      (Finset.range P.L).filter (fun j => (j : ℤ) < P.qFloor) = Finset.range q := by
+      (Finset.range P.L).filter (fun j : ℕ => (j : ℤ) < P.qFloor) = Finset.range q := by
     ext j
     simp only [Finset.mem_filter, Finset.mem_range, ← hq_cast, Nat.cast_lt]
     omega
 
   have hsum_split :
       ∑ j ∈ Finset.range P.L, 2 * ((j : ℤ) - P.qFloor) * P.n j =
-        ∑ j ∈ (Finset.range P.L).filter (fun j => (j : ℤ) < P.qFloor),
+        ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => (j : ℤ) < P.qFloor),
           2 * ((j : ℤ) - P.qFloor) * P.n j +
-        ∑ j ∈ (Finset.range P.L).filter (fun j => ¬ ((j : ℤ) < P.qFloor)),
+        ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => ¬ ((j : ℤ) < P.qFloor)),
           2 * ((j : ℤ) - P.qFloor) * P.n j := by
     exact (Finset.sum_filter_add_sum_filter_not (Finset.range P.L)
-      (fun j => (j : ℤ) < P.qFloor) (fun j => 2 * ((j : ℤ) - P.qFloor) * P.n j)).symm
+      (fun j : ℕ => (j : ℤ) < P.qFloor) (fun j : ℕ => 2 * ((j : ℤ) - P.qFloor) * P.n j)).symm
 
   have hgt_eq :
-      ∑ j ∈ (Finset.range P.L).filter (fun j => ¬ ((j : ℤ) < P.qFloor)),
+      ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => ¬ ((j : ℤ) < P.qFloor)),
           2 * ((j : ℤ) - P.qFloor) * P.n j =
-        2 * ∑ j ∈ (Finset.range P.L).filter (fun j => P.qFloor < (j : ℤ)),
+        2 * ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => P.qFloor < (j : ℤ)),
           ((j : ℤ) - P.qFloor) * P.n j := by
     rw [Finset.mul_sum]
     symm
@@ -152,9 +152,9 @@ theorem prove_layer_packing_identity : LayerPackingIdentityProp := by
       ring
 
   have hlt_eq :
-      ∑ j ∈ (Finset.range P.L).filter (fun j => (j : ℤ) < P.qFloor),
+      ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => (j : ℤ) < P.qFloor),
           2 * ((j : ℤ) - P.qFloor) * P.n j =
-        2 * ∑ j ∈ (Finset.range P.L).filter (fun j => (j : ℤ) < P.qFloor),
+        2 * ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => (j : ℤ) < P.qFloor),
           (P.qFloor - (j : ℤ)) * (P.N - P.n j) -
         P.N * P.qFloor * (P.qFloor + 1) := by
     rw [hfilt_lt]
@@ -192,9 +192,9 @@ theorem prove_layer_packing_identity : LayerPackingIdentityProp := by
 
 lemma packing_terms_nonneg (P : LayerProfile) :
     0 ≤ ∑ j ∈ Finset.range P.L, (P.c j - (j : ℤ) * P.n j) ∧
-    0 ≤ ∑ j ∈ (Finset.range P.L).filter (fun j => (j : ℤ) < P.qFloor),
+    0 ≤ ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => (j : ℤ) < P.qFloor),
           (P.qFloor - (j : ℤ)) * (P.N - P.n j) ∧
-    0 ≤ ∑ j ∈ (Finset.range P.L).filter (fun j => P.qFloor < (j : ℤ)),
+    0 ≤ ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => P.qFloor < (j : ℤ)),
           ((j : ℤ) - P.qFloor) * P.n j := by
   refine ⟨?_, ?_, ?_⟩
   · refine Finset.sum_nonneg (fun j hj => ?_)
@@ -213,9 +213,9 @@ theorem prove_fractional_part_lattice_bound : FractionalPartLatticeBoundProp := 
   obtain ⟨h1, h2, h3⟩ := packing_terms_nonneg P
   set k_int : ℤ :=
     ∑ j ∈ Finset.range P.L, (P.c j - (j : ℤ) * P.n j) +
-    ∑ j ∈ (Finset.range P.L).filter (fun j => (j : ℤ) < P.qFloor),
+    ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => (j : ℤ) < P.qFloor),
       (P.qFloor - (j : ℤ)) * (P.N - P.n j) +
-    ∑ j ∈ (Finset.range P.L).filter (fun j => P.qFloor < (j : ℤ)),
+    ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => P.qFloor < (j : ℤ)),
       ((j : ℤ) - P.qFloor) * P.n j
   have hk_nonneg : 0 ≤ k_int := by linarith
   have hpack_eq : P.packingRHS = 2 * k_int := by
@@ -287,10 +287,10 @@ theorem prove_layer_and_smith_rigidity : LayerAndSmithRigidityProp := by
     unfold LayerProfile.packingRHS at hrhs0
     have hs1 : ∑ j ∈ Finset.range P.L, (P.c j - (j : ℤ) * P.n j) = 0 := by linarith
     have hs2 :
-        ∑ j ∈ (Finset.range P.L).filter (fun j => (j : ℤ) < P.qFloor),
+        ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => (j : ℤ) < P.qFloor),
           (P.qFloor - (j : ℤ)) * (P.N - P.n j) = 0 := by linarith
     have hs3 :
-        ∑ j ∈ (Finset.range P.L).filter (fun j => P.qFloor < (j : ℤ)),
+        ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => P.qFloor < (j : ℤ)),
           ((j : ℤ) - P.qFloor) * P.n j = 0 := by linarith
 
     have hc_eq : ∀ j < P.L, P.c j = (j : ℤ) * P.n j := by
@@ -368,10 +368,10 @@ theorem prove_layer_and_smith_rigidity : LayerAndSmithRigidityProp := by
     obtain ⟨h1, h2, h3⟩ := packing_terms_nonneg P
     unfold LayerProfile.packingRHS at hrhs0
     have hs2 :
-        ∑ j ∈ (Finset.range P.L).filter (fun j => (j : ℤ) < P.qFloor),
+        ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => (j : ℤ) < P.qFloor),
           (P.qFloor - (j : ℤ)) * (P.N - P.n j) = 0 := by linarith
     have hs3 :
-        ∑ j ∈ (Finset.range P.L).filter (fun j => P.qFloor < (j : ℤ)),
+        ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => P.qFloor < (j : ℤ)),
           ((j : ℤ) - P.qFloor) * P.n j = 0 := by linarith
     have hn_lt : ∀ j < L, (j : ℤ) < P.qFloor → P.n j = (N_nat : ℤ) := by
       intro j hj hjq

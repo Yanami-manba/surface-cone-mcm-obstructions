@@ -66,9 +66,9 @@ def sRem (P : LayerProfile) : ℤ :=
 /-- Integer packing defect sum on the right-hand side of Paper, eq. (4.6). -/
 def packingRHS (P : LayerProfile) : ℤ :=
   2 * ∑ j ∈ Finset.range P.L, (P.c j - (j : ℤ) * P.n j)
-    + 2 * ∑ j ∈ (Finset.range P.L).filter (fun j => (j : ℤ) < P.qFloor),
+    + 2 * ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => (j : ℤ) < P.qFloor),
         (P.qFloor - (j : ℤ)) * (P.N - P.n j)
-    + 2 * ∑ j ∈ (Finset.range P.L).filter (fun j => P.qFloor < (j : ℤ)),
+    + 2 * ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => P.qFloor < (j : ℤ)),
         ((j : ℤ) - P.qFloor) * P.n j
 
 end LayerProfile
@@ -319,11 +319,11 @@ structure PolarizedConePackage where
   /-- Lemmas 2.2 & 3.1 produce an aligned torsion-free restriction `P` from any rank-`r` MCM `R_H`-module. -/
   alignMCM : ∀ r : ℕ, 0 < r → LocalMCM r → AlignedRestriction r
   /-- Punctured-trivial divisor-lattice layer profile of `F = f_* P` of rank `N = r d` on `P^m` (Lemma 2.2 & §4). -/
-  latticeOf : ∀ (r : ℕ) (hr : 0 < r), AlignedRestriction r → LayerProfile
+  latticeOf : ∀ (r : ℕ), 0 < r → AlignedRestriction r → LayerProfile
   hlattice_rank : ∀ (r : ℕ) (hr : 0 < r) (P : AlignedRestriction r),
     (latticeOf r hr P).N = (r : ℤ) * (d : ℤ)
   /-- Harder–Narasimhan factors of `P` in the aligned unit window (Lemma 3.1 & §5). -/
-  hnFactors : ∀ (r : ℕ) (hr : 0 < r), AlignedRestriction r → List (AlignedHNFactor d)
+  hnFactors : ∀ (r : ℕ), 0 < r → AlignedRestriction r → List (AlignedHNFactor d)
   hhn_ranks : ∀ (r : ℕ) (hr : 0 < r) (P : AlignedRestriction r),
     ((hnFactors r hr P).map AlignedHNFactor.u).sum = r
   /-- Additivity of degree `deg(f_* P) = ∑_i b_i` across the HN filtration (§5). -/
@@ -347,7 +347,7 @@ structure PolarizedConePackage where
     (latticeOf r hr P).epsLat = 0 → (latticeOf r hr P).degF = 0 → UlrichBundle r
   /-- Castelnuovo–Mumford `0`-regularity identifies `f_* U ≃ O_{P^m}^{rd}` for any `H`-Ulrich bundle `U`,
   giving an aligned single-factor restriction with `b_deg = 0` and `epsLat = 0` (Proof of Thm. 1.1(2), (iii)⇒(ii)). -/
-  ulrichAligned : ∀ (r : ℕ) (hr : 0 < r), UlrichBundle r → AlignedRestriction r
+  ulrichAligned : ∀ (r : ℕ), 0 < r → UlrichBundle r → AlignedRestriction r
   hulrich_single : ∀ (r : ℕ) (hr : 0 < r) (U : UlrichBundle r),
     ∃ f : AlignedHNFactor d,
       hnFactors r hr (ulrichAligned r hr U) = [f] ∧
