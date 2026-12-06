@@ -66,8 +66,9 @@ theorem prove_reynolds_summand_regular_sequence : ReynoldsDirectSummandRegularPr
     exact hproperS ((one_mem_smul_top_iff_eq_top _).mp h1S)
   · intro i r hr
     have hS : xs[i.val] • ι r ∈ prefixSubmodule R S xs i.val := by
-      have := linearMap_mem_ideal_smul_top (Ideal.span {a : R | a ∈ xs.take i.val}) ι hr
-      simpa [ι, prefixSubmodule, map_smul] using this
+      have hmap := linearMap_mem_ideal_smul_top (Ideal.span {a : R | a ∈ xs.take i.val}) ι hr
+      rw [map_smul] at hmap
+      exact hmap
     have hmemS : ι r ∈ prefixSubmodule R S xs i.val := hnzS i (ι r) hS
     have hmemR := linearMap_mem_ideal_smul_top (Ideal.span {a : R | a ∈ xs.take i.val}) ρ hmemS
     simpa [ι, prefixSubmodule, hρ r] using hmemR
@@ -106,6 +107,7 @@ theorem prove_free_module_regular_sequence : FreeModuleRegularSequenceProp := by
   · intro i v hv
     rw [prefixSubmodule, pi_mem_ideal_smul_top_iff] at hv ⊢
     intro k
-    exact hnzA i (v k) (by simpa [Pi.smul_apply] using hv k)
+    have hvk : xs[i.val] • v k ∈ prefixSubmodule A A xs i.val := hv k
+    exact hnzA i (v k) hvk
 
 end SurfaceConeMCM

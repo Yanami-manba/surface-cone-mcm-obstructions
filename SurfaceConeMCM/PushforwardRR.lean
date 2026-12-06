@@ -27,23 +27,45 @@ theorem prove_todd_and_pushforward_rr : ToddAndPushforwardRRProp := by
       simp only [truncPow2, truncMul2]
       norm_num
     | succ k ih =>
-      simp only [truncPow2]
+      change truncMul2 (truncPow2 (1, 1 / 2, 1 / 12) (k + 1)) (1, 1 / 2, 1 / 12) = _
       rw [ih]
       unfold truncMul2
       refine Prod.ext ?_ (Prod.ext ?_ ?_)
       · ring
       · push_cast; ring
       · push_cast; ring
-  · intro m d K_H K2 c2 u c1_H nu_K z_sq delta_G b v hd hu hb_eq hv_eq
-    have hb :
-        b = c1_H / (u * d) - (K_H / d + m + 1) / 2 := by
-      field_simp at hb_eq ⊢
+  · intro m d K_H K2 c2 u c1_H nu_K z_sq delta_G b v hd hu
+    intro lam mu_G a_G I_XH D_G nu_sq ch2_over_u hb_eq hv_eq
+    have hb_mul : (b + (m + 1) / 2) * d = c1_H / u - K_H / 2 :=
+      (eq_div_iff hd).mp hb_eq
+    have hb_poly : (2 * b + m + 1) * d * u = 2 * c1_H - K_H * u := by
+      have hcu : (c1_H / u) * u = c1_H := div_mul_cancel₀ c1_H hu
+      linear_combination 2 * u * hb_mul + 2 * hcu
+    have hb : b = mu_G - (lam + m + 1) / 2 := by
+      dsimp [mu_G, lam]
+      field_simp
       linarith
     refine ⟨hb, ?_⟩
-    have ha : b + (m + 1) / 2 = c1_H / (u * d) - (K_H / d) / 2 := by
+    have ha : b + (m + 1) / 2 = a_G := by
+      dsimp [a_G, mu_G, lam]
       linarith [hb]
     rw [ha] at hv_eq
-    field_simp at hv_eq ⊢
+    have hv_mul :
+        (v / 2 + a_G ^ 2 / 2 - (m + 1) / 24) * d =
+          ch2_over_u - nu_K / 2 + (K2 + c2) / 12 :=
+      (eq_div_iff hd).mp hv_eq
+    dsimp [ch2_over_u, nu_sq] at hv_mul
+    have hu2_ne : u ^ 2 ≠ 0 := pow_ne_zero 2 hu
+    have hv_poly :
+        (12 * v + 12 * a_G ^ 2 - (m + 1)) * d * u ^ 2 =
+          12 * (a_G ^ 2 * d + z_sq + nu_K - K2 / 4) * u ^ 2 - 12 * delta_G -
+            12 * nu_K * u ^ 2 + 2 * (K2 + c2) * u ^ 2 := by
+      have hdel : (delta_G / (2 * u ^ 2)) * (24 * u ^ 2) = 12 * delta_G := by
+        field_simp
+        ring
+      linear_combination 24 * u ^ 2 * hv_mul + hdel
+    dsimp [I_XH, D_G]
+    field_simp
     linarith
 
 private lemma list_map_sum_add {α : Type} (l : List α) (f g : α → ℚ) :
@@ -109,15 +131,13 @@ private lemma list_forall_zero_of_sum_eq_zero {α : Type} (l : List α) (f : α 
 /-- Paper, Proof of Theorem 1.1, eqs. (5.4)–(5.5): cancellation of the `1/4` variance loss and
 universal master defect identity across aligned HN filtrations. -/
 theorem prove_master_defect_identity : MasterDefectIdentityProp := by
-  intro r d I_XH v_F factors hr hd hsum_u hf_bounds hv_F
+  intro r d I_XH v_F factors hr hd hsum_u hf_bounds m_F hv_F eps_lat
   -- First establish `0 < r` from `r = ∑ f.u`, `f.u ≥ 0`, and `r ≠ 0`:
   have hr_nonneg : 0 ≤ r := by
     rw [← hsum_u]
     exact list_sum_nonneg_of_forall factors WeightedFactor.u
       (fun f hf => (hf_bounds f hf).1)
   have hr_pos : 0 < r := lt_of_le_of_ne hr_nonneg (Ne.symm hr)
-
-  set m_F : ℚ := (factors.map (fun f => (f.u / r) * f.m_i)).sum
   -- Weight normalization `∑ (f.u / r) = 1`:
   have hw_one : (factors.map (fun f : WeightedFactor => f.u / r)).sum = 1 := by
     have h1 :
@@ -212,10 +232,9 @@ theorem prove_master_defect_identity : MasterDefectIdentityProp := by
       refine List.map_congr_left (fun f _ => ?_)
       ring
     rw [hcongr, list_map_sum_add, list_map_sum_sub]
-    dsimp [m_F]
 
   refine ⟨hfract, ?_⟩
-  dsimp only []
+  dsimp [eps_lat]
   rw [hfract, hv_F, hvar_expand, hrhs_expand]
   ring
 

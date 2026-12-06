@@ -32,6 +32,7 @@ private lemma not_prior_ac2611_of_bounds {d σ lam : ℚ}
   rintro ⟨q, hq1, hbranch⟩
   by_cases hq_eq1 : q = 1
   · subst hq_eq1
+    push_cast at hbranch
     rcases hbranch with ⟨h1, _⟩ | ⟨h1, _⟩ <;> linarith
   · have hq_ge2_nat : 2 ≤ q := by omega
     have hq_ge2 : (2 : ℚ) ≤ (q : ℚ) := by exact_mod_cast hq_ge2_nat
@@ -59,11 +60,11 @@ theorem prove_segre_products_and_uncovered_cones : SegreProductsAndUncoveredCone
       have hterm1 :
           ((m : ℚ) - 1) * (2 * (Nat.choose (m - 2) 2 : ℚ)) * d_Y =
             ((m : ℚ) - 1) * (((m : ℚ) - 2) * ((m : ℚ) - 3)) * d_Y := by
-        rw [hc2]; ring
+        rw [hc2]
       have hterm2 :
           ((m : ℚ) + 1) * (2 * (Nat.choose m 2 : ℚ)) * d_Y =
             ((m : ℚ) + 1) * ((m : ℚ) * ((m : ℚ) - 1)) * d_Y := by
-        rw [hc1]; ring
+        rw [hc1]
       linarith
     linarith
   · -- Hesse threefold `Y_4 × P^1`:
@@ -80,7 +81,7 @@ theorem prove_segre_products_and_uncovered_cones : SegreProductsAndUncoveredCone
 private lemma three_dvd_kummer_theta (n : ℤ) : (3 : ℤ) ∣ n ^ 3 * (n ^ 2 - 10) := by
   have hmod0 : 0 ≤ n % 3 := Int.emod_nonneg n (by norm_num)
   have hmod3 : n % 3 < 3 := Int.emod_lt_of_pos n (by norm_num)
-  have hdiv : n = 3 * (n / 3) + n % 3 := (Int.ediv_add_emod n 3).symm
+  have hdiv : n = 3 * (n / 3) + n % 3 := by omega
   set k : ℤ := n / 3
   set r : ℤ := n % 3
   have hr_cases : r = 0 ∨ r = 1 ∨ r = 2 := by omega
@@ -95,10 +96,8 @@ private lemma three_dvd_kummer_theta (n : ℤ) : (3 : ℤ) ∣ n ^ 3 * (n ^ 2 - 
 /-- Paper, §6.2 & Example 6.3: first-principles Kummer invariants for all `n ≥ 2` and explicit
 surface cones `(X_10, J_10 + 4 C_10)` and `(X_14, 4 J_14 + C_14)` in `5 < λ ≤ 6` with `d < σ < 2d`. -/
 theorem prove_kummer_quadrangle_surfaces_and_gap_cones : KummerQuadrangleAndSurfaceGapProp := by
-  dsimp only []
   refine ⟨?_, ?_, ?_⟩
   · intro n _
-    dsimp only []
     have hK_pull :
         ∀ i : Fin 5,
           n * (![-3, 1, 1, 1, 1] : Fin 5 → ℤ) i + (n - 1) * (![6, -2, -2, -2, -2] : Fin 5 → ℤ) i =

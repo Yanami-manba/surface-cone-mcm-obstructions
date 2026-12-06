@@ -39,7 +39,14 @@ private lemma two_mul_sum_sub (k : ℕ) :
           (∑ j ∈ Finset.range m, ((m : ℤ) - (j : ℤ))) + (m : ℤ) := by
       rw [Finset.sum_add_distrib]
       simp
-    linarith
+    have hcast : ((m + 1 : ℕ) : ℤ) = (m : ℤ) + 1 := by push_cast; ring
+    calc
+      2 * ∑ j ∈ Finset.range (m + 1), (((m + 1 : ℕ) : ℤ) - (j : ℤ))
+          = 2 * ((∑ j ∈ Finset.range m, ((m : ℤ) - (j : ℤ))) + (m : ℤ) + 1) := by
+            rw [hsplit, hadd]; ring
+      _ = 2 * ∑ j ∈ Finset.range m, ((m : ℤ) - (j : ℤ)) + 2 * (m : ℤ) + 2 := by ring
+      _ = (m : ℤ) * ((m : ℤ) + 1) + 2 * (m : ℤ) + 2 := by rw [ih]
+      _ = (((m + 1 : ℕ) : ℤ)) * ((((m + 1 : ℕ) : ℤ)) + 1) := by rw [hcast]; ring
 
 lemma degF_nonneg (P : LayerProfile) : 0 ≤ P.degF :=
   Finset.sum_nonneg (fun j hj => P.hn_nonneg j (Finset.mem_range.mp hj))
@@ -85,8 +92,9 @@ lemma qFloor_bounds (P : LayerProfile) :
 lemma fract_mF_eq (P : LayerProfile) :
     Int.fract P.mF = (P.sRem : ℚ) / (P.N : ℚ) := by
   have hN_ne : (P.N : ℚ) ≠ 0 := by exact_mod_cast (ne_of_gt P.hN)
-  rw [Int.fract]
-  unfold LayerProfile.sRem LayerProfile.mF LayerProfile.qFloor
+  have hfract : Int.fract P.mF = P.mF - (P.qFloor : ℚ) := rfl
+  rw [hfract]
+  unfold LayerProfile.sRem LayerProfile.mF
   field_simp
   push_cast
   ring
@@ -137,7 +145,16 @@ theorem prove_layer_packing_identity : LayerPackingIdentityProp := by
           2 * ((j : ℤ) - P.qFloor) * P.n j =
         2 * ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => P.qFloor < (j : ℤ)),
           ((j : ℤ) - P.qFloor) * P.n j := by
-    rw [Finset.mul_sum]
+    have hpull :
+        ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => ¬ ((j : ℤ) < P.qFloor)),
+            2 * ((j : ℤ) - P.qFloor) * P.n j =
+          2 * ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => ¬ ((j : ℤ) < P.qFloor)),
+            ((j : ℤ) - P.qFloor) * P.n j := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl (fun j _ => ?_)
+      ring
+    rw [hpull]
+    congr 1
     symm
     apply Finset.sum_subset
     · intro j hj
@@ -187,8 +204,24 @@ theorem prove_layer_packing_identity : LayerPackingIdentityProp := by
     ring
 
   have hs_def : P.sRem = P.degF - P.N * P.qFloor := rfl
-  unfold LayerProfile.packingRHS
-  linarith
+  calc
+    P.twoCh2 - P.N * P.qFloor ^ 2 - (2 * P.qFloor + 1) * P.sRem
+        = 2 * ∑ j ∈ Finset.range P.L, (P.c j - (j : ℤ) * P.n j) +
+            (∑ j ∈ Finset.range P.L, (2 * (j : ℤ) + 1) * P.n j -
+              (2 * P.qFloor + 1) * P.degF) +
+            P.N * P.qFloor * (P.qFloor + 1) := by
+          rw [htwoCh2, hs_def]; ring
+    _ = 2 * ∑ j ∈ Finset.range P.L, (P.c j - (j : ℤ) * P.n j) +
+          (∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => (j : ℤ) < P.qFloor),
+              2 * ((j : ℤ) - P.qFloor) * P.n j +
+            ∑ j ∈ (Finset.range P.L).filter (fun j : ℕ => ¬ ((j : ℤ) < P.qFloor)),
+              2 * ((j : ℤ) - P.qFloor) * P.n j) +
+          P.N * P.qFloor * (P.qFloor + 1) := by
+          rw [hlin, hsum_split]
+    _ = P.packingRHS := by
+          rw [hlt_eq, hgt_eq]
+          unfold LayerProfile.packingRHS
+          ring
 
 lemma packing_terms_nonneg (P : LayerProfile) :
     0 ≤ ∑ j ∈ Finset.range P.L, (P.c j - (j : ℤ) * P.n j) ∧
@@ -239,19 +272,22 @@ theorem prove_plane_euler_minimum : PlaneEulerMinProp := by
   intro P
   obtain ⟨heps_nonneg, _, _⟩ := prove_fractional_part_lattice_bound P
   have hN_pos : (0 : ℚ) ≤ (P.N : ℚ) := by exact_mod_cast le_of_lt P.hN
-  have hp_def : P.mF = (P.qFloor : ℚ) + Int.fract P.mF := by
+  set p : ℚ := Int.fract P.mF
+  have heps_def : P.epsLat = P.vF - p * (1 - p) := rfl
+  have hp_def : P.mF = (P.qFloor : ℚ) + p := by
+    dsimp [p]
     rw [Int.fract]
     unfold LayerProfile.qFloor
     ring
-  have hp0 : 0 ≤ Int.fract P.mF := Int.fract_nonneg P.mF
-  have hp1 : Int.fract P.mF < 1 := Int.fract_lt_one P.mF
+  have hp0 : 0 ≤ p := Int.fract_nonneg P.mF
+  have hp1 : p < 1 := Int.fract_lt_one P.mF
   refine ⟨fun t => ?_, ?_⟩
   · set u : ℤ := P.qFloor + t + 1
-    set p : ℚ := Int.fract P.mF
     have hdiff :
         planeEuler P.N P.mF P.vF t - (P.N : ℚ) * P.epsLat / 2 =
           ((P.N : ℚ) / 2) * (((p + (u : ℚ) + 1 / 2) ^ 2) - (p - 1 / 2) ^ 2) := by
-      unfold planeEuler LayerProfile.epsLat
+      unfold planeEuler
+      rw [heps_def]
       have hu : (t : ℚ) = (u : ℚ) - (P.qFloor : ℚ) - 1 := by
         dsimp [u]
         push_cast
@@ -259,20 +295,23 @@ theorem prove_plane_euler_minimum : PlaneEulerMinProp := by
       rw [hp_def, hu]
       ring
     have hsq_ge : (p - 1 / 2) ^ 2 ≤ (p + (u : ℚ) + 1 / 2) ^ 2 := by
-      -- Since `u ∈ ℤ`, either `u ≥ 0` or `u ≤ -1`:
       by_cases hu0 : 0 ≤ u
       · have hu_q : (0 : ℚ) ≤ (u : ℚ) := by exact_mod_cast hu0
         nlinarith
-      · have hu_neg1 : u ≤ -1 := by omega
-        have hu_q : (u : ℚ) ≤ -1 := by exact_mod_cast hu_neg1
-        nlinarith
+      · by_cases hu_eq : u = -1
+        · have hu_q : (u : ℚ) = -1 := by exact_mod_cast hu_eq
+          rw [hu_q]
+          exact le_of_eq (by ring)
+        · have hu_le2 : u ≤ -2 := by omega
+          have hu_q : (u : ℚ) ≤ -2 := by exact_mod_cast hu_le2
+          nlinarith
     have hge : (P.N : ℚ) * P.epsLat / 2 ≤ planeEuler P.N P.mF P.vF t := by
       have hnonneg : (0 : ℚ) ≤ ((P.N : ℚ) / 2) * (((p + (u : ℚ) + 1 / 2) ^ 2) - (p - 1 / 2) ^ 2) :=
         mul_nonneg (div_nonneg hN_pos (by norm_num)) (sub_nonneg.mpr hsq_ge)
       linarith
     exact ⟨hge, le_trans (div_nonneg (mul_nonneg hN_pos heps_nonneg) (by norm_num)) hge⟩
-  · unfold planeEuler LayerProfile.epsLat
-    rw [hp_def]
+  · unfold planeEuler
+    rw [heps_def, hp_def]
     push_cast
     ring
 
@@ -512,9 +551,9 @@ theorem prove_layer_and_smith_rigidity : LayerAndSmithRigidityProp := by
     have hcard_sum :
         (Finset.univ.filter (fun ν : Fin N_nat => q < a ν)).card +
         (Finset.univ.filter (fun ν : Fin N_nat => ¬ (q < a ν))).card = N_nat := by
-      have := Finset.filter_card_add_filter_neg_card_eq_card
-        (s := (Finset.univ : Finset (Fin N_nat))) (p := fun ν : Fin N_nat => q < a ν)
-      simpa using this
+      have hones := Finset.sum_filter_add_sum_filter_not
+        (Finset.univ : Finset (Fin N_nat)) (fun ν : Fin N_nat => q < a ν) (fun _ => (1 : ℕ))
+      simpa using hones
 
     have hcard_q :
         ((Finset.univ.filter (fun ν : Fin N_nat => (a ν : ℤ) = P.qFloor)).card : ℤ) =
