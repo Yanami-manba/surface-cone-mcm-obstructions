@@ -24,14 +24,14 @@ private lemma nat_list_sum_cast (l : List ℕ) :
   induction l with
   | nil => simp
   | cons a tl ih =>
-    simp [List.map_cons, List.sum_cons, ih, Nat.cast_add]
+    simp only [List.map_cons, List.sum_cons, ih, Nat.cast_add]
 
 private lemma int_list_sum_cast (l : List ℤ) :
     ((l.map (fun x : ℤ => (x : ℚ))).sum) = ((l.sum : ℤ) : ℚ) := by
   induction l with
   | nil => simp
   | cons a tl ih =>
-    simp [List.map_cons, List.sum_cons, ih, Int.cast_add]
+    simp only [List.map_cons, List.sum_cons, ih, Int.cast_add]
 
 private lemma list_sum_div_const {α : Type} (l : List α) (f : α → ℚ) (c : ℚ) :
     (l.map (fun x => f x / c)).sum = (l.map f).sum / c := by
@@ -96,17 +96,17 @@ private lemma factor_bounds {d : ℕ} (hd : 0 < d) (f : AlignedHNFactor d) :
     unfold AlignedHNFactor.defect
     have h1 : 0 ≤ f.delta_pair / ((f.u : ℚ) ^ 2 * (d : ℚ)) :=
       div_nonneg f.hdelta_nonneg (le_of_lt hu2d_pos)
-    have h2 : 0 ≤ -f.z_sq_pair / (d : ℚ) :=
-      div_nonneg (neg_nonneg.mpr f.hz_nonpos) (le_of_lt hd_pos)
+    have h2 : f.z_sq_pair / (d : ℚ) ≤ 0 :=
+      div_nonpos_of_nonpos_of_nonneg f.hz_nonpos (le_of_lt hd_pos)
     linarith
   exact ⟨hslope0, hslope1, hdef0⟩
 
 /-- Master defect equation instantiated on any aligned restriction `P` in `C : PolarizedConePackage`. -/
 lemma cone_master_identity (C : PolarizedConePackage) (r : ℕ) (hr : 0 < r)
     (P : C.AlignedRestriction r) :
-    let F := C.latticeOf r hr P
-    let fs := C.hnFactors r hr P
-    -C.I_rat / (12 * (C.d : ℚ)) =
+    let F := C.latticeOf r hr P;
+    let fs := C.hnFactors r hr P;
+    (-C.I_rat) / (12 * (C.d : ℚ)) =
       F.epsLat +
         (fs.map (fun f => ((f.u : ℚ) / (r : ℚ)) *
           (f.slope * (1 - f.slope) + f.defect))).sum := by
@@ -194,9 +194,10 @@ theorem prove_sharp_local_obstruction : SharpLocalObstructionProp := by
   refine ⟨?_, ?_, ?_⟩
   · intro C r hr hexists
     have hM : Nonempty (C.LocalMCM r) := by
-      rcases hexists with ⟨M⟩ | ⟨N⟩
-      · exact ⟨M⟩
-      · exact ⟨C.completeMCM r hr N⟩
+      rcases hexists with hL | hR
+      · exact hL
+      · rcases hR with ⟨N⟩
+        exact ⟨C.completeMCM r hr N⟩
     rcases hM with ⟨M⟩
     set P := C.alignMCM r hr M
     have hmaster := cone_master_identity C r hr P
@@ -303,15 +304,14 @@ theorem prove_boundary_ulrich_equivalence : BoundaryUlrichEquivalenceProp := by
       unfold AlignedHNFactor.defect at hdef_zero
       have ht1 : 0 ≤ f.delta_pair / ((f.u : ℚ) ^ 2 * (C.d : ℚ)) :=
         div_nonneg f.hdelta_nonneg (le_of_lt hu2d_pos)
-      have ht2 : 0 ≤ -f.z_sq_pair / (C.d : ℚ) :=
-        div_nonneg (neg_nonneg.mpr f.hz_nonpos) (le_of_lt hd_pos)
+      have ht2 : f.z_sq_pair / (C.d : ℚ) ≤ 0 :=
+        div_nonpos_of_nonpos_of_nonneg f.hz_nonpos (le_of_lt hd_pos)
       have hd1_zero : f.delta_pair / ((f.u : ℚ) ^ 2 * (C.d : ℚ)) = 0 := by linarith
-      have hd2_zero : -f.z_sq_pair / (C.d : ℚ) = 0 := by linarith
+      have hd2_zero : f.z_sq_pair / (C.d : ℚ) = 0 := by linarith
       have hdelta0 : f.delta_pair = 0 :=
         (div_eq_zero_iff.mp hd1_zero).resolve_right (ne_of_gt hu2d_pos)
-      have hz0 : f.z_sq_pair = 0 := by
-        have := (div_eq_zero_iff.mp hd2_zero).resolve_right (ne_of_gt hd_pos)
-        linarith
+      have hz0 : f.z_sq_pair = 0 :=
+        (div_eq_zero_iff.mp hd2_zero).resolve_right (ne_of_gt hd_pos)
       exact ⟨hb_zero, hdelta0, hz0⟩
 
     have hdeg0 : (C.latticeOf r hr P).degF = 0 := by
@@ -531,10 +531,9 @@ theorem prove_ulrich_replacement_band_and_endpoints : UlrichReplacementBandProp 
       exact ⟨C.completeMCM r hr (C.sectionModule r hr (C.ulrichToACM r hr U))⟩
   · refine ⟨by norm_num, by norm_num, by omega⟩
   · intro m _hm3
-    refine ⟨?_, by norm_num, ?_⟩
-    · dsimp; ring
-    · have h1 : ((-(m : ℤ) + ((m : ℤ) + 1)) * 2 / 2 : ℤ) = 1 := by omega
-      rw [h1]
-      omega
+    refine ⟨by ring, by ring, ?_⟩
+    have h1 : ((-(m : ℤ) + ((m : ℤ) + 1)) * 2 / 2 : ℤ) = 1 := by omega
+    rw [h1]
+    omega
 
 end SurfaceConeMCM
