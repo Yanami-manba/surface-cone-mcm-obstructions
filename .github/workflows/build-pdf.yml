@@ -21,6 +21,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - name: Free runner disk space for Lean toolchains and nanoda
+        run: |
+          df -h /
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h /
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -84,6 +90,12 @@ jobs:
   build-and-verify:
     runs-on: ubuntu-latest
     steps:
+      - name: Free runner disk space for Lean toolchains and nanoda
+        run: |
+          df -h /
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h /
+
       - name: Checkout repository
         uses: actions/checkout@v4
 

@@ -1,4 +1,4 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -7,8 +7,12 @@
 \usepackage{booktabs,array}
 \usepackage{microtype}
 \usepackage{xcolor}
-\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{xurl}
+\hypersetup{
+  pdftitle={Sharp Local Cohen-Macaulay Obstructions and Boundary Ulrich Equivalence on Completed Section Rings},
+  pdfauthor={Yanami-manba}
+}
 \allowdisplaybreaks[2]
 \setlength{\emergencystretch}{2em}
 
@@ -48,21 +52,13 @@
 \newcommand{\qfr}{\mathfrak q}
 \newcommand{\epslat}{\varepsilon_{\mathrm{lat}}}
 
-\title{Sharp Local Cohen--Macaulay Obstructions and Boundary Ulrich\protect\\
-Equivalence on Completed Section Rings}
+\title[Sharp Local Cohen--Macaulay Obstructions]{Sharp Local Cohen--Macaulay Obstructions and Boundary Ulrich\\Equivalence on Completed Section Rings}
 \author{Yanami-manba}
 \date{December 2026}
+\subjclass[2020]{Primary 13C14, 14J60; Secondary 14F06, 14J29, 68V20}
+\keywords{Small Cohen--Macaulay modules, Ulrich bundles, arithmetically Cohen--Macaulay bundles, completed section rings, Harder--Narasimhan filtrations, divisor lattices, Lean 4 formalization}
 
 \begin{document}
-\maketitle
-
-\begingroup
-\begin{NoHyper}
-\renewcommand\thefootnote{}
-\footnotetext{2020 \emph{Mathematics Subject Classification}. Primary 13C14, 14J60; Secondary 14F06, 14J29.}
-\footnotetext{\emph{Key words and phrases}. Small Cohen--Macaulay modules, Ulrich bundles, arithmetically Cohen--Macaulay bundles, completed section rings, Harder--Narasimhan filtrations, divisor lattices.}
-\end{NoHyper}
-\endgroup
 
 \begin{abstract}
 Let $X$ be a smooth connected complex projective variety of dimension
@@ -96,8 +92,10 @@ regimes outside both $I(X,H)>3H^m$ and the combined signature--slope criterion
 of \texttt{arXiv:2611.41725v1}, including the threefold product
 $Y_4\times\PP^1$ over the exponent-$4$ Hesse surface and explicit
 complete-quadrangle Kummer surfaces with $5<K_X\cdot H/H^2\le 6$ and
-$H^2<\sigma(X)<2H^2$.
+$H^2<\sigma(X)<2H^2$. The algebraic, divisor-lattice, and intersection-theoretic core of the paper, together with the deduction of the main theorems from an explicit projective-geometry interface, is formalized and machine-checked in Lean~4.
 \end{abstract}
+
+\maketitle
 
 \section{Introduction and main results}\label{sec:intro}
 
@@ -239,7 +237,7 @@ and take Harder--Narasimhan filtrations with respect to $\mu$
 \cite[\S 1.6, Theorem~1.6.7]{HL}. Numerical equivalence of divisors is written
 $\equiv$.
 
-\begin{theorem}[Sharp local obstruction and boundary Ulrich equivalence]\label{thm:sharp}
+\begin{theorem}[Sharp local obstruction and boundary Ulrich equivalence; \texttt{Solution.\allowbreak sharp\_\allowbreak local\_\allowbreak obstruction}, \texttt{Solution.\allowbreak boundary\_\allowbreak ulrich\_\allowbreak equivalence}]\label{thm:sharp}
 Let $X$ be a smooth connected complex projective variety of dimension $m\ge 2$
 and let $H$ be an ample globally generated Cartier divisor on $X$, with
 $d=H^m$ and $I(X,H)=(K_X^2-2c_2(X))\cdot H^{m-2}-(m+1)H^m$.
@@ -283,7 +281,7 @@ punctured spectrum. Even when $I(X,H)<0$, integrality of our lattice invariant
 forces local-to-projective replacement on two explicit bands near the
 boundary:
 
-\begin{corollary}[ACM replacement band]\label{cor:ACMband}
+\begin{corollary}[ACM replacement band; \texttt{Solution.\allowbreak acm\_\allowbreak replacement\_\allowbreak band}]\label{cor:ACMband}
 Fix $m\ge 2$ and $r\ge 1$. If
 \begin{equation}\label{eq:ACMband}
  0\le -I(X,H)<\frac{24}{r},
@@ -295,7 +293,7 @@ $X$ satisfying $f_*P\simeq\OO_{\PP^m}^{rd-s}\oplus\OO_{\PP^m}(1)^s$ for some
 $0\le s<rd$.
 \end{corollary}
 
-\begin{corollary}[Ulrich replacement band]\label{cor:band}
+\begin{corollary}[Ulrich replacement band; \texttt{Solution.\allowbreak ulrich\_\allowbreak replacement\_\allowbreak band\_\allowbreak and\_\allowbreak endpoints}]\label{cor:band}
 Fix $m\ge 2$, $d=H^m\ge 2$, and $r\ge 1$. If
 \begin{equation}\label{eq:Ulrichband}
  0\le -I(X,H)<\frac{12(d-1)}{rd},
@@ -378,6 +376,8 @@ be dropped. Section~\ref{sec:endpoint} proves Theorem~\ref{thm:sharp} and
 Corollaries~\ref{cor:ACMband}--\ref{cor:band}. Section~\ref{sec:examples}
 applies Theorem~\ref{thm:sharp} to Segre products $Y\times\PP^{m-2}$ and to
 complete-quadrangle Kummer surfaces in regimes beyond previous local criteria.
+Section~\ref{sec:lean} describes the accompanying Lean~4 formalization and
+its scope.
 
 \section{The completed cone model and local modules}\label{sec:model}
 
@@ -590,7 +590,7 @@ off $D$ and at $\eta_D$, $L'$ satisfies $(S_2)$ and is reflexive on $V$
 
 \section{Prescribed Harder--Narasimhan windows}\label{sec:window}
 
-\begin{lemma}[Finite alignment to a prescribed unit window]\label{lem:window}
+\begin{lemma}[Finite alignment to a prescribed unit window; \texttt{Solution.\allowbreak window\_\allowbreak alignment\_\allowbreak termination}]\label{lem:window}
 Let $\cE$ be a nonzero reflexive coherent sheaf of rank $r\ge 1$ on $W$ whose
 actual restriction $P=\cE/\cJ\cE$ is torsion-free on $X$. For any real number
 $\alpha$, finitely many integral twists by $\cJ$ and elementary transforms
@@ -657,7 +657,7 @@ $\ch_2(F)\cdot h^{m-2}=\frac{1}{2}c_1(F)^2\cdot h^{m-2}-c_2(F)\cdot h^{m-2}\in\f
 integral twists $F\mapsto F(t)$ translate $m(F)$ by $t$ and leave both $v(F)$
 and $\epslat(F)$ unchanged.
 
-\begin{lemma}[Fractional-part lattice bound, $\PP^2$ Euler minimum, and rigidity]\label{lem:lattice}
+\begin{lemma}[Fractional-part lattice bound, $\PP^2$ Euler minimum, and rigidity; \texttt{Solution.\allowbreak layer\_\allowbreak packing\_\allowbreak identity}, \texttt{Solution.\allowbreak plane\_\allowbreak euler\_\allowbreak minimum}, \texttt{Solution.\allowbreak layer\_\allowbreak and\_\allowbreak smith\_\allowbreak rigidity}]\label{lem:lattice}
 Let $Z$ be an integral Noetherian scheme containing an effective Cartier
 divisor $i_D:D\hookrightarrow Z$ with $D\simeq\PP^m$ ($m\ge 2$) and conormal
 bundle $\cI|_D\simeq\OO_D(1)$, where $\cI=\OO_Z(-D)$. Let $L'$ be a
@@ -814,7 +814,7 @@ $\operatorname{Ext}^1_{\PP^m}(\OO_D^{N-s},\OO_D(1)^s)=H^1(\PP^m,\OO_{\PP^m}(1))^
 Undoing the twist proves \eqref{eq:adjacent}.
 \end{proof}
 
-\begin{remark}[Indispensability of both hypotheses in Lemma~\ref{lem:lattice}(3)]\label{rem:shortcuts}
+\begin{remark}[Indispensability of both hypotheses in Lemma~\ref{lem:lattice}(3); \texttt{Solution.\allowbreak remark\_4\_2\_\allowbreak counterexamples}]\label{rem:shortcuts}
 Neither torsion-freeness of $F$ nor the punctured-trivial lattice hypothesis
 can be omitted in any dimension $m\ge 2$:
 \begin{enumerate}
@@ -863,7 +863,7 @@ $\Delta(G)\cdot H^{m-2}\ge 0$ (understood as $\int_X\Delta(G)\ge 0$ when $m=2$).
 Hence $D_G\ge 0$, with $D_G=0$ if and only if $\Delta(G)\cdot H^{m-2}=0$ and
 $Z_G^2\cdot H^{m-2}=0$.
 
-\begin{lemma}[Pushforward slope and variance]\label{lem:rrpush}
+\begin{lemma}[Pushforward slope and variance; \texttt{Solution.\allowbreak todd\_\allowbreak and\_\allowbreak pushforward\_rr}]\label{lem:rrpush}
 For every torsion-free coherent sheaf $G$ of rank $u\ge 1$ on $X$, the
 pushforward $f_*G$ has rank $ud$ on $D=\PP^m$ and satisfies
 \begin{equation}\label{eq:RRpush}
@@ -1068,7 +1068,7 @@ Theorem~\ref{thm:sharp}(1) closes the gap left open in
 \cite[Table~5, Remark~10.11, and \S 12(5)]{AnghelSurvey} for products of smooth
 polarized surfaces with projective spaces.
 
-\begin{corollary}[Sharp small-CM threshold on $Y\times\PP^{m-2}$]\label{cor:products}
+\begin{corollary}[Sharp small-CM threshold on $Y\times\PP^{m-2}$; \texttt{Solution.\allowbreak segre\_\allowbreak products\_\allowbreak and\_\allowbreak uncovered\_\allowbreak cones}]\label{cor:products}
 Let $Y$ be a smooth connected complex projective surface, $H_Y$ an ample
 globally generated Cartier divisor on $Y$ with $d_Y=H_Y^2$ and
 $\sigma(Y)=\frac{1}{3}(K_Y^2-2c_2(Y))$, and for $m\ge 2$ put
@@ -1190,7 +1190,7 @@ branch-stratum Euler characteristic ($2n^5-10n^4+15n^3$) give
  \Theta(X_n)=3\sigma(X_n)=n^3(n^2-10).
 \end{gather*}
 
-\begin{example}[Surface cones with $H^2<\sigma(X)<2H^2$ and $5<\lambda\le 6$]\label{ex:surfacegap}
+\begin{example}[Surface cones with $H^2<\sigma(X)<2H^2$ and $5<\lambda\le 6$; \texttt{Solution.\allowbreak kummer\_\allowbreak quadrangle\_\allowbreak surfaces\_\allowbreak and\_\allowbreak gap\_\allowbreak cones}]\label{ex:surfacegap}
 On $X_n$ with $H=H_{p,b}$, Theorem~\ref{thm:sharp}(1) excludes small
 Cohen--Macaulay modules over $R_H$ and $(T_H)_{\mfr_T}$ whenever
 $3(p^2+4pb)<n^2-10$:
@@ -1220,6 +1220,97 @@ $K_{X_6}\sim 4H$, Theorem~\ref{thm:sharp}(1) gives a purely $K$-theoretic proof
 of small-CM nonexistence complementary to the local-cohomology proof in
 \cite{Chen,AnghelChindeaLim}.)
 \end{example}
+
+\section{Formalization in \texorpdfstring{Lean~4}{Lean 4}}\label{sec:lean}
+
+The algebraic, combinatorial, and intersection-theoretic core of this paper,
+together with the deduction of Theorem~\ref{thm:sharp} and
+Corollaries~\ref{cor:ACMband}--\ref{cor:band} from an explicit
+projective-geometry interface, has been formalized in Lean~4 \cite{Lean} on top
+of \texttt{Mathlib} \cite{Mathlib} (Lean \texttt{4.34.1}, \texttt{Mathlib}
+commit \texttt{d13f23b7}). The repository follows the Palomar verification
+layout: \texttt{Statement.lean} states all sixteen headline definitions and
+theorems importing \texttt{Mathlib} alone; \texttt{Challenge.lean} records the
+same sixteen declarations with placeholder \texttt{sorry} proofs for external
+comparison; and \texttt{Solution.lean} proves them from six modular files in
+\texttt{SurfaceConeMCM/}. The build contains no \texttt{sorry} outside
+\texttt{Challenge.lean}, declares no custom axioms, and depends only on Lean's
+three standard axioms (\texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}). In continuous integration, \texttt{leanprover/comparator}
+and \texttt{lean4export} verify that every theorem in \texttt{Solution.lean}
+matches its \texttt{Challenge.lean} counterpart and replay the exported kernel
+proofs in the independent Rust type-checker \texttt{nanoda}.
+
+Every place where the Lean development differs in scope or formulation from
+this text is itemized in \texttt{DEVIATIONS.md}. Specifically, the sixteen
+verified theorems in \texttt{Solution.lean} divide into two tiers:
+\begin{enumerate}
+\item \emph{Twelve unconditional \texttt{Mathlib} theorems.}
+      In \texttt{SurfaceConeMCM/LatticePacking.lean},
+      \texttt{Solution.\allowbreak layer\_\allowbreak packing\_\allowbreak identity} and
+      \texttt{Solution.\allowbreak fractional\_\allowbreak part\_\allowbreak lattice\_\allowbreak bound}
+      prove the exact integer decomposition \eqref{eq:layerdefects},
+      $\epslat(F)\ge 0$, and evenness of $N\epslat(F)$ (sharpening the
+      unfractional bound \texttt{OAI.SmallCM.Arithmetic.layer\_square\_le} in
+      \cite{OpenAI}), \texttt{Solution.\allowbreak plane\_\allowbreak euler\_\allowbreak minimum}
+      proves Lemma~\ref{lem:lattice}(2) for all $t\in\Z$,
+      \texttt{Solution.\allowbreak layer\_\allowbreak and\_\allowbreak smith\_\allowbreak rigidity}
+      proves vanishing of all layer defects and the exact two-adjacent DVR
+      Smith-exponent multiplicities $(N-s,s)$ in Lemma~\ref{lem:lattice}(3),
+      and \texttt{Solution.\allowbreak remark\_4\_2\_\allowbreak counterexamples}
+      checks the truncated Chern characters of Remark~\ref{rem:shortcuts} in
+      all dimensions $m\ge 2$. In \texttt{WindowAlignment.lean} and
+      \texttt{CommutativeAlgebra.lean},
+      \texttt{Solution.\allowbreak window\_\allowbreak alignment\_\allowbreak termination}
+      proves the step bound $t\le\lfloor r(\alpha+1-\mu_0)\rfloor$ of
+      Lemma~\ref{lem:window}, while
+      \texttt{Solution.\allowbreak reynolds\_\allowbreak summand\_\allowbreak regular\_\allowbreak sequence}
+      and \texttt{Solution.\allowbreak free\_\allowbreak module\_\allowbreak regular\_\allowbreak sequence}
+      prove regular-sequence descent along an $R$-linear algebra retraction and
+      preservation on finite free modules $A^N$. In
+      \texttt{PushforwardRR.lean},
+      \texttt{Solution.\allowbreak todd\_\allowbreak and\_\allowbreak pushforward\_rr}
+      and \texttt{Solution.\allowbreak master\_\allowbreak defect\_\allowbreak identity}
+      prove the formal Todd expansion of $\PP^m$ modulo $h^3$ for all
+      $m\in\mathbf N$, the algebraic Riemann--Roch equations \eqref{eq:RRpush},
+      cancellation of the $\frac{1}{4}$ variance loss, and the master defect
+      identity \eqref{eq:master}. In \texttt{Examples.lean},
+      \texttt{Solution.\allowbreak segre\_\allowbreak products\_\allowbreak and\_\allowbreak uncovered\_\allowbreak cones}
+      and \texttt{Solution.\allowbreak kummer\_\allowbreak quadrangle\_\allowbreak surfaces\_\allowbreak and\_\allowbreak gap\_\allowbreak cones}
+      prove the Segre product identity of Corollary~\ref{cor:products} for all
+      $m\ge 2$, the blowup/Hurwitz/Euler formulas for $K_{X_n}^2$, $c_2(X_n)$,
+      $\Theta(X_n)=n^3(n^2-10)$ ($3\mid\Theta(X_n)$), and $H_{p,b}$ for all
+      $n\ge 2$, and non-applicability of both $I>3H^m$ and
+      \cite[Theorems~1.2 and~7.5]{AnghelChindeaLim} (for all integers
+      $q\ge 1$) on $Y_4\times\PP^1$, $X_n\times\PP^4$ ($20\le n\le 24$),
+      $(X_{10},J_{10}+4C_{10})$, and $(X_{14},4J_{14}+C_{14})$.
+
+\item \emph{Four global projective-cone theorems over an explicit classical-geometry record.}
+      Because \texttt{Mathlib} at \texttt{v4.34.1} does not yet formalize
+      higher Chern characters or Hirzebruch--Riemann--Roch on smooth projective
+      varieties, Bogomolov's inequality $\Delta(G)\cdot H^{m-2}\ge 0$, the
+      Hodge index theorem on surfaces, or codimension-two reflexive extension
+      on schemes (for the same reason, \texttt{lean/docs/195.md} in
+      \cite{OpenAI} formalized only the candidate ring properties and left
+      small-CM nonexistence outside its Lean comparison), \texttt{Statement.lean}
+      packages those classical inputs into a single structure
+      \texttt{PolarizedConePackage} that imposes no constraint on $I(X,H)$. Over
+      \texttt{PolarizedConePackage}, \texttt{SurfaceConeMCM/MainTheorems.lean}
+      machine-checks Theorem~\ref{thm:sharp}(1)--(2) and
+      Corollaries~\ref{cor:ACMband}--\ref{cor:band} without custom axioms.
+\end{enumerate}
+
+\begin{flushleft}\small\ttfamily\frenchspacing
+def LayerPackingIdentityProp : Prop :=\\
+\quad $\forall$ P : LayerProfile, (P.N : $\Q$) * P.epsLat = (P.packingRHS : $\Q$)\\[3pt]
+def SharpLocalObstructionProp : Prop :=\\
+\quad ($\forall$ (C : PolarizedConePackage) (r : $\mathbf N$), 0 < r $\to$\\
+\qquad (Nonempty (C.LocalMCM r) $\lor$ Nonempty (C.PuncturedMCM r)) $\to$ C.I\_int $\le$ 0) $\land$ \dots\\[3pt]
+def BoundaryUlrichEquivalenceProp : Prop :=\\
+\quad $\forall$ (C : PolarizedConePackage), C.I\_int = 0 $\to$ $\forall$ (r : $\mathbf N$) (hr : 0 < r),\\
+\qquad ((Nonempty (C.LocalMCM r) $\leftrightarrow$ Nonempty (C.PuncturedMCM r)) $\land$\\
+\qquad\phantom{(}(Nonempty (C.LocalMCM r) $\leftrightarrow$ Nonempty (C.UlrichBundle r))) $\land$ \dots
+\end{flushleft}
 
 \section{Further questions}\label{sec:questions}
 
@@ -1252,13 +1343,16 @@ of small-CM nonexistence complementary to the local-cohomology proof in
       and in which ranks?
 \end{enumerate}
 
-\medskip
-\noindent\textbf{Statements and declarations.} Large language models were used
-as a research and editorial aid in literature verification, checking algebraic
-identities, and drafting the exposition. All mathematical proofs and
-computations have been verified step by step; an auxiliary standard-library
-Python script checking the finite integer packing identities and example
-invariants is archived with the source files.
+\section*{AI usage statement}
+
+Large language models were used in developing the divisor-lattice arguments,
+auditing the mathematical proofs and primary-source citations, authoring the
+Lean~4 formalization (\texttt{Statement.lean}, \texttt{Challenge.lean},
+\texttt{Solution.lean}, and \texttt{SurfaceConeMCM/}), and preparing the
+exposition. Every theorem in \texttt{Solution.lean} has been verified by the
+Lean~4.34.1 kernel and re-checked by the external kernel \texttt{nanoda} via
+\texttt{leanprover/comparator}; an auxiliary standard-library Python check
+script (\texttt{verify.py}) is archived alongside the TeX and Lean sources.
 
 \begin{thebibliography}{99}
 \small
@@ -1337,11 +1431,23 @@ D.~Huybrechts and M.~Lehn,
 \emph{The Geometry of Moduli Spaces of Sheaves},
 2nd ed., Cambridge Mathematical Library, Cambridge University Press, 2010.
 
+\bibitem{Lean}
+L.~de~Moura and S.~Ullrich,
+\emph{The Lean~4 theorem prover and programming language},
+in \emph{Automated Deduction -- CADE~28}, Lecture Notes in Comput.\ Sci.~12699,
+Springer, Cham, 2021, pp.~625--635.
+
 \bibitem{Lopez}
 A.~F.~Lopez,
 \emph{On the existence of smooth varieties of any dimension carrying no Ulrich
 bundles for some very ample line bundle},
 \href{https://arxiv.org/abs/2609.06678v3}{arXiv:2609.06678v3} (2026).
+
+\bibitem{Mathlib}
+The mathlib Community,
+\emph{The Lean mathematical library},
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on
+Certified Programs and Proofs (CPP~2020)}, ACM, New York, 2020, pp.~367--381.
 
 \bibitem{Matsumura}
 H.~Matsumura,

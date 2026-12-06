@@ -1,21 +1,47 @@
 # Sharp Local Cohen–Macaulay Obstructions and Boundary Ulrich Equivalence on Completed Section Rings
 
-This repository contains the LaTeX source (`main.tex`), a one-page mathematical summary (`expert_summary.tex`), and an exact-arithmetic standard-library Python check script (`verify.py`) for the preprint:
+Let $X$ be a smooth connected complex projective variety of dimension $m \ge 2$, let $H$ be an ample globally generated Cartier divisor on $X$, and let $R_H = \widehat{(T_H)_{\mathfrak{m}_T}}$ be the completed vertex ring of $T_H = \bigoplus_{n \ge 0} H^0(X, \mathcal{O}_X(nH))$ (not assumed generated in degree one), with $d = H^m$ and $I(X, H) = (K_X^2 - 2c_2(X)) \cdot H^{m-2} - (m + 1)H^m$.
 
-> **Sharp Local Cohen–Macaulay Obstructions and Boundary Ulrich Equivalence on Completed Section Rings**
+We prove that the existence of any nonzero finitely generated maximal Cohen–Macaulay (MCM) module over $R_H$ (or $(T_H)_{\mathfrak{m}_T}$), with no grading, algebraization, or canonical-slope hypothesis, forces the sharp inequality $I(X, H) \le 0$ (for surfaces $m = 2$, $\sigma(X) \le H^2$). This resolves the sharp-local-obstruction questions in Questions 1 and 5 in Section 12 of C. Anghel's survey (`arXiv:2610.30027v1`) and complements the combined signature–slope lim Cohen–Macaulay obstructions of C. Anghel and F. Chindea (`arXiv:2611.41725v1`). At $I(X, H) = 0$, rank-$r$ MCM existence over $R_H$, rank-$r$ MCM existence over $(T_H)_{\mathfrak{m}_T}$, and rank-$r$ $H$-Ulrich vector-bundle existence on $X$ are equivalent for each $r \ge 1$; on the positive-surplus bands $0 \le -I(X, H) < 24/r$ and $0 \le -I(X, H) < 12(d - 1)/(rd)$ ($d \ge 2$), rank-$r$ local MCM existence is equivalent to rank-$r$ $H$-ACM and $H$-Ulrich vector-bundle existence, respectively.
 
-## Main Results
+This repository holds the LaTeX paper (`paper.tex`), a one-page summary (`expert_summary.tex`), an auxiliary Python check script (`verify.py`), and a machine-checked **Lean 4** formalization in the [Palomar](https://palomar-registry.org/) `Statement` / `Challenge` / `Solution` verification layout.
 
-Let $X$ be a smooth connected complex projective variety of dimension $m \ge 2$, and let $H$ be an ample globally generated Cartier divisor on $X$. Write $T_H = \bigoplus_{n \ge 0} H^0(X, \mathcal{O}_X(nH))$ (not assumed generated in degree one), $R_H = \widehat{(T_H)_{\mathfrak{m}_T}}$, $d = H^m$, and $I(X, H) = (K_X^2 - 2c_2(X)) \cdot H^{m-2} - (m+1)H^m$.
+## Paper
 
-1. **Sharp local obstruction (`Theorem 1.1(1)`)**: The existence of any nonzero finitely generated maximal Cohen–Macaulay (MCM) module over $R_H$ (or $(T_H)_{\mathfrak{m}_T}$), with no grading, algebraization, or canonical-slope hypothesis, forces $I(X, H) \le 0$ (for surfaces $m = 2$, $\sigma(X) \le H^2$). This resolves the sharp-local-obstruction questions in Questions 1 and 5 in Section 12 of C. Anghel's survey (`arXiv:2610.30027v1`) and complements the combined signature–slope lim Cohen–Macaulay obstructions of C. Anghel and F. Chindea (`arXiv:2611.41725v1`).
-2. **Boundary Ulrich equivalence (`Theorem 1.1(2)`)**: When $I(X, H) = 0$, for each fixed rank $r \ge 1$, rank-$r$ MCM existence over $R_H$, rank-$r$ MCM existence over $(T_H)_{\mathfrak{m}_T}$, and rank-$r$ $H$-Ulrich vector-bundle existence on $X$ are equivalent.
-3. **Positive-surplus replacement bands (`Corollaries 1.2–1.3`)**: On $0 \le -I(X, H) < 24/r$ and $0 \le -I(X, H) < 12(d-1)/(rd)$ ($d \ge 2$), rank-$r$ local MCM existence is equivalent to rank-$r$ $H$-ACM and $H$-Ulrich vector-bundle existence, respectively.
-4. **Applications (`Section 6`)**: Settles small Cohen–Macaulay nonexistence on Segre products $Y \times \mathbf{P}^{m-2}$ whenever $\sigma(Y) > (m-1)^2 H_Y^2$ (including the Hesse threefold $Y_4 \times \mathbf{P}^1$ and complete-quadrangle products for $m \ge 6$) and on explicit smooth complete-quadrangle Kummer surfaces with $H^2 < \sigma(X) < 2H^2$ and $5 < K_X \cdot H / H^2 \le 6$.
+- **`paper.tex`** (compiled in CI to `paper.pdf`): Full self-contained manuscript, including Section 7 (*Formalization in Lean 4*).
+- **`expert_summary.tex`** (compiled in CI to `expert_summary.pdf`): Concise one-page summary of the main theorems, proof mechanism, uncovered examples, and Lean 4 scope.
 
-## Files
+## Lean 4 formalization
 
-- `main.tex` — Self-contained LaTeX manuscript.
-- `expert_summary.tex` — Concise 1-page summary of the main theorems and proof mechanism.
-- `verify.py` — Auxiliary standard-library Python 3 script checking the finite integer packing identities, Riemann–Roch expansions, endpoint counterexamples, and Kummer/product invariants.
-- `.github/workflows/build-pdf.yml` — Automated `pdflatex` compilation and `verify.py` check.
+**1. Read the statements.** [`Statement.lean`](Statement.lean) states all sixteen headline definitions and theorems importing `Mathlib` alone; [`Solution.lean`](Solution.lean) proves every declaration of [`Challenge.lean`](Challenge.lean) from the modules in [`SurfaceConeMCM/`](SurfaceConeMCM/). Twelve of the sixteen theorems—covering the exact fractional-part divisor-lattice identity and evenness (sharpening `OAI.SmallCM.Arithmetic.layer_square_le` in `openai/math`), the $\mathbf{P}^2$ twisted Euler minimum, DVR Smith-exponent adjacent-splitting rigidity, the Remark 4.2 counterexamples, elementary-transform window termination, Reynolds and free-module regular-sequence transfers, formal Todd/Riemann–Roch and the master defect identity, and all Segre product and complete-quadrangle Kummer invariants—are proved unconditionally from `Mathlib`. Because `Mathlib v4.34.1` does not yet formalize higher Chern characters/Hirzebruch–Riemann–Roch on smooth projective varieties, Bogomolov's inequality, or the surface Hodge index theorem, Theorem 1.1 and Corollaries 1.2–1.3 are proved without custom axioms over the explicit classical-geometry record `Statement.PolarizedConePackage` (which assumes no bound on $I(X, H)$). [`DEVIATIONS.md`](DEVIATIONS.md) itemizes every place where the Lean development differs from `paper.tex`.
+
+**2. Check the proofs.** With [`elan`](https://github.com/leanprover/elan) installed:
+
+```bash
+lake exe cache get
+lake build
+lake env lean scripts/PrintAxioms.lean
+```
+
+`lake build` prints `sorry` warnings from `Challenge.lean` alone (which states the sixteen theorems with placeholder proofs for external comparison). `scripts/PrintAxioms.lean` names no axiom other than `propext`, `Classical.choice`, and `Quot.sound`.
+
+The full dual-kernel Palomar check run in CI (`.github/workflows/build-pdf.yml`, Linux) executes:
+
+```bash
+bash .github/scripts/comparator-check.sh
+```
+
+which compares `Solution` against `Challenge` via `leanprover/comparator` + `lean4export` inside `landrun` and replays the exported proofs in the independent Rust kernel `nanoda`.
+
+**Versions:** Lean `4.34.1` (`leanprover/lean4:v4.34.1`); Mathlib at commit `d13f23b723b8a846827a245b89c10fc7d3f11612` (tag `v4.34.1`), with dependency pins in [`lake-manifest.json`](lake-manifest.json).
+
+## How the files follow the paper
+
+| Paper section / result | Lean file | Main declarations |
+|---|---|---|
+| §2 & §5: regular-sequence transfers (Reynolds invariant subring & finite free modules) | [`SurfaceConeMCM/CommutativeAlgebra.lean`](SurfaceConeMCM/CommutativeAlgebra.lean) | `IsMRegularSequence`, `Solution.reynolds_summand_regular_sequence`, `Solution.free_module_regular_sequence` |
+| §3, Lemma 3.1: finite alignment to a prescribed unit window | [`SurfaceConeMCM/WindowAlignment.lean`](SurfaceConeMCM/WindowAlignment.lean) | `WindowAlignmentTerminationProp`, `Solution.window_alignment_termination` |
+| §4, Lemma 4.1(1)–(3) & Remark 4.2: fractional-part lattice identity, $\mathbf{P}^2$ Euler minimum, Smith rigidity, counterexamples | [`SurfaceConeMCM/LatticePacking.lean`](SurfaceConeMCM/LatticePacking.lean) | `LayerProfile`, `Solution.layer_packing_identity`, `Solution.fractional_part_lattice_bound`, `Solution.plane_euler_minimum`, `Solution.layer_and_smith_rigidity`, `Solution.remark_4_2_counterexamples` |
+| §5, Lemma 5.1 & eqs. (5.4)–(5.5): formal Todd mod $h^3$, pushforward RR, $1/4$ variance cancellation, master defect identity | [`SurfaceConeMCM/PushforwardRR.lean`](SurfaceConeMCM/PushforwardRR.lean) | `TruncPoly2`, `Solution.todd_and_pushforward_rr`, `Solution.master_defect_identity` |
+| §1 & §5, Theorem 1.1 & Corollaries 1.2–1.3: sharp local obstruction, boundary Ulrich equivalence, ACM & Ulrich bands, right-endpoint sharpness | [`SurfaceConeMCM/MainTheorems.lean`](SurfaceConeMCM/MainTheorems.lean) | `PolarizedConePackage`, `cone_master_identity`, `Solution.sharp_local_obstruction`, `Solution.boundary_ulrich_equivalence`, `Solution.acm_replacement_band`, `Solution.ulrich_replacement_band_and_endpoints` |
+| §6, Corollary 6.1 & Examples 6.2–6.3: Segre products, Hesse $Y_4\times\mathbf{P}^1$, quadrangle products, Kummer Hurwitz/Euler invariants, $5<\lambda\le 6$ surface cones | [`SurfaceConeMCM/Examples.lean`](SurfaceConeMCM/Examples.lean) | `PriorAC2611Applies`, `bl4Dot`, `Solution.segre_products_and_uncovered_cones`, `Solution.kummer_quadrangle_surfaces_and_gap_cones` |
