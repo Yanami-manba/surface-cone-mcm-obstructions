@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Solution.layer_packing_identity",
+    "Solution.fractional_part_lattice_bound",
+    "Solution.plane_euler_minimum",
+    "Solution.layer_and_smith_rigidity",
+    "Solution.remark_4_2_counterexamples",
+    "Solution.window_alignment_termination",
+    "Solution.reynolds_summand_regular_sequence",
+    "Solution.free_module_regular_sequence",
+    "Solution.todd_and_pushforward_rr",
+    "Solution.master_defect_identity",
+    "Solution.sharp_local_obstruction",
+    "Solution.boundary_ulrich_equivalence",
+    "Solution.acm_replacement_band",
+    "Solution.ulrich_replacement_band_and_endpoints",
+    "Solution.segre_products_and_uncovered_cones",
+    "Solution.kummer_quadrangle_surfaces_and_gap_cones"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

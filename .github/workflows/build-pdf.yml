@@ -1,4 +1,4 @@
-name: Build PDFs and Verify Arithmetic
+name: Verify Lean 4 (Palomar + nanoda) and Build PDFs
 
 on:
   push:
@@ -9,7 +9,113 @@ on:
 permissions:
   contents: write
 
+env:
+  ELAN_VERSION: v4.2.3
+  ELAN_SHA256: df0b2b3a439961ffcbb3985214365ffe40f49bc871df04dff268c7d8e21ca8b2
+  COMPARATOR_COMMIT: d03acab154d269c06e60e4de7e4cc85deebff94b
+  NANODA_COMMIT: 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929
+  LANDRUN_COMMIT: 811cfff51ceaf3d9843708aa6d22e9b84ccac8b4
+
 jobs:
+  lean-palomar-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache elan toolchains
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: elan-${{ env.ELAN_VERSION }}-${{ hashFiles('lean-toolchain') }}
+
+      - name: Install elan
+        run: |
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl --fail --location --proto '=https' --tlsv1.2 --output "$RUNNER_TEMP/elan.tar.gz" \
+              "https://github.com/leanprover/elan/releases/download/${ELAN_VERSION}/elan-x86_64-unknown-linux-gnu.tar.gz"
+            echo "${ELAN_SHA256}  $RUNNER_TEMP/elan.tar.gz" | sha256sum --check
+            mkdir -p "$RUNNER_TEMP/elan"
+            tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP/elan"
+            "$RUNNER_TEMP/elan/elan-init" -y --no-modify-path --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib precompiled cache
+        run: |
+          lean --version
+          lake exe cache get
+
+      - name: Build Lean 4 libraries (assert zero sorry outside Challenge.lean)
+        run: |
+          lake build 2>&1 | tee "$RUNNER_TEMP/lake-build.log"
+          python3 - "$RUNNER_TEMP/lake-build.log" <<'PY'
+          import re, sys
+          with open(sys.argv[1], encoding="utf-8", errors="replace") as f:
+              text = f.read()
+          bad = []
+          for line in text.splitlines():
+              if "declaration uses 'sorry'" in line or "declaration uses `sorry`" in line:
+                  if not re.search(r'(^|[ /])Challenge\.lean:', line):
+                      bad.append(line)
+          if bad:
+              print("ERROR: sorry found outside Challenge.lean:", "\n".join(bad), file=sys.stderr)
+              sys.exit(1)
+          print("Zero sorry outside Challenge.lean verified.")
+          PY
+
+      - name: Check axioms (assert only propext, Classical.choice, Quot.sound)
+        run: |
+          lake env lean scripts/PrintAxioms.lean 2>&1 | tee "$RUNNER_TEMP/axioms.log"
+          python3 - "$RUNNER_TEMP/axioms.log" <<'PY'
+          import re, sys
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          with open(sys.argv[1], encoding="utf-8", errors="replace") as f:
+              lines = f.read().splitlines()
+          count = 0
+          for line in lines:
+              if "does not depend on any axioms" in line:
+                  count += 1
+              elif "depends on axioms:" in line:
+                  count += 1
+                  m = re.search(r'\[(.*)\]', line)
+                  if not m:
+                      print("ERROR: malformed axiom line:", line, file=sys.stderr)
+                      sys.exit(1)
+                  axs = {a.strip() for a in m.group(1).split(",") if a.strip()}
+                  extra = axs - allowed
+                  if extra:
+                      print(f"ERROR: disallowed axioms {extra} in: {line}", file=sys.stderr)
+                      sys.exit(1)
+          if count < 16:
+              print(f"ERROR: expected 16 #print axioms outputs, saw {count}", file=sys.stderr)
+              sys.exit(1)
+          print(f"All {count} theorem axiom footprints verified within {sorted(allowed)}.")
+          PY
+
+      - name: Cache comparator, lean4export, nanoda, and landrun
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/lean-ci-tools
+          key: palomar-tools-${{ env.COMPARATOR_COMMIT }}-${{ env.NANODA_COMMIT }}-${{ env.LANDRUN_COMMIT }}-${{ hashFiles('lean-toolchain') }}
+
+      - name: Run Palomar dual-kernel check (comparator + lean4export + nanoda + landrun)
+        env:
+          LOG_DIR: ${{ runner.temp }}/comparator-logs
+        run: bash .github/scripts/comparator-check.sh
+
+      - name: Upload Lean verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-verification-logs
+          path: |
+            ${{ runner.temp }}/lake-build.log
+            ${{ runner.temp }}/axioms.log
+            ${{ runner.temp }}/comparator-logs/
+          if-no-files-found: ignore
+
   build-and-verify:
     runs-on: ubuntu-latest
     steps:
@@ -24,10 +130,21 @@ jobs:
       - name: Run exact arithmetic verifier
         run: python3 verify.py
 
-      - name: Compile main.tex
+      - name: Determine TeX root
+        id: texroot
+        run: |
+          if [ -f paper.tex ]; then
+            echo "root=paper.tex" >> "$GITHUB_OUTPUT"
+            echo "stem=paper" >> "$GITHUB_OUTPUT"
+          else
+            echo "root=main.tex" >> "$GITHUB_OUTPUT"
+            echo "stem=main" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Compile manuscript TeX
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: main.tex
+          root_file: ${{ steps.texroot.outputs.root }}
           args: -pdf -interaction=nonstopmode -halt-on-error
 
       - name: Compile expert_summary.tex
@@ -36,9 +153,11 @@ jobs:
           root_file: expert_summary.tex
           args: -pdf -interaction=nonstopmode -halt-on-error
 
-      - name: Rename compiled manuscript and inspect page counts
+      - name: Normalize paper.pdf and inspect page counts
         run: |
-          mv main.pdf paper.pdf
+          if [ "${{ steps.texroot.outputs.stem }}" != "paper" ]; then
+            mv "${{ steps.texroot.outputs.stem }}.pdf" paper.pdf
+          fi
           ls -lh paper.pdf expert_summary.pdf
           if command -v pdfinfo >/dev/null 2>&1; then
             echo "=== paper.pdf ==="
@@ -55,11 +174,12 @@ jobs:
             paper.pdf
             expert_summary.pdf
             certificate.json
-            main.log
+            ${{ steps.texroot.outputs.stem }}.log
             expert_summary.log
 
       - name: Attach compiled PDFs to GitHub Release on tag push
         if: startsWith(github.ref, 'refs/tags/v')
+        needs: lean-palomar-verify
         uses: softprops/action-gh-release@v2
         with:
           files: |
