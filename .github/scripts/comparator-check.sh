@@ -5,6 +5,7 @@
 set -euo pipefail
 
 COMPARATOR_COMMIT="${COMPARATOR_COMMIT:-d03acab154d269c06e60e4de7e4cc85deebff94b}"
+LEAN4EXPORT_COMMIT="${LEAN4EXPORT_COMMIT:-076e8e57707e813375e8f9da8bf989799ace9680}"
 NANODA_REPO="${NANODA_REPO:-https://github.com/ammkrn/nanoda_lib.git}"
 NANODA_COMMIT="${NANODA_COMMIT:-0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929}"
 LANDRUN_COMMIT="${LANDRUN_COMMIT:-811cfff51ceaf3d9843708aa6d22e9b84ccac8b4}"
@@ -50,8 +51,8 @@ checkout_at() {
   if [ "$(git -C "$2" rev-parse HEAD)" != "$3" ]; then
     git -C "$2" remote set-url origin "$1"
     git -C "$2" fetch --quiet --depth 1 origin "$3"
-    git -C "$2" checkout --quiet --detach "$3"
   fi
+  git -C "$2" checkout --quiet --force --detach "$3"
 }
 
 echo "== comparator @ $COMPARATOR_COMMIT"

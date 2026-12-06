@@ -223,7 +223,7 @@ def verify_rr_and_master():
             nu_sq = a_G * a_G * d + z_sq + nu_K - K2_Hm2 / 4
             c1_sq = (u_i * u_i) * nu_sq
             # Delta(G) = 2 u c_2(G) - (u - 1) c_1(G)^2 => ch_2(G)/u = nu^2/2 - Delta/(2 u^2)
-            ch2_over_u = nu_sq / 2 - delta_g / (2 * u_i * u_i)
+            ch2_over_u = nu_sq / 2 - Fraction(delta_g, 2 * u_i * u_i)
 
             # Compute HRR coefficients of (1/(u_i d)) chi(X, G_i(t H)) directly from ch(G_i) * exp(t H) * td(X):
             # coeff of t^{m-1}/(m-1)! is (1/d) * (c1/u - K/2) . H^{m-1}
@@ -234,7 +234,7 @@ def verify_rr_and_master():
             # Equate with P^m coefficients b_i + (m+1)/2 and (1/2) v_i + (1/2)(b_i + (m+1)/2)^2 - (m+1)/24:
             b_i = coeff_X_m1 - Fraction(m + 1, 2)
             v_i = 2 * (coeff_X_m2 - Fraction(1, 2) * coeff_X_m1 ** 2 + Fraction(m + 1, 24))
-            D_Gi = delta_g / (u_i * u_i * d) - z_sq / d
+            D_Gi = Fraction(delta_g, u_i * u_i) / d - z_sq / d
 
             assert b_i == target_mi == mu_i - Fraction(lam + m + 1, 2)
             assert v_i == -I_XH / (12 * d) - D_Gi
@@ -457,6 +457,8 @@ def verify_kummer_surfaces():
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("verify.py requires assertions to be enabled")
     n_lattice = verify_lattice_packing()
     verify_remark_4_2()
     verify_rr_and_master()

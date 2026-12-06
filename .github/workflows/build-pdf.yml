@@ -7,12 +7,13 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   ELAN_VERSION: v4.2.3
   ELAN_SHA256: df0b2b3a439961ffcbb3985214365ffe40f49bc871df04dff268c7d8e21ca8b2
   COMPARATOR_COMMIT: d03acab154d269c06e60e4de7e4cc85deebff94b
+  LEAN4EXPORT_COMMIT: 076e8e57707e813375e8f9da8bf989799ace9680
   NANODA_COMMIT: 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929
   LANDRUN_COMMIT: 811cfff51ceaf3d9843708aa6d22e9b84ccac8b4
 
@@ -69,7 +70,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/lean-ci-tools
-          key: palomar-tools-${{ env.COMPARATOR_COMMIT }}-${{ env.NANODA_COMMIT }}-${{ env.LANDRUN_COMMIT }}-${{ hashFiles('lean-toolchain') }}
+          key: palomar-tools-${{ env.COMPARATOR_COMMIT }}-${{ env.LEAN4EXPORT_COMMIT }}-${{ env.NANODA_COMMIT }}-${{ env.LANDRUN_COMMIT }}-${{ hashFiles('lean-toolchain') }}
 
       - name: Run Palomar dual-kernel check (comparator + lean4export + nanoda + landrun)
         env:
@@ -130,10 +131,14 @@ jobs:
           root_file: expert_summary.tex
           args: -pdf -interaction=nonstopmode -halt-on-error
 
-      - name: Normalize paper.pdf and inspect page counts
+      - name: Normalize paper.pdf, verify zero unresolved TeX references, and inspect page counts
         run: |
           if [ "${{ steps.texroot.outputs.stem }}" != "paper" ]; then
             mv "${{ steps.texroot.outputs.stem }}.pdf" paper.pdf
+          fi
+          if grep -E "LaTeX Warning: (Reference|Citation)|There were undefined (references|citations)" "${{ steps.texroot.outputs.stem }}.log" expert_summary.log; then
+            echo "ERROR: unresolved LaTeX reference or citation detected" >&2
+            exit 1
           fi
           ls -lh paper.pdf expert_summary.pdf
           if command -v pdfinfo >/dev/null 2>&1; then
@@ -157,6 +162,8 @@ jobs:
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [lean-palomar-verify, build-and-verify]
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - name: Download compiled PDFs
