@@ -35,7 +35,7 @@ theorem prove_todd_and_pushforward_rr : ToddAndPushforwardRRProp := by
       · push_cast; ring
       · push_cast; ring
   · intro m d K_H K2 c2 u c1_H nu_K z_sq delta_G b v hd hu
-    intro lam mu_G a_G I_XH D_G nu_sq ch2_over_u hb_eq hv_eq
+      lam mu_G a_G I_XH D_G nu_sq ch2_over_u hb_eq hv_eq
     have hb_mul : (b + (m + 1) / 2) * d = c1_H / u - K_H / 2 :=
       (eq_div_iff hd).mp hb_eq
     have hb_poly : (2 * b + m + 1) * d * u = 2 * c1_H - K_H * u := by

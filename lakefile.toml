@@ -20,4 +20,4 @@ name = "Solution"
 
 [[lean_lib]]
 name = "SurfaceConeMCM"
-globs = ["SurfaceConeMCM.+"]
+globs = ["SurfaceConeMCM.*"]

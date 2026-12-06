@@ -39,11 +39,11 @@ private lemma two_mul_sum_sub (k : ℕ) :
           (∑ j ∈ Finset.range m, ((m : ℤ) - (j : ℤ))) + (m : ℤ) := by
       rw [Finset.sum_add_distrib]
       simp
-    have hcast : ((m + 1 : ℕ) : ℤ) = (m : ℤ) + 1 := by push_cast
+    have hcast : ((m + 1 : ℕ) : ℤ) = (m : ℤ) + 1 := Nat.cast_add_one m
     calc
       2 * ∑ j ∈ Finset.range (m + 1), (((m + 1 : ℕ) : ℤ) - (j : ℤ))
           = 2 * ((∑ j ∈ Finset.range m, ((m : ℤ) - (j : ℤ))) + (m : ℤ) + 1) := by
-            rw [hsplit, hadd]; ring
+            rw [hsplit, hadd]
       _ = 2 * ∑ j ∈ Finset.range m, ((m : ℤ) - (j : ℤ)) + 2 * (m : ℤ) + 2 := by ring
       _ = (m : ℤ) * ((m : ℤ) + 1) + 2 * (m : ℤ) + 2 := by rw [ih]
       _ = (((m + 1 : ℕ) : ℤ)) * ((((m + 1 : ℕ) : ℤ)) + 1) := by rw [hcast]; ring
