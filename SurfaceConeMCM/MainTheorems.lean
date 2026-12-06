@@ -131,13 +131,14 @@ lemma cone_master_identity (C : PolarizedConePackage) (r : ℕ) (hr : 0 < r)
     intro wf hwf
     rcases List.mem_map.mp hwf with ⟨f, _, rfl⟩
     obtain ⟨hs0, hs1, _⟩ := factor_bounds C.hd f
-    exact ⟨by exact_mod_cast (Nat.zero_le f.u), hs0, hs1⟩
+    exact ⟨Nat.cast_nonneg f.u, hs0, hs1⟩
 
   -- Identify `m_F` of `wfs` with `F.mF`:
   have hmF_eq :
       (wfs.map (fun g => (g.u / (r : ℚ)) * g.m_i)).sum = F.mF := by
     dsimp [wfs]
     rw [List.map_map]
+    simp only [Function.comp_def]
     have hcongr :
         fs.map (fun f : AlignedHNFactor C.d => ((f.u : ℚ) / (r : ℚ)) * f.slope) =
           fs.map (fun f : AlignedHNFactor C.d => (f.b_deg : ℚ) / ((r : ℚ) * (C.d : ℚ))) := by
@@ -145,7 +146,6 @@ lemma cone_master_identity (C : PolarizedConePackage) (r : ℕ) (hr : 0 < r)
       have hu_ne : (f.u : ℚ) ≠ 0 := by exact_mod_cast (ne_of_gt f.hu_pos)
       unfold AlignedHNFactor.slope
       field_simp
-      ring
     rw [hcongr, list_sum_div_const]
     have hsum_b :
         (fs.map (fun f : AlignedHNFactor C.d => (f.b_deg : ℚ))).sum = (F.degF : ℚ) := by
@@ -176,7 +176,7 @@ lemma cone_master_identity (C : PolarizedConePackage) (r : ℕ) (hr : 0 < r)
       hr_ne hd_ne hsum_u hwf_bounds hv_wfs).2
   dsimp only [] at hmaster ⊢
   rw [hmF_eq] at hmaster
-  simpa [wfs, List.map_map, LayerProfile.epsLat] using hmaster
+  simpa [wfs, List.map_map, Function.comp_def, LayerProfile.epsLat] using hmaster
 
 lemma cone_factor_sum_nonneg (C : PolarizedConePackage) (r : ℕ) (hr : 0 < r)
     (P : C.AlignedRestriction r) :
@@ -477,7 +477,9 @@ theorem prove_ulrich_replacement_band_and_endpoints : UlrichReplacementBandProp 
           rw [div_le_div_iff₀
             (mul_pos hr_pos (pow_pos hd_pos 2))
             (mul_pos (mul_pos hr_pos hu_pos) (pow_pos hd_pos 2))]
-          nlinarith
+          have hrd2_nonneg : 0 ≤ (r : ℚ) * (C.d : ℚ) ^ 2 :=
+            le_of_lt (mul_pos hr_pos (pow_pos hd_pos 2))
+          nlinarith [mul_nonneg (sub_nonneg.mpr hu_ge1) hrd2_nonneg]
 
         have hstep2 :
             ((f.u : ℚ) * (C.d : ℚ) - 1) / ((r : ℚ) * (f.u : ℚ) * (C.d : ℚ) ^ 2) ≤
@@ -488,7 +490,6 @@ theorem prove_ulrich_replacement_band_and_endpoints : UlrichReplacementBandProp 
                   ((r : ℚ) * (f.u : ℚ) * (C.d : ℚ) ^ 2) := by
             unfold AlignedHNFactor.slope
             field_simp
-            ring
           rw [hrhs_eq]
           exact div_le_div_of_nonneg_right hquad_q
             (le_of_lt (mul_pos (mul_pos hr_pos hu_pos) (pow_pos hd_pos 2)))
