@@ -5,23 +5,29 @@ Auxiliary exact-arithmetic verification script for:
    on Completed Section Rings"
 
 Uses only the Python standard library (fractions, math, json).
-Verifies exact rational/polynomial identities and numerical invariants for:
+Verifies exact rational/polynomial identities and numerical invariants on the
+following finite test suites:
   1. Exact integer divisor-lattice packing identity (Lemma 4.1(1)), evenness of
-     N * eps_lat(F), and minimum of twisted Euler characteristic on P^2 (Lemma 4.1(2)).
+     N * eps_lat(F), and minimum of twisted Euler characteristic on P^2 (Lemma 4.1(2))
+     across N = 1..5, layer rank profiles (n_0, n_1, n_2, n_3) in {0..N}^4, and
+     degree offsets extra in {0, 1, 3}.
   2. Truncated Chern-character invariants of the non-locally-free counterexamples
      in Remark 4.2(1)-(2) across dimensions m = 2..7.
-  3. Formal Todd series td(P^m), general pushforward Riemann-Roch formulas (Lemma 5.1,
-     eq. (5.3)) for arbitrary rational intersection inputs, and the exact multi-factor
-     master defect identity (eq. (5.5)).
+  3. Formal Todd series and projective-space Riemann-Roch coefficient checks for
+     m = 2..8, and evaluations of the general pushforward Riemann-Roch formulas
+     (Lemma 5.1, eq. (5.3)) and the multi-factor master defect identity (eq. (5.5))
+     on three fixed sets of formal rational intersection data in dimensions 2, 3, and 5.
   4. Sharp right-endpoint numerical invariants for Corollary 1.3: (P^2, O(2), r=1) and
      smooth quadrics (Q_m in P^{m+1}, O(1), r=1) for m = 3..8.
-  5. Chow-ring derivation of the Segre product formula I(Y x P^{m-2}, H) =
-     3(sigma(Y) - (m-1)^2 d_Y) for m = 2..10, and verification that Hesse Y_4 x P^1
-     and quadrangle products for m = 6, 20 <= n <= 24 lie outside both I > 3 H^m
-     (arXiv:2610.30027v1) and the combined signature-slope criterion (arXiv:2611.41725v1).
-  6. First-principles blowup/Hurwitz/Euler derivation of all complete-quadrangle Kummer
-     surface invariants (J_n^2, J_n.C_n, C_n^2, K_{X_n}^2, c_2(X_n), Theta(X_n), H_{p,b}^2,
-     K_{X_n}.H_{p,b}) for n = 2..20, and verification of the explicit surface cones
+  5. Product intersection evaluations of I(Y x P^{m-2}, H) = 3(sigma(Y) - (m-1)^2 d_Y)
+     and lambda_{X,H} for m = 2..10 on four fixed surface-invariant triples, and
+     verification that Hesse Y_4 x P^1 and quadrangle products for m = 6, 20 <= n <= 24
+     lie outside both I > 3 H^m (arXiv:2610.30027v1) and the combined signature-slope
+     criterion (arXiv:2611.41725v1).
+  6. Blowup-intersection, Hurwitz, and branch-stratum Euler arithmetic for the
+     complete-quadrangle Kummer invariants (J_n^2, J_n.C_n, C_n^2, K_{X_n}^2, c_2(X_n),
+     Theta(X_n)) for n = 2..20, H_{p,b}^2 and K_{X_n}.H_{p,b} for (p,b) = (1,1),
+     (1,4), and (4,1), and verification of the explicit surface cones
      (X_10, J_10 + 4 C_10) and (X_14, 4 J_14 + C_14) in 5 < lambda <= 6 with d < sigma < 2d.
 """
 
@@ -189,7 +195,8 @@ def verify_rr_and_master():
             assert prod[2] == Fraction(1, 2) * v + Fraction(1, 2) * (b + Fraction(m + 1, 2)) ** 2 - Fraction(m + 1, 24)
 
     # 2. General pushforward RR (Lemma 5.1, eq. (5.3)) and master identity (eq. (5.5))
-    # Test arbitrary smooth-variety intersection data and multi-factor HN filtrations
+    # Test formal rational intersection data and three weighted factor inputs
+    # (formal algebraic test; inputs need not be geometrically realizable)
     test_varieties = [
         # (m, d, K_H, K2_Hm2, c2_Hm2)
         (2, Fraction(5), Fraction(11), Fraction(29), Fraction(7)),
@@ -200,13 +207,12 @@ def verify_rr_and_master():
         lam = K_H / d
         I_XH = (K2_Hm2 - 2 * c2_Hm2) - (m + 1) * d
 
-        # Test a 3-factor filtration with pushforward slopes m_i in [0, 1)
-        # Choose factor data (u_i, c1_H_i, c1_sq_Hm2_i, c2_G_Hm2_i) with m_i in [0, 1)
+        # Evaluate three weighted factor inputs with decreasing pushforward slopes in [0, 1)
         factors = []
         for u_i, target_mi, z_sq, delta_g in (
-            (1, Fraction(1, 6), Fraction(-2), Fraction(3)),
-            (2, Fraction(1, 2), Fraction(-5), Fraction(8)),
             (3, Fraction(3, 4), Fraction(0), Fraction(12)),
+            (2, Fraction(1, 2), Fraction(-5), Fraction(8)),
+            (1, Fraction(1, 6), Fraction(-2), Fraction(3)),
         ):
             mu_i = target_mi + Fraction(lam + m + 1, 2)
             c1_H = u_i * d * mu_i
@@ -234,7 +240,7 @@ def verify_rr_and_master():
             assert v_i == -I_XH / (12 * d) - D_Gi
             factors.append((u_i, b_i, v_i, D_Gi))
 
-        # Assemble total pushforward F = f_* P across the HN filtration
+        # Assemble total pushforward invariants across the weighted factor inputs
         r_tot = sum(f[0] for f in factors)
         N = r_tot * d
         deg_F = sum(u_i * d * b_i for u_i, b_i, _, _ in factors)
@@ -291,9 +297,9 @@ def ac_2611_applies(d, sigma, lam):
 
 
 def verify_products():
-    # 1. Independently derive Segre product invariants in Q[h_Y, h_P]/(h_Y^3, h_P^{m-1})
+    # 1. Evaluate Segre product intersection formulas for m = 2..10 on four fixed triples
     for m in range(2, 11):
-        for dY, KY_HY, sigY in ((7, 51, 37), (5, 18, Fraction(90, 3))):
+        for dY, KY_HY, sigY in ((1, 0, 0), (1, 1, 1), (7, 51, 37), (5, 18, Fraction(90, 3))):
             # H = h_Y + h_P; top intersection H^m selects h_Y^2 * h_P^{m-2} with coeff comb(m, 2)
             d_prod = math.comb(m, 2) * dY
             # K_X = K_Y - (m - 1) h_P; K_X . H^{m-1}:
