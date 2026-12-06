@@ -1,24 +1,19 @@
 {
-  "title": "Local Cohen-Macaulay Obstructions, Boundary Ulrich Bundles, and Quantitative Cohomological Deficiency on Surface Cones",
+  "title": "Sharp Local Cohen-Macaulay Obstructions and Boundary Ulrich Equivalence on Completed Section Rings",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "Let X be a smooth integral complex projective surface and H an ample globally generated Cartier divisor, with h = H^2, Theta = K_X^2 - 2 c_2(X) = 3 sigma(X), and lambda = K_X H / h. Over the completed vertex local ring R_H of the full section ring T_H (without assuming degree-one generation), we prove that any nonzero finitely generated maximal Cohen-Macaulay (MCM) R_H-module forces the sharp bound Theta <= 3h, resolving the factor-of-two gap between the graded and arbitrary-local obstructions noted by Anghel. At Theta = 3h, existence of a rank-r MCM R_H-module is equivalent, separately for each r >= 1, to existence of a rank-r H-Ulrich vector bundle on X. On the wider band 0 <= 3h - Theta < 24/r, rank-r local MCM existence is equivalent to rank-r H-ACM vector-bundle existence. For arbitrary nonzero finitely generated reflexive R_H-modules M of rank r, we prove that def(M) = dim_C H^2_m(M) >= max{0, ceil(r(Theta - 3h)/24)} whenever lambda < 5 (removing the subcanonical proportionality assumption K_X === 4H of Liang Chen), establish a controlled boundary bound losing at most 2r at lambda = 5, and extend the effective range via Veronese restriction of scalars.",
   "creators": [
     {
       "name": "Yanami-manba"
     }
   ],
+  "description": "Sharp local obstruction I(X,H) <= 0, boundary rank-by-rank Ulrich bundle equivalence, and ACM/Ulrich replacement bands for completed section rings of smooth complex projective varieties in dimension m >= 2.",
+  "license": "CC-BY-4.0",
   "keywords": [
-    "maximal Cohen-Macaulay modules",
+    "small Cohen-Macaulay modules",
     "Ulrich bundles",
     "arithmetically Cohen-Macaulay bundles",
     "completed section rings",
-    "Harder-Narasimhan filtrations",
-    "local cohomology",
-    "algebraic geometry",
-    "commutative algebra"
-  ],
-  "license": "cc-by-4.0",
-  "access_right": "open",
-  "language": "eng"
+    "Harder-Narasimhan filtration"
+  ]
 }

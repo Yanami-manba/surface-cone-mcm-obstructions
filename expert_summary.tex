@@ -2,61 +2,54 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=0.65in]{geometry}
+\usepackage[margin=0.62in]{geometry}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,urlcolor=blue!55!black]{hyperref}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{3.5pt}
 \newcommand{\C}{\mathbf C}
 \newcommand{\Z}{\mathbf Z}
 \newcommand{\PP}{\mathbf P}
 \newcommand{\OO}{\mathcal O}
-\newcommand{\cC}{\mathcal C}
 \newcommand{\cE}{\mathcal E}
+\newcommand{\cI}{\mathcal I}
 \newcommand{\cJ}{\mathcal J}
 \newcommand{\cU}{\mathcal U}
 \newcommand{\Spec}{\operatorname{Spec}}
 \newcommand{\rk}{\operatorname{rk}}
 \newcommand{\ch}{\operatorname{ch}}
-\newcommand{\defic}{\operatorname{def}}
 \newcommand{\mfr}{\mathfrak m}
 \newcommand{\epslat}{\varepsilon_{\mathrm{lat}}}
 \pagestyle{empty}
 \begin{document}
-{\Large\bfseries Local Cohen--Macaulay Obstructions, Boundary Ulrich Bundles, and Quantitative Deficiency}\\[-1pt]
-{\small Concise summary for expert review (synced with \texttt{main.tex}) \hfill \today}
-\vspace{3pt}\hrule\vspace{5pt}
+{\large\bfseries Sharp Local Cohen--Macaulay Obstructions and Boundary Ulrich Equivalence}\\[-1pt]
+{\small One-page mathematical summary (synced with \texttt{main.tex}) \hfill December 2026}
+\vspace{2pt}\hrule\vspace{4pt}
 
-\textbf{Setup.} Let $X/\C$ be a smooth integral projective surface, $H$ an ample globally generated Cartier divisor, $T_H=\bigoplus_{n\ge 0}H^0(X,\OO_X(nH))$ (not assumed generated in degree $1$), $\mfr_T=(T_H)_{>0}$, and $R_H=\widehat{(T_H)_{\mfr_T}}$ with maximal ideal $\mfr=\mfr_T R_H$. Set
+\textbf{Setup.} Let $X/\C$ be a smooth connected projective variety of dimension $m\ge 2$, $H$ an ample globally generated Cartier divisor, $T_H=\bigoplus_{n\ge 0}H^0(X,\OO_X(nH))$ (not assumed generated in degree $1$), $\mfr_T=(T_H)_{>0}$, and $R_H=\widehat{(T_H)_{\mfr_T}}$. Set
 \[
- h=H^2,\qquad \Theta=K_X^2-2c_2(X)=3\sigma(X),\qquad
- \lambda=\frac{K_XH}{h},\qquad \delta=\frac{\Theta-3h}{24}.
+ d=H^m,\qquad \lambda=\frac{K_X\cdot H^{m-1}}{d},\qquad
+ I(X,H)=\bigl(K_X^2-2c_2(X)\bigr)\cdot H^{m-2}-(m+1)H^m
+ \quad\bigl(=3(\sigma(X)-H^2)\text{ when }m=2\bigr).
 \]
-For a nonzero finitely generated reflexive $R_H$-module $M$ of rank $r$, put $\defic(M)=\dim_{\C}H^2_{\mfr}(M)<\infty$.
 
-\textbf{Theorem 1.1 (Sharp local obstruction and boundary Ulrich equivalence).}
-Any nonzero finitely generated MCM $R_H$-module (with no grading or algebraization hypothesis) forces $\Theta\le 3h$, resolving the factor-of-two gap between the graded bound ($\Theta\le 3h$) and the arbitrary-local bound ($\Theta\le 6h$) noted in Anghel \texttt{arXiv:2610.30027v1}, \S 12(1). At $\Theta=3h$, for each fixed rank $r\ge 1$, the following are equivalent: (1) a rank-$r$ MCM $R_H$-module; (2) a rank-$r$ MCM $(T_H)_{\mfr_T}$-module; (3) a rank-$r$ $H$-Ulrich vector bundle $\cU$ on $X$ (automatically $\mu_H$-semistable with $\Delta(\cU)=0$ and $c_1(\cU)/r\equiv (K_X+3H)/2$).
+\textbf{Theorem 1.1 (Sharp local small-CM obstruction and boundary Ulrich equivalence).}
+\begin{enumerate}
+\item[(1)] Existence of any nonzero finitely generated MCM module over $R_H$ (or $(T_H)_{\mfr_T}$), with no grading, algebraization, or slope hypothesis on $\lambda$, forces $I(X,H)\le 0$ (for surfaces, $\sigma(X)\le H^2$). The constant $m+1$ is sharp in every dimension, attained by $(\PP^m,\OO_{\PP^m}(1))$. This resolves the sharp-local-obstruction questions in Questions~1 ($m=2$) and~5 ($m\ge 3$) of Anghel (\texttt{arXiv:2610.30027v1}, \S 12), complementing the combined signature--slope lim CM obstructions of Anghel--Chindea (\texttt{arXiv:2611.41725v1}).
+\item[(2)] When $I(X,H)=0$, for each fixed rank $r\ge 1$, the following are equivalent: (i) a rank-$r$ MCM $R_H$-module; (ii) a rank-$r$ MCM $(T_H)_{\mfr_T}$-module; (iii) a rank-$r$ $H$-Ulrich vector bundle $\cU$ on $X$ ($H^i(X,\cU(-pH))=0$ for all $i\ge 0$, $1\le p\le m$). Every such $\cU$ at $I(X,H)=0$ is $\mu_H$-semistable with $\Delta(\cU)\cdot H^{m-2}=0$ ($\int_X\Delta(\cU)=0$ for $m=2$), $\xi(\cU)\cdot H^{m-1}=0$, and $\xi(\cU)^2\cdot H^{m-2}=0$ for $\xi(\cU)=\frac{c_1(\cU)}{r}-\frac{K_X+(m+1)H}{2}$.
+\end{enumerate}
 
-\textbf{Corollaries 5.1--5.2 (Positive-surplus replacement bands).}
-On $0\le 3h-\Theta<24/r$, rank-$r$ local MCM existence is equivalent to rank-$r$ $H$-ACM vector-bundle existence. For $h\ge 2$ on $0\le 3h-\Theta<12(h-1)/(rh)$, it is equivalent to rank-$r$ $H$-Ulrich existence; $(\PP^2,\OO(2),r=1)$ shows that the right endpoint cannot uniformly be included.
+\textbf{Corollaries 1.2--1.3 (Positive-surplus replacement bands).}
+On $0\le -I(X,H)<24/r$, rank-$r$ MCM existence over $R_H$ is equivalent to rank-$r$ $H$-ACM vector-bundle existence on $X$. For $d\ge 2$ on $0\le -I(X,H)<12(d-1)/(rd)$, it is equivalent to rank-$r$ $H$-Ulrich vector-bundle existence; $(\PP^2,\OO_{\PP^2}(2),r=1)$ ($m=2$) and smooth quadrics $(Q_m\subset\PP^{m+1},\OO_{Q_m}(1),r=1)$ ($m\ge 3$) show that the right endpoint $12(d-1)/(rd)$ cannot be uniformly included.
 
-\textbf{Theorem 1.2, Proposition 6.4, and Corollary 7.1 (Quantitative deficiency).}
-For every nonzero reflexive $R_H$-module $M$ of rank $r$:
-\[
- \boxed{\lambda<5\ \Longrightarrow\ \defic(M)\ge\max\{0,\lceil r\delta\rceil\}},
- \qquad
- \boxed{\lambda=5\ \Longrightarrow\ \defic(M)\ge\max\{0,\lceil r(\delta-2)\rceil\}}.
-\]
-No proportionality $K_X\equiv aH$ is assumed; the exact Euler lower bound retains nonnegative HN, Bogomolov, and orthogonal Hodge terms. Restriction of scalars to Veronese subrings $R_{dH}\subset R_H$ (degree $d$, preserving $\defic(M)$ and scaling rank to $dr$) yields $\defic(M)\ge\max\{0,\lceil dr(\Theta-3d^2 h)/24\rceil\}$ whenever $5d>\lambda$ (if $5d=\lambda$, subtract $2dr$ inside the ceiling).
+\textbf{Proof mechanism (Lemma 4.1 \& Section 5).}
+Choose $m+1$ sections of $\OO_X(H)$ without common zero, giving a finite flat map $f:X\to D=\PP^m$ (with hyperplane class $h=c_1(\OO_D(1))$) and the regular completed cone model $g:W\to V=\operatorname{Bl}_{\mathfrak n}\Spec A\to\Spec A$ ($A=\C[[x_0,\ldots,x_m]]$) with $\cI=\OO_V(-D)$, $\cJ=\cI\OO_W=\OO_W(-X)$, and $\cI|_D\simeq\OO_D(1)$.
+\begin{itemize}
+\item[(a)] \emph{Fractional-part lattice inequality \& rigidity (Lemma 4.1).} For any torsion-free coherent $L'$ of rank $N$ on $V$ trivialized off $D$, its actual restriction $F=L'/\cI L'$ satisfies $N\epslat(F):=N\bigl(v(F)-\{m(F)\}(1-\{m(F)\})\bigr)\in 2\Z_{\ge 0}$, where $m(F)=\frac{c_1(F)\cdot h^{m-1}}{N}$ and $v(F)=\frac{2\ch_2(F)\cdot h^{m-2}}{N}-m(F)^2$. On $\PP^2$, this gives $\min_{t\in\Z}\chi(\PP^2,F(t))=\frac{N}{2}\epslat(F)\ge 0$ (matching $\chi(X,P_{\mathrm{old}})\ge 0$ in \texttt{arXiv:2610.30027v1}, \S 12(1) via $P_{\mathrm{old}}=P(-2H)$). When $F$ is torsion-free and $\epslat(F)=0$, with $q=\lfloor m(F)\rfloor$ and $s=N\{m(F)\}$, DVR Smith exponents at $\eta_D$ and codimension-two reflexive extension on $V$ and $\PP^m$ force $\cI^{q+1}\OO_V^N\subset L'\subset\cI^q\OO_V^N$ and $F\simeq\OO_D(q)^{N-s}\oplus\OO_D(q+1)^s$.
+\item[(b)] \emph{Cancellation of the $\frac{1}{4}$ variance loss.} For a rank-$r$ MCM $R_H$-module $M$, Auslander--Buchsbaum gives $M\simeq A^{rd}$. Elementary transforms align a reflexive extension $\cE$ on $W$ so that $P=\cE/\cJ\cE$ has $\mu_H$-HN factors $G_i$ (rank weights $w_i=\rk(G_i)/r$) in $[\frac{\lambda+m+1}{2},\frac{\lambda+m+3}{2})$. Then $F=f_*P=(g_*\cE)/\cI(g_*\cE)$ has factor pushforward slopes $m_i\in[0,1)$, so $\{m(F)\}=m(F)$ and $-\frac{I(X,H)}{12d}=\epslat(F)+\sum_i w_i(m_i(1-m_i)+D_{G_i})\ge 0$, where $D_{G_i}\ge 0$ is the combined Bogomolov and Hodge-index defect of $G_i$.
+\end{itemize}
 
-\textbf{Core proof engines.}
-(i) A finite flat morphism $f:X\to D=\PP^2$ defined by three sections of $\OO_X(H)$ with no common zero produces the regular completed cone model $g:W\to V\to\Spec A$ ($A=\C[[x_0,x_1,x_2]]$) with exceptional ideal $\cJ=\OO_W(-X)$ and $p:W\to\Spec R_H$ an isomorphism over $U=W\setminus X$ (using affineness of $X_{s_i}$ without degree-one generation).
-(ii) For an MCM module, $M\simeq A^N$ ($N=rh$) yields a punctured-trivial reflexive lattice $L'=g_*\cE$ on $V$ whose actual restriction $F=f_*P$ is torsion-free. Lemma~4.1 proves $v(F)\ge\{m(F)\}(1-\{m(F)\})$, $\min_{t\in\Z}\chi(F(t))=N\epslat(F)/2\in\Z_{\ge 0}$, and adjacent splitting $F\simeq\OO_D(q)^{N-s}\oplus\OO_D(q+1)^s$ at equality via DVR Smith exponents and height-one reflexive extension.
-(iii) For general reflexive $M$, elementary transforms align $Q=\cE/\cJ\cE$ to $[\lambda/2-1/2,\lambda/2+1/2)$; when $\lambda<5$, two-section Koszul bounds give $T_-(Q)\le h^0(Q)$ and $T_+(Q)\le h^2(Q)$, and fixed-source persistence from $H^1(W,\cE)$ via finite affine \v{C}ech denominator clearing gives $\defic(M)\ge -\chi(Q)$.
-
-\textbf{Examples and limitations.}
-On the $n=7$ complete-quadrangle Kummer-cover surface $X_7$ with $H=J_7+2C_7$, $(h,K_XH,\Theta)=(3087,12005,13377)$, $\lambda=35/9<5$, and $K_X\not\equiv aH$, giving $\defic(M)\ge\lceil 343r/2\rceil$. For $H'=J_7+C_7$ ($\lambda=5$, $\delta'=343$), Proposition~6.4 gives $\defic(M)\ge 341r$. A smooth degree-$13$ hypersurface in $\PP^3$ ($\lambda=9$) shows that $T_+(Q)\le h^2(Q)$ fails in general for $\lambda\ge 5$. The unrestricted quantitative bound for $\lambda\ge 5$ remains open.
-
-\textbf{Key points for referee verification.}
-(a) Height-one reflexive extension and torsion-freeness of $\cC'=L/L'$ in Lemma~4.1; (b) section-module local cohomology without degree-one generation (Lemma~2.1); (c) fixed-source \v{C}ech denominator clearing in Proposition~6.3; (d) \'etale/strictly henselian smoothness of $X_n$ for arbitrary $n\ge 2$ in Section~8.
+\textbf{New examples outside both $I(X,H)>3H^m$ and the combined signature--slope criterion of \texttt{2611.41725v1} (Section 6).}
+(i) For Segre products $Y\times\PP^{m-2}$, small CM modules are excluded whenever $\sigma(Y)>(m-1)^2 H_Y^2$ (Corollary~6.1), settling the Hesse threefold $Y_4\times\PP^1$ ($d=21\cdot 4^9$, $\sigma_{X,H}=30\cdot 4^9<2d$, $\lambda_{X,H}=109/21\in(5,6]$; \texttt{arXiv:2610.30027v1}, Remark~10.11 \& \S 12(5)) and complete-quadrangle products in the newly covered gap for $m\ge 6$ (e.g., $m=6$, $20\le n\le 24$; cf.\ \texttt{arXiv:2611.41725v1}, Remark~7.9(1)).
+(ii) On smooth complete-quadrangle Kummer surfaces $X_n$, $(X_{10},J_{10}+4C_{10})$ ($d=17{,}000$, $\sigma=30{,}000$, $\lambda=88/17$) and $(X_{14},4J_{14}+C_{14})$ ($d=87{,}808$, $\sigma=170{,}128$, $\lambda=21/4$) satisfy $d<\sigma<2d$ and $5<\lambda\le 6$, so neither \texttt{OAI} nor \texttt{arXiv:2611.41725v1} applies, whereas Theorem~1.1 excludes small CM modules.
 \end{document}
