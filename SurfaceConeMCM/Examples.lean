@@ -93,8 +93,9 @@ private lemma three_dvd_kummer_theta (n : ℤ) : (3 : ℤ) ∣ n ^ 3 * (n ^ 2 - 
   · refine ⟨(3 * k + 2) ^ 3 * (3 * k ^ 2 + 4 * k - 2), ?_⟩
     rw [hdiv, hr2]; ring
 
-/-- Paper, §6.2 & Example 6.3: first-principles Kummer invariants for all `n ≥ 2` and explicit
-surface cones `(X_10, J_10 + 4 C_10)` and `(X_14, 4 J_14 + C_14)` in `5 < λ ≤ 6` with `d < σ < 2d`. -/
+/-- Paper, §6.2 & Example 6.3: intersection-algebraic Hurwitz and branch-stratum Euler formulas for
+all `n ≥ 2` and explicit surface cones `(X_10, J_10 + 4 C_10)` and `(X_14, 4 J_14 + C_14)` in
+`5 < λ ≤ 6` with `d < σ < 2d`. -/
 theorem prove_kummer_quadrangle_surfaces_and_gap_cones : KummerQuadrangleAndSurfaceGapProp := by
   refine ⟨?_, ?_, ?_⟩
   · intro n _
@@ -123,11 +124,14 @@ theorem prove_kummer_quadrangle_surfaces_and_gap_cones : KummerQuadrangleAndSurf
     · rw [hdot_lC]; ring
     · rw [hdot_CC]; ring
     · rw [hdot_KK]
-    · ring
-    · rw [hdot_KK]; ring
-    · rw [hdot_KK]
-      have htheta : 5 * (n - 2) ^ 2 * n ^ 3 - 2 * (n ^ 5 * 2 + n ^ 4 * (-10) + n ^ 3 * 15) =
-          n ^ 3 * (n ^ 2 - 10) := by ring
+    · dsimp only []; ring
+    · dsimp only []; rw [hdot_KK]; ring
+    · dsimp only []
+      rw [hdot_KK]
+      have htheta :
+          5 * (n - 2) ^ 2 * n ^ 3 -
+              2 * (n ^ 5 * ((3 + 4) - (10 * (2 - 3) + 15)) + n ^ 4 * (10 * (2 - 3)) + n ^ 3 * 15) =
+            n ^ 3 * (n ^ 2 - 10) := by ring
       rw [htheta]
       exact three_dvd_kummer_theta n
     · intro p b

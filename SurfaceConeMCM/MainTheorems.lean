@@ -101,6 +101,67 @@ private lemma factor_bounds {d : ℕ} (hd : 0 < d) (f : AlignedHNFactor d) :
     linarith
   exact ⟨hslope0, hslope1, hdef0⟩
 
+private lemma fract_add_intCast (x : ℚ) (a : ℤ) :
+    Int.fract (x + (a : ℚ)) = Int.fract x := by
+  set q1 : ℤ := Int.floor (x + (a : ℚ))
+  set q0 : ℤ := Int.floor x
+  have h1_le : (q1 : ℚ) ≤ x + (a : ℚ) := Int.floor_le (x + (a : ℚ))
+  have h1_lt : x + (a : ℚ) < (q1 : ℚ) + 1 := Int.lt_floor_add_one (x + (a : ℚ))
+  have h0_le : (q0 : ℚ) ≤ x := Int.floor_le x
+  have h0_lt : x < (q0 : ℚ) + 1 := Int.lt_floor_add_one x
+  have hlt_up_q : (q1 : ℚ) < ((q0 + a + 1 : ℤ) : ℚ) := by
+    push_cast
+    linarith
+  have hlt_up : q1 < q0 + a + 1 := by exact_mod_cast hlt_up_q
+  have hlt_dn_q : ((q0 + a : ℤ) : ℚ) < ((q1 + 1 : ℤ) : ℚ) := by
+    push_cast
+    linarith
+  have hlt_dn : q0 + a < q1 + 1 := by exact_mod_cast hlt_dn_q
+  have hq_eq : q1 = q0 + a := by omega
+  change (x + (a : ℚ)) - (q1 : ℚ) = x - (q0 : ℚ)
+  rw [hq_eq]
+  push_cast
+  ring
+
+private lemma list_b_deg_bounds {d : ℕ} :
+    ∀ l : List (AlignedHNFactor d),
+      0 ≤ (l.map AlignedHNFactor.b_deg).sum ∧
+      (l.map AlignedHNFactor.b_deg).sum ≤ ((l.map AlignedHNFactor.u).sum : ℤ) * (d : ℤ) := by
+  intro l
+  induction l with
+  | nil => simp
+  | cons a tl ih =>
+    simp only [List.map_cons, List.sum_cons, Nat.cast_add]
+    have ha0 := a.hb_nonneg
+    have halt := a.hb_lt
+    refine ⟨by linarith [ih.1], ?_⟩
+    have hmul : ((a.u : ℤ) + ((tl.map AlignedHNFactor.u).sum : ℤ)) * (d : ℤ) =
+        (a.u : ℤ) * (d : ℤ) + ((tl.map AlignedHNFactor.u).sum : ℤ) * (d : ℤ) := by ring
+    linarith [ih.2]
+
+lemma untwisted_deg_bounds (C : PolarizedConePackage) (r : ℕ) (hr : 0 < r)
+    (P : C.AlignedRestriction r) :
+    0 ≤ ((C.hnFactors r hr P).map AlignedHNFactor.b_deg).sum ∧
+    ((C.hnFactors r hr P).map AlignedHNFactor.b_deg).sum < (r : ℤ) * (C.d : ℤ) := by
+  have hranks := C.hhn_ranks r hr P
+  cases hfs : C.hnFactors r hr P with
+  | nil =>
+    rw [hfs] at hranks
+    simp at hranks
+    omega
+  | cons a tl =>
+    simp only [List.map_cons, List.sum_cons] at hranks ⊢
+    obtain ⟨htl0, htl_le⟩ := list_b_deg_bounds tl
+    have ha0 := a.hb_nonneg
+    have halt := a.hb_lt
+    refine ⟨by linarith, ?_⟩
+    have hr_eq : (r : ℤ) = (a.u : ℤ) + ((tl.map AlignedHNFactor.u).sum : ℤ) := by
+      omega
+    rw [hr_eq]
+    have hmul : ((a.u : ℤ) + ((tl.map AlignedHNFactor.u).sum : ℤ)) * (C.d : ℤ) =
+        (a.u : ℤ) * (C.d : ℤ) + ((tl.map AlignedHNFactor.u).sum : ℤ) * (C.d : ℤ) := by ring
+    linarith
+
 /-- Master defect equation instantiated on any aligned restriction `P` in `C : PolarizedConePackage`. -/
 lemma cone_master_identity (C : PolarizedConePackage) (r : ℕ) (hr : 0 < r)
     (P : C.AlignedRestriction r) :
@@ -111,6 +172,7 @@ lemma cone_master_identity (C : PolarizedConePackage) (r : ℕ) (hr : 0 < r)
         (fs.map (fun f => ((f.u : ℚ) / (r : ℚ)) *
           (f.slope * (1 - f.slope) + f.defect))).sum := by
   set F := C.latticeOf r hr P
+  set a := C.latticeTwist r hr P
   set fs := C.hnFactors r hr P
   set wfs : List WeightedFactor :=
     fs.map (fun f => { u := (f.u : ℚ), m_i := f.slope, D_i := f.defect })
@@ -133,9 +195,9 @@ lemma cone_master_identity (C : PolarizedConePackage) (r : ℕ) (hr : 0 < r)
     obtain ⟨hs0, hs1, _⟩ := factor_bounds C.hd f
     exact ⟨Nat.cast_nonneg f.u, hs0, hs1⟩
 
-  -- Identify `m_F` of `wfs` with `F.mF`:
-  have hmF_eq :
-      (wfs.map (fun g => (g.u / (r : ℚ)) * g.m_i)).sum = F.mF := by
+  -- Identify the weighted mean of `wfs` with the untwisted slope `F.mF - a`:
+  have hm0_eq :
+      (wfs.map (fun g => (g.u / (r : ℚ)) * g.m_i)).sum = F.mF - (a : ℚ) := by
     dsimp [wfs]
     rw [List.map_map]
     simp only [Function.comp_def]
@@ -148,25 +210,39 @@ lemma cone_master_identity (C : PolarizedConePackage) (r : ℕ) (hr : 0 < r)
       field_simp
     rw [hcongr, list_sum_div_const]
     have hsum_b :
-        (fs.map (fun f : AlignedHNFactor C.d => (f.b_deg : ℚ))).sum = (F.degF : ℚ) := by
-      calc
-        (fs.map (fun f : AlignedHNFactor C.d => (f.b_deg : ℚ))).sum
-            = ((fs.map AlignedHNFactor.b_deg).map (fun x : ℤ => (x : ℚ))).sum := by
-              rw [List.map_map]; rfl
-        _ = (((fs.map AlignedHNFactor.b_deg).sum : ℤ) : ℚ) := int_list_sum_cast _
-        _ = (F.degF : ℚ) := by rw [C.hhn_deg r hr P]
+        (fs.map (fun f : AlignedHNFactor C.d => (f.b_deg : ℚ))).sum =
+          (F.degF : ℚ) - (r : ℚ) * (C.d : ℚ) * (a : ℚ) := by
+      have hdeg_q :
+          (F.degF : ℚ) =
+            (((fs.map AlignedHNFactor.b_deg).sum : ℤ) : ℚ) +
+              (r : ℚ) * (C.d : ℚ) * (a : ℚ) := by
+        have h : F.degF = (fs.map AlignedHNFactor.b_deg).sum + (r : ℤ) * (C.d : ℤ) * a :=
+          C.hhn_deg r hr P
+        have hq := congrArg (fun z : ℤ => (z : ℚ)) h
+        push_cast at hq
+        exact hq
+      have hcast_sum :
+          (fs.map (fun f : AlignedHNFactor C.d => (f.b_deg : ℚ))).sum =
+            (((fs.map AlignedHNFactor.b_deg).sum : ℤ) : ℚ) := by
+        calc
+          (fs.map (fun f : AlignedHNFactor C.d => (f.b_deg : ℚ))).sum
+              = ((fs.map AlignedHNFactor.b_deg).map (fun x : ℤ => (x : ℚ))).sum := by
+                rw [List.map_map]; rfl
+          _ = (((fs.map AlignedHNFactor.b_deg).sum : ℤ) : ℚ) := int_list_sum_cast _
+      linarith
     rw [hsum_b]
     unfold LayerProfile.mF
     have hN_cast : (F.N : ℚ) = (r : ℚ) * (C.d : ℚ) := by
       exact_mod_cast C.hlattice_rank r hr P
     rw [hN_cast]
+    field_simp
 
   have hv_wfs :
       F.vF = -C.I_rat / (12 * (C.d : ℚ))
         - (wfs.map (fun g => (g.u / (r : ℚ)) * g.D_i)).sum
         + (wfs.map (fun g => (g.u / (r : ℚ)) *
             (g.m_i - (wfs.map (fun h => (h.u / (r : ℚ)) * h.m_i)).sum) ^ 2)).sum := by
-    rw [hmF_eq]
+    rw [hm0_eq]
     dsimp [wfs, PolarizedConePackage.I_rat]
     simp only [List.map_map]
     exact C.hhn_variance r hr P
@@ -175,7 +251,12 @@ lemma cone_master_identity (C : PolarizedConePackage) (r : ℕ) (hr : 0 < r)
     (prove_master_defect_identity (r : ℚ) (C.d : ℚ) C.I_rat F.vF wfs
       hr_ne hd_ne hsum_u hwf_bounds hv_wfs).2
   dsimp only [] at hmaster ⊢
-  rw [hmF_eq] at hmaster
+  rw [hm0_eq] at hmaster
+  have hfract_shift : Int.fract (F.mF - (a : ℚ)) = Int.fract F.mF := by
+    have h := fract_add_intCast (F.mF - (a : ℚ)) a
+    rw [sub_add_cancel] at h
+    exact h.symm
+  rw [hfract_shift] at hmaster
   simpa [wfs, List.map_map, Function.comp_def, LayerProfile.epsLat] using hmaster
 
 lemma cone_factor_sum_nonneg (C : PolarizedConePackage) (r : ℕ) (hr : 0 < r)
@@ -256,7 +337,8 @@ theorem prove_boundary_ulrich_equivalence : BoundaryUlrichEquivalenceProp := by
 
   have haligned_vanish : ∀ P : C.AlignedRestriction r,
       (C.latticeOf r hr P).epsLat = 0 ∧
-      (C.latticeOf r hr P).degF = 0 ∧
+      ((C.hnFactors r hr P).map AlignedHNFactor.b_deg).sum = 0 ∧
+      (C.latticeOf r hr P).degF = (r : ℤ) * (C.d : ℤ) * C.latticeTwist r hr P ∧
       ∀ f ∈ C.hnFactors r hr P, f.b_deg = 0 ∧ f.delta_pair = 0 ∧ f.z_sq_pair = 0 := by
     intro P
     have hmaster := cone_master_identity C r hr P
@@ -314,75 +396,85 @@ theorem prove_boundary_ulrich_equivalence : BoundaryUlrichEquivalenceProp := by
         (div_eq_zero_iff.mp hd2_zero).resolve_right (ne_of_gt hd_pos)
       exact ⟨hb_zero, hdelta0, hz0⟩
 
-    have hdeg0 : (C.latticeOf r hr P).degF = 0 := by
-      rw [C.hhn_deg r hr P]
-      exact list_int_sum_eq_zero (C.hnFactors r hr P) AlignedHNFactor.b_deg
+    have hb_sum0 : ((C.hnFactors r hr P).map AlignedHNFactor.b_deg).sum = 0 :=
+      list_int_sum_eq_zero (C.hnFactors r hr P) AlignedHNFactor.b_deg
         (fun f hf => (hf_props f hf).1)
 
-    exact ⟨heps_zero, hdeg0, hf_props⟩
+    have hdeg_twist : (C.latticeOf r hr P).degF = (r : ℤ) * (C.d : ℤ) * C.latticeTwist r hr P := by
+      rw [C.hhn_deg r hr P, hb_sum0, zero_add]
+
+    exact ⟨heps_zero, hb_sum0, hdeg_twist, hf_props⟩
 
   refine ⟨⟨?_, ?_⟩, haligned_vanish, ?_⟩
   · constructor
     · rintro ⟨M⟩
       set P := C.alignMCM r hr M
-      obtain ⟨heps0, hdeg0, _⟩ := haligned_vanish P
-      exact ⟨C.sectionModule r hr (C.ulrichToACM r hr (C.promoteUlrich r hr P heps0 hdeg0))⟩
+      obtain ⟨heps0, hb_sum0, _, _⟩ := haligned_vanish P
+      exact ⟨C.sectionModule r hr (C.ulrichToACM r hr (C.promoteUlrich r hr P heps0 hb_sum0))⟩
     · rintro ⟨N⟩
       exact ⟨C.completeMCM r hr N⟩
   · constructor
     · rintro ⟨M⟩
       set P := C.alignMCM r hr M
-      obtain ⟨heps0, hdeg0, _⟩ := haligned_vanish P
-      exact ⟨C.promoteUlrich r hr P heps0 hdeg0⟩
+      obtain ⟨heps0, hb_sum0, _, _⟩ := haligned_vanish P
+      exact ⟨C.promoteUlrich r hr P heps0 hb_sum0⟩
     · rintro ⟨U⟩
       exact ⟨C.completeMCM r hr (C.sectionModule r hr (C.ulrichToACM r hr U))⟩
   · intro U
     obtain ⟨f, hlist, _, _, _⟩ := C.hulrich_single r hr U
-    obtain ⟨_, _, hf_props⟩ := haligned_vanish (C.ulrichAligned r hr U)
+    obtain ⟨_, _, _, hf_props⟩ := haligned_vanish (C.ulrichAligned r hr U)
     have hf_mem : f ∈ C.hnFactors r hr (C.ulrichAligned r hr U) := by
       rw [hlist]; simp
     obtain ⟨_, hdelta0, hz0⟩ := hf_props f hf_mem
     exact ⟨f, hlist, hdelta0, hz0⟩
 
+private lemma epsLat_zero_of_acm_band (C : PolarizedConePackage) (r : ℕ) (hr : 0 < r)
+    (hband : -C.I_rat < 24 / (r : ℚ)) (P : C.AlignedRestriction r) :
+    (C.latticeOf r hr P).epsLat = 0 := by
+  set F := C.latticeOf r hr P
+  have hmaster := cone_master_identity C r hr P
+  have hfsum0 := cone_factor_sum_nonneg C r hr P
+  have heps_le : F.epsLat ≤ -C.I_rat / (12 * (C.d : ℚ)) := by linarith
+  obtain ⟨_, _, k, hk_eq⟩ := prove_fractional_part_lattice_bound F
+  have hFN : (F.N : ℚ) = (r : ℚ) * (C.d : ℚ) := by
+    exact_mod_cast C.hlattice_rank r hr P
+  rw [hFN] at hk_eq
+  have hr_pos : (0 : ℚ) < (r : ℚ) := by exact_mod_cast hr
+  have hd_pos : (0 : ℚ) < (C.d : ℚ) := by exact_mod_cast C.hd
+  have _hd_ne : (C.d : ℚ) ≠ 0 := ne_of_gt hd_pos
+  have hk_le : (k : ℚ) ≤ -(r : ℚ) * C.I_rat / 24 := by
+    have hmul := mul_le_mul_of_nonneg_left heps_le
+      (le_of_lt (div_pos (mul_pos hr_pos hd_pos) (by norm_num : (0 : ℚ) < 2)))
+    have h1 : ((r : ℚ) * (C.d : ℚ) / 2) * F.epsLat = (k : ℚ) := by linarith
+    have h2 : ((r : ℚ) * (C.d : ℚ) / 2) * (-C.I_rat / (12 * (C.d : ℚ))) =
+        -(r : ℚ) * C.I_rat / 24 := by
+      field_simp
+      ring
+    linarith
+  have hlt_one : -(r : ℚ) * C.I_rat / 24 < 1 := by
+    have hmul := (lt_div_iff₀ hr_pos).mp hband
+    linarith
+  have hk_lt_one_q : (k : ℚ) < 1 := lt_of_le_of_lt hk_le hlt_one
+  have hk_lt_one : k < 1 := by exact_mod_cast hk_lt_one_q
+  have hk0 : k = 0 := by omega
+  rw [hk0] at hk_eq
+  simp only [Nat.cast_zero, mul_zero] at hk_eq
+  exact (mul_eq_zero.mp hk_eq).resolve_left (ne_of_gt (mul_pos hr_pos hd_pos))
+
 /-- Paper, Corollary 1.2: positive-surplus `H`-ACM replacement band `0 ≤ -I(X, H) < 24 / r`. -/
 theorem prove_acm_replacement_band : ACMReplacementBandProp := by
   intro C r hr _ hband
-  constructor
-  · rintro ⟨M⟩
+  refine ⟨?_, ?_⟩
+  · constructor
+    · rintro ⟨M⟩
+      set P := C.alignMCM r hr M
+      exact ⟨C.promoteACM r hr P (epsLat_zero_of_acm_band C r hr hband P)⟩
+    · rintro ⟨E⟩
+      exact ⟨C.completeMCM r hr (C.sectionModule r hr E)⟩
+  · intro M
     set P := C.alignMCM r hr M
-    set F := C.latticeOf r hr P
-    have hmaster := cone_master_identity C r hr P
-    have hfsum0 := cone_factor_sum_nonneg C r hr P
-    have heps_le : F.epsLat ≤ -C.I_rat / (12 * (C.d : ℚ)) := by linarith
-    obtain ⟨_, _, k, hk_eq⟩ := prove_fractional_part_lattice_bound F
-    have hFN : (F.N : ℚ) = (r : ℚ) * (C.d : ℚ) := by
-      exact_mod_cast C.hlattice_rank r hr P
-    rw [hFN] at hk_eq
-    have hr_pos : (0 : ℚ) < (r : ℚ) := by exact_mod_cast hr
-    have hd_pos : (0 : ℚ) < (C.d : ℚ) := by exact_mod_cast C.hd
-    have _hd_ne : (C.d : ℚ) ≠ 0 := ne_of_gt hd_pos
-    have hk_le : (k : ℚ) ≤ -(r : ℚ) * C.I_rat / 24 := by
-      have hmul := mul_le_mul_of_nonneg_left heps_le
-        (le_of_lt (div_pos (mul_pos hr_pos hd_pos) (by norm_num : (0 : ℚ) < 2)))
-      have h1 : ((r : ℚ) * (C.d : ℚ) / 2) * F.epsLat = (k : ℚ) := by linarith
-      have h2 : ((r : ℚ) * (C.d : ℚ) / 2) * (-C.I_rat / (12 * (C.d : ℚ))) =
-          -(r : ℚ) * C.I_rat / 24 := by
-        field_simp
-        ring
-      linarith
-    have hlt_one : -(r : ℚ) * C.I_rat / 24 < 1 := by
-      have hmul := (lt_div_iff₀ hr_pos).mp hband
-      linarith
-    have hk_lt_one_q : (k : ℚ) < 1 := lt_of_le_of_lt hk_le hlt_one
-    have hk_lt_one : k < 1 := by exact_mod_cast hk_lt_one_q
-    have hk0 : k = 0 := by omega
-    rw [hk0] at hk_eq
-    simp only [Nat.cast_zero, mul_zero] at hk_eq
-    have heps0 : F.epsLat = 0 :=
-      (mul_eq_zero.mp hk_eq).resolve_left (ne_of_gt (mul_pos hr_pos hd_pos))
-    exact ⟨C.promoteACM r hr P heps0⟩
-  · rintro ⟨E⟩
-    exact ⟨C.completeMCM r hr (C.sectionModule r hr E)⟩
+    obtain ⟨hs0, hslt⟩ := untwisted_deg_bounds C r hr P
+    exact ⟨epsLat_zero_of_acm_band C r hr hband P, hs0, hslt⟩
 
 private lemma list_term_le_sum {α : Type} (l : List α) (f : α → ℚ)
     (hf : ∀ x ∈ l, 0 ≤ f x) {a : α} (ha : a ∈ l) :
@@ -523,11 +615,10 @@ theorem prove_ulrich_replacement_band_and_endpoints : UlrichReplacementBandProp 
           nlinarith
         linarith
 
-      have hdeg0 : F.degF = 0 := by
-        rw [C.hhn_deg r hr P]
-        exact list_int_sum_eq_zero fs AlignedHNFactor.b_deg hb_all_zero
+      have hb_sum0 : (fs.map AlignedHNFactor.b_deg).sum = 0 :=
+        list_int_sum_eq_zero fs AlignedHNFactor.b_deg hb_all_zero
 
-      exact ⟨C.promoteUlrich r hr P heps0 hdeg0⟩
+      exact ⟨C.promoteUlrich r hr P heps0 hb_sum0⟩
     · rintro ⟨U⟩
       exact ⟨C.completeMCM r hr (C.sectionModule r hr (C.ulrichToACM r hr U))⟩
   · refine ⟨by norm_num, by norm_num, by omega⟩

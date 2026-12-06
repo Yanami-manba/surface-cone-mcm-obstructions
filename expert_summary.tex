@@ -1,12 +1,14 @@
 \documentclass[10pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=0.56in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,enumitem}
+\usepackage[margin=0.49in]{geometry}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,urlcolor=blue!55!black]{hyperref}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{2.7pt}
+\setlength{\parskip}{2.0pt}
+\setlist[enumerate]{topsep=1.5pt,itemsep=1.5pt,parsep=0pt,leftmargin=1.8em}
+\setlist[itemize]{topsep=1.5pt,itemsep=1.5pt,parsep=0pt,leftmargin=1.8em}
 \newcommand{\C}{\mathbf C}
 \newcommand{\Z}{\mathbf Z}
 \newcommand{\PP}{\mathbf P}
@@ -25,7 +27,7 @@
 \begin{document}
 {\large\bfseries Sharp Local Cohen--Macaulay Obstructions and Boundary Ulrich Equivalence}\\[-1pt]
 {\small One-page mathematical \& Lean~4 summary (synced with \texttt{paper.tex} \& \texttt{Solution.lean}) \hfill December 2026}
-\vspace{1.5pt}\hrule\vspace{3pt}
+\vspace{1.2pt}\hrule\vspace{2.5pt}
 
 \textbf{Setup and conventions.} Let $X/\C$ be a smooth connected projective variety of dimension $m\ge 2$, $H$ an ample globally generated Cartier divisor, $T_H=\bigoplus_{n\ge 0}H^0(X,\OO_X(nH))$ (not assumed generated in degree $1$), $\mfr_T=(T_H)_{>0}$, and $R_H=\widehat{(T_H)_{\mfr_T}}$. Set
 \[
@@ -56,5 +58,5 @@ Choose $m+1$ sections of $\OO_X(H)$ without common zero, giving a finite flat ma
 (ii) On smooth complete-quadrangle Kummer surfaces $X_n$, $(X_{10},J_{10}+4C_{10})$ ($d=17{,}000$, $\sigma=30{,}000$, $\lambda=88/17$) and $(X_{14},4J_{14}+C_{14})$ ($d=87{,}808$, $\sigma=170{,}128$, $\lambda=21/4$) satisfy $d<\sigma<2d$ and $5<\lambda\le 6$, so neither OpenAI (2026) / \texttt{arXiv:2610.30027v1} nor \texttt{arXiv:2611.41725v1} applies, whereas Theorem~1.1 excludes small CM modules.
 
 \textbf{Formalization in Lean~4 (\S 7 \& \texttt{DEVIATIONS.md}).}
-Formalized in Lean~4.34.1 on \texttt{Mathlib} (\texttt{d13f23b7}) in the Palomar \texttt{Statement}/\texttt{Challenge}/\texttt{Solution} layout (zero \texttt{sorry}, standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only, re-checked by \texttt{comparator} + \texttt{nanoda}). Twelve theorems---including the exact fractional-part lattice identity, $\PP^2$ Euler minimum, DVR Smith rigidity, window termination, Reynolds/free-module regular-sequence transfers, Todd/HRR \& master defect identity, and all Segre/Kummer invariants---are proved unconditionally from \texttt{Mathlib}; Theorem~1.1 and Corollaries~1.2--1.3 are deduced without custom axioms over the explicit classical-geometry record \texttt{Statement.PolarizedConePackage}.
+Formalized in Lean~4.34.1 on \texttt{Mathlib} (\texttt{d13f23b7}) in the Palomar \texttt{Statement}/\texttt{Challenge}/\texttt{Solution} layout (no \texttt{sorry} outside \texttt{Challenge.lean}, standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only, re-checked by \texttt{comparator} + \texttt{nanoda}). Twelve theorems---the integer lattice-packing identity, $\PP^2$ Euler minimum, finite-layer \& DVR Smith-exponent multiplicities, Remark~4.2 Chern truncations, window-alignment step bound, Reynolds/free-module regular-sequence transfers, formal Todd/RR \& master defect identity, and the Segre/Kummer intersection, Euler, and $\forall\,q\ge 1$ exclusion formulas---are proved unconditionally from \texttt{Mathlib}; the main obstruction, module/bundle existence equivalences, numerical boundary defect vanishings, and endpoint arithmetic are deduced without custom axioms over \texttt{Statement.PolarizedConePackage} (see \texttt{DEVIATIONS.md} for scheme-theoretic inputs).
 \end{document}

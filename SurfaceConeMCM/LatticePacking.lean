@@ -566,7 +566,13 @@ theorem prove_layer_and_smith_rigidity : LayerAndSmithRigidityProp := by
 
 /-- Paper, Remark 4.2(1)–(2): formal truncated Chern characters of both counterexamples. -/
 theorem prove_remark_4_2_counterexamples : Remark42CounterexamplesProp := by
-  intro _ _
-  refine ⟨?_, ?_, ?_⟩ <;> norm_num
+  intro m _
+  by_cases hm : m = 2
+  · dsimp only []
+    rw [if_pos hm, if_pos hm]
+    refine ⟨?_, ?_, ?_⟩ <;> norm_num
+  · dsimp only []
+    rw [if_neg hm, if_neg hm]
+    refine ⟨?_, ?_, ?_⟩ <;> norm_num
 
 end SurfaceConeMCM

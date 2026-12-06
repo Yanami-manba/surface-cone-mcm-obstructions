@@ -9,8 +9,9 @@ import Statement
 # Finite Alignment to Prescribed Harder–Narasimhan Windows (Paper, §3, Lemma 3.1)
 
 Proves `WindowAlignmentTerminationProp`: starting from `μmax 0 < α + 1`, any sequence of
-elementary transforms along `X` that increases `μ` by at least `1 / r` while keeping `μ ≤ μmax < α + 1`
-must reach `α ≤ μ t` in at most `⌊r (α + 1 - μ 0)⌋₊` steps.
+elementary transforms along `X` that increases the average slope `μ` by at least `1 / r` while
+`μmin t < α` and keeps `μmin ≤ μ ≤ μmax < α + 1` must reach `α ≤ μmin t` in at most
+`⌊r (α + 1 - μ 0)⌋₊` steps.
 -/
 
 namespace SurfaceConeMCM
@@ -19,7 +20,7 @@ open Statement
 
 /-- Paper, Lemma 3.1: finite termination of elementary modifications into `[α, α + 1)`. -/
 theorem prove_window_alignment_termination : WindowAlignmentTerminationProp := by
-  intro r hr α μ μmax hle hmax0 hstep
+  intro r hr α μmin μ μmax hle hmax0 hstep
   set B : ℕ := Nat.floor ((r : ℚ) * (α + 1 - μ 0))
   by_contra hno
   push Not at hno
@@ -33,9 +34,9 @@ theorem prove_window_alignment_termination : WindowAlignmentTerminationProp := b
     | succ k ih =>
       have hk_le : k ≤ B := by omega
       obtain ⟨hμk, hmaxk⟩ := ih (by omega)
-      have hlt_α : μ k < α := by
+      have hlt_α : μmin k < α := by
         by_contra hge
-        have hge' : α ≤ μ k := not_lt.mp hge
+        have hge' : α ≤ μmin k := not_lt.mp hge
         exact not_lt_of_ge (hno k hk_le hge') hmaxk
       obtain ⟨hinc, hmax_succ⟩ := hstep k hlt_α
       refine ⟨?_, hmax_succ⟩
@@ -44,7 +45,7 @@ theorem prove_window_alignment_termination : WindowAlignmentTerminationProp := b
         ring
       linarith
   obtain ⟨hμB1, hmaxB1⟩ := hind (B + 1) le_rfl
-  have hleB1 := hle (B + 1)
+  have hleB1 := (hle (B + 1)).2
   have hr_pos : (0 : ℚ) < (r : ℚ) := by exact_mod_cast hr
   have hlt_mul : ((B + 1 : ℕ) : ℚ) < (r : ℚ) * (α + 1 - μ 0) := by
     have hdiv : ((B + 1 : ℕ) : ℚ) / (r : ℚ) < α + 1 - μ 0 := by linarith

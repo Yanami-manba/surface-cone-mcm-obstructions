@@ -92,7 +92,7 @@ regimes outside both $I(X,H)>3H^m$ and the combined signature--slope criterion
 of \texttt{arXiv:2611.41725v1}, including the threefold product
 $Y_4\times\PP^1$ over the exponent-$4$ Hesse surface and explicit
 complete-quadrangle Kummer surfaces with $5<K_X\cdot H/H^2\le 6$ and
-$H^2<\sigma(X)<2H^2$. The algebraic, divisor-lattice, and intersection-theoretic core of the paper, together with the deduction of the main theorems from an explicit projective-geometry interface, is formalized and machine-checked in Lean~4.
+$H^2<\sigma(X)<2H^2$. The algebraic, divisor-lattice, and intersection-theoretic core of the paper, together with the deduction of the main obstruction and module-to-bundle existence equivalences from an explicit projective-geometry interface, is formalized and machine-checked in Lean~4.
 \end{abstract}
 
 \maketitle
@@ -657,7 +657,7 @@ $\ch_2(F)\cdot h^{m-2}=\frac{1}{2}c_1(F)^2\cdot h^{m-2}-c_2(F)\cdot h^{m-2}\in\f
 integral twists $F\mapsto F(t)$ translate $m(F)$ by $t$ and leave both $v(F)$
 and $\epslat(F)$ unchanged.
 
-\begin{lemma}[Fractional-part lattice bound, $\PP^2$ Euler minimum, and rigidity; \texttt{Solution.\allowbreak layer\_\allowbreak packing\_\allowbreak identity}, \texttt{Solution.\allowbreak plane\_\allowbreak euler\_\allowbreak minimum}, \texttt{Solution.\allowbreak layer\_\allowbreak and\_\allowbreak smith\_\allowbreak rigidity}]\label{lem:lattice}
+\begin{lemma}[Fractional-part lattice bound, $\PP^2$ Euler minimum, and rigidity]\label{lem:lattice}
 Let $Z$ be an integral Noetherian scheme containing an effective Cartier
 divisor $i_D:D\hookrightarrow Z$ with $D\simeq\PP^m$ ($m\ge 2$) and conormal
 bundle $\cI|_D\simeq\OO_D(1)$, where $\cI=\OO_Z(-D)$. Let $L'$ be a
@@ -665,18 +665,21 @@ torsion-free coherent sheaf of rank $N\ge 1$ on $Z$ equipped with a fixed
 trivialization $L'|_{Z\setminus D}\simeq\OO_{Z\setminus D}^N$, and let
 $F:=L'/\cI L'$ be its actual restriction to $D$. Then:
 \begin{enumerate}
-\item One has $\epslat(F)\ge 0$, i.e.,
+\item \textup{(\texttt{Solution.\allowbreak layer\_\allowbreak packing\_\allowbreak identity}, \texttt{Solution.\allowbreak fractional\_\allowbreak part\_\allowbreak lattice\_\allowbreak bound})}
+      One has $\epslat(F)\ge 0$, i.e.,
       \begin{equation}\label{eq:lattice}
        v(F)\ge\{m(F)\}\bigl(1-\{m(F)\}\bigr),
       \end{equation}
       and $N\epslat(F)$ is a nonnegative even integer.
-\item When $m=2$ ($D\simeq\PP^2$), $\chi(D,F(t))\ge 0$ for every $t\in\Z$,
+\item \textup{(\texttt{Solution.\allowbreak plane\_\allowbreak euler\_\allowbreak minimum})}
+      When $m=2$ ($D\simeq\PP^2$), $\chi(D,F(t))\ge 0$ for every $t\in\Z$,
       with exact minimum
       \[
        \min_{t\in\Z}\chi(D,F(t))=\frac{N\epslat(F)}{2}\in\Z_{\ge 0},
       \]
       attained at $t=-\lfloor m(F)\rfloor-2$.
-\item Assume further that $Z$ is normal, $F$ is torsion-free on $D$, and
+\item \textup{(\texttt{Solution.\allowbreak layer\_\allowbreak and\_\allowbreak smith\_\allowbreak rigidity} for layer vanishing and DVR Smith multiplicities)}
+      Assume further that $Z$ is normal, $F$ is torsion-free on $D$, and
       $\epslat(F)=0$. Write $q=\lfloor m(F)\rfloor$ and
       $s=N\{m(F)\}\in\{0,1,\ldots,N-1\}$. Then inside the fixed rational
       trivialization $L:=\OO_Z^N$, one has $\cI^{q+1}L\subset L'\subset\cI^q L$
@@ -1224,15 +1227,15 @@ of small-CM nonexistence complementary to the local-cohomology proof in
 \section{Formalization in \texorpdfstring{Lean~4}{Lean 4}}\label{sec:lean}
 
 The algebraic, combinatorial, and intersection-theoretic core of this paper,
-together with the deduction of Theorem~\ref{thm:sharp} and
-Corollaries~\ref{cor:ACMband}--\ref{cor:band} from an explicit
-projective-geometry interface, has been formalized in Lean~4 \cite{Lean} on top
-of \texttt{Mathlib} \cite{Mathlib} (Lean \texttt{4.34.1}, \texttt{Mathlib}
-commit \texttt{d13f23b7}). The repository follows the Palomar verification
-layout: \texttt{Statement.lean} states all sixteen headline definitions and
-theorems importing \texttt{Mathlib} alone; \texttt{Challenge.lean} records the
-same sixteen declarations with placeholder \texttt{sorry} proofs for external
-comparison; and \texttt{Solution.lean} proves them from six modular files in
+together with the deduction of the main obstruction and module-to-bundle
+existence equivalences from an explicit projective-geometry interface, has been
+formalized in Lean~4 \cite{Lean} on top of \texttt{Mathlib} \cite{Mathlib}
+(Lean \texttt{4.34.1}, \texttt{Mathlib} commit \texttt{d13f23b7}). The
+repository follows the Palomar verification layout: \texttt{Statement.lean}
+states all sixteen headline definitions and theorems importing \texttt{Mathlib}
+alone; \texttt{Challenge.lean} records the same sixteen declarations with
+placeholder \texttt{sorry} proofs for external comparison; and
+\texttt{Solution.lean} proves them from six modular files in
 \texttt{SurfaceConeMCM/}. The build contains no \texttt{sorry} outside
 \texttt{Challenge.lean}, declares no custom axioms, and depends only on Lean's
 three standard axioms (\texttt{propext}, \texttt{Classical.choice}, and
@@ -1242,63 +1245,89 @@ matches its \texttt{Challenge.lean} counterpart and replay the exported kernel
 proofs in the independent Rust type-checker \texttt{nanoda}.
 
 Every place where the Lean development differs in scope or formulation from
-this text is itemized in \texttt{DEVIATIONS.md}. Specifically, the sixteen
-verified theorems in \texttt{Solution.lean} divide into two tiers:
+this text is itemized in \texttt{DEVIATIONS.md}. Table~\ref{tab:lean} lists the
+sixteen verified theorems in \texttt{Solution.lean}, which divide into two
+tiers:
+
 \begin{enumerate}
 \item \emph{Twelve unconditional \texttt{Mathlib} theorems.}
-      In \texttt{SurfaceConeMCM/LatticePacking.lean},
-      \texttt{Solution.\allowbreak layer\_\allowbreak packing\_\allowbreak identity} and
-      \texttt{Solution.\allowbreak fractional\_\allowbreak part\_\allowbreak lattice\_\allowbreak bound}
-      prove the exact integer decomposition \eqref{eq:layerdefects},
-      $\epslat(F)\ge 0$, and evenness of $N\epslat(F)$ (sharpening the
-      unfractional bound \texttt{OAI.SmallCM.Arithmetic.layer\_square\_le} in
-      \cite{OpenAI}), \texttt{Solution.\allowbreak plane\_\allowbreak euler\_\allowbreak minimum}
-      proves Lemma~\ref{lem:lattice}(2) for all $t\in\Z$,
-      \texttt{Solution.\allowbreak layer\_\allowbreak and\_\allowbreak smith\_\allowbreak rigidity}
-      proves vanishing of all layer defects and the exact two-adjacent DVR
-      Smith-exponent multiplicities $(N-s,s)$ in Lemma~\ref{lem:lattice}(3),
-      and \texttt{Solution.\allowbreak remark\_4\_2\_\allowbreak counterexamples}
-      checks the truncated Chern characters of Remark~\ref{rem:shortcuts} in
-      all dimensions $m\ge 2$. In \texttt{WindowAlignment.lean} and
-      \texttt{CommutativeAlgebra.lean},
-      \texttt{Solution.\allowbreak window\_\allowbreak alignment\_\allowbreak termination}
-      proves the step bound $t\le\lfloor r(\alpha+1-\mu_0)\rfloor$ of
-      Lemma~\ref{lem:window}, while
-      \texttt{Solution.\allowbreak reynolds\_\allowbreak summand\_\allowbreak regular\_\allowbreak sequence}
-      and \texttt{Solution.\allowbreak free\_\allowbreak module\_\allowbreak regular\_\allowbreak sequence}
-      prove regular-sequence descent along an $R$-linear algebra retraction and
-      preservation on finite free modules $A^N$. In
-      \texttt{PushforwardRR.lean},
-      \texttt{Solution.\allowbreak todd\_\allowbreak and\_\allowbreak pushforward\_rr}
-      and \texttt{Solution.\allowbreak master\_\allowbreak defect\_\allowbreak identity}
-      prove the formal Todd expansion of $\PP^m$ modulo $h^3$ for all
-      $m\in\mathbf N$, the algebraic Riemann--Roch equations \eqref{eq:RRpush},
-      cancellation of the $\frac{1}{4}$ variance loss, and the master defect
-      identity \eqref{eq:master}. In \texttt{Examples.lean},
-      \texttt{Solution.\allowbreak segre\_\allowbreak products\_\allowbreak and\_\allowbreak uncovered\_\allowbreak cones}
-      and \texttt{Solution.\allowbreak kummer\_\allowbreak quadrangle\_\allowbreak surfaces\_\allowbreak and\_\allowbreak gap\_\allowbreak cones}
-      prove the Segre product identity of Corollary~\ref{cor:products} for all
-      $m\ge 2$, the blowup/Hurwitz/Euler formulas for $K_{X_n}^2$, $c_2(X_n)$,
-      $\Theta(X_n)=n^3(n^2-10)$ ($3\mid\Theta(X_n)$), and $H_{p,b}$ for all
-      $n\ge 2$, and non-applicability of both $I>3H^m$ and
-      \cite[Theorems~1.2 and~7.5]{AnghelChindeaLim} (for all integers
-      $q\ge 1$) on $Y_4\times\PP^1$, $X_n\times\PP^4$ ($20\le n\le 24$),
-      $(X_{10},J_{10}+4C_{10})$, and $(X_{14},4J_{14}+C_{14})$.
+      \texttt{LatticePacking.lean} proves the exact integer packing
+      identity~\eqref{eq:layerdefects}, $\epslat(F)\ge 0$, and evenness of
+      $N\epslat(F)$ (sharpening the unfractional bound
+      \texttt{OAI.SmallCM.Arithmetic.layer\_square\_le} in \cite{OpenAI}),
+      nonnegativity and the exact minimum of the $\PP^2$ Riemann--Roch
+      quadratic~\eqref{eq:eulerP2} for all $t\in\Z$, finite-layer defect
+      vanishing together with the two-adjacent DVR Smith-exponent
+      multiplicities $(N-s,s)$ in Lemma~\ref{lem:lattice}(3) (while global
+      sheaf splitting via Stacks \texttt{0AVB}, \texttt{0B3N}, \texttt{0EBJ}
+      enters through the interface below), and the truncated Chern-character
+      identities in $\Q[h]/(h^3)$ of Remark~\ref{rem:shortcuts} for $m=2$ and
+      $m\ge 3$. \texttt{WindowAlignment.lean} proves the termination bound
+      $t\le\lfloor r(\alpha+1-\mu_0)\rfloor$ into $[\alpha,\alpha+1)$ whenever
+      a step condition on $\mu_{\min}(t)<\alpha$ increases the average slope by
+      at least $1/r$, and \texttt{CommutativeAlgebra.lean} proves
+      regular-sequence descent along an $R$-linear algebra retraction and
+      preservation on finite free modules $A^N$. \texttt{PushforwardRR.lean}
+      proves the formal Todd power modulo $h^3$ for all $m\in\mathbf N$, the
+      per-factor algebraic Riemann--Roch formulas~\eqref{eq:RRpush} from
+      equated top HRR coefficients, cancellation of the $\frac{1}{4}$ variance
+      loss, and the weighted master defect identity~\eqref{eq:master}. Finally,
+      \texttt{Examples.lean} verifies the rational Segre product identity of
+      Corollary~\ref{cor:products} for all $m\ge 2$, the $\operatorname{Bl}_4\PP^2$
+      intersection algebra, Hurwitz and branch-stratum Euler polynomial
+      formulas ($K_{X_n}^2$, $c_2(X_n)$, $\Theta(X_n)=n^3(n^2-10)$ with
+      $3\mid\Theta(X_n)$, and $H_{p,b}$ for all $n\ge 2$), and the numerical
+      gap bounds and $\forall\,q\ge 1$ exclusion of
+      \cite[Theorems~1.2 and~7.5]{AnghelChindeaLim} on $Y_4\times\PP^1$,
+      $X_n\times\PP^4$ ($20\le n\le 24$), $(X_{10},J_{10}+4C_{10})$, and
+      $(X_{14},4J_{14}+C_{14})$.
 
 \item \emph{Four global projective-cone theorems over an explicit classical-geometry record.}
       Because \texttt{Mathlib} at \texttt{v4.34.1} does not yet formalize
       higher Chern characters or Hirzebruch--Riemann--Roch on smooth projective
       varieties, Bogomolov's inequality $\Delta(G)\cdot H^{m-2}\ge 0$, the
-      Hodge index theorem on surfaces, or codimension-two reflexive extension
-      on schemes (for the same reason, \texttt{lean/docs/195.md} in
-      \cite{OpenAI} formalized only the candidate ring properties and left
-      small-CM nonexistence outside its Lean comparison), \texttt{Statement.lean}
-      packages those classical inputs into a single structure
-      \texttt{PolarizedConePackage} that imposes no constraint on $I(X,H)$. Over
-      \texttt{PolarizedConePackage}, \texttt{SurfaceConeMCM/MainTheorems.lean}
-      machine-checks Theorem~\ref{thm:sharp}(1)--(2) and
-      Corollaries~\ref{cor:ACMband}--\ref{cor:band} without custom axioms.
+      surface Hodge index theorem, or codimension-two reflexive extension on
+      schemes (for the same reason, \texttt{lean/docs/195.md} in \cite{OpenAI}
+      formalized only the candidate ring properties and left small-CM
+      nonexistence outside its Lean scope), \texttt{Statement.lean} packages
+      those classical inputs---including the preliminary integer twist
+      $a\in\Z$ embedding $L'\otimes\cI^a\subset\OO_V^N$---into a single record
+      \texttt{PolarizedConePackage} that imposes no constraint on $I(X,H)$.
+      Over \texttt{PolarizedConePackage}, \texttt{MainTheorems.lean} proves the
+      obstruction $I(X,H)\le 0$ and surface bound $\sigma\le d$ (plus the
+      boundary arithmetic identity for $(\PP^m,\OO(1))$), the rank-$r$
+      boundary equivalences and vanishing of $\epslat$, untwisted pushforward
+      degree, and numerical Bogomolov/Hodge factor defects at $I(X,H)=0$, the
+      ACM existence equivalence and integer remainder bounds $0\le s<rd$ on
+      $0\le -I(X,H)<24/r$, and the Ulrich existence equivalence on
+      $0\le -I(X,H)<12(d-1)/(rd)$ together with the numerical endpoint
+      equalities and integer non-divisibilities for $(\PP^2,\OO(2))$ and
+      $(Q_m,\OO(1))$. Scheme-theoretic existence of those projective models,
+      explicit bundle splitting in Corollary~\ref{cor:ACMband}, and
+      divisor-class numerical equivalence in Theorem~\ref{thm:sharp}(2) are
+      proved in Sections~\ref{sec:lattice}--\ref{sec:examples} and documented
+      in \texttt{DEVIATIONS.md}.
 \end{enumerate}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\toprule
+Paper result & Declaration in \texttt{Solution.lean} & Formal scope \\
+\midrule
+Lemma~\ref{lem:window} (step bound) & \texttt{window\_alignment\_termination} & Unconditional (\texttt{Mathlib}) \\
+Cor.~\ref{cor:band} \& \S\ref{sec:endpoint} (regular seqs.) & \texttt{reynolds\_summand\_regular\_sequence}, \texttt{free\_module\_regular\_sequence} & Unconditional (\texttt{Mathlib}) \\
+Lemma~\ref{lem:lattice}(1)--(3), Rem.~\ref{rem:shortcuts} & \texttt{layer\_packing\_identity}, \texttt{fractional\_part\_lattice\_bound}, \texttt{plane\_euler\_minimum}, \texttt{layer\_and\_smith\_rigidity}, \texttt{remark\_4\_2\_counterexamples} & Unconditional (\texttt{Mathlib}; layer/Smith/Chern) \\
+Lemma~\ref{lem:rrpush}, eqs.~\eqref{eq:variance}--\eqref{eq:master} & \texttt{todd\_and\_pushforward\_rr}, \texttt{master\_defect\_identity} & Unconditional (\texttt{Mathlib}) \\
+Thm.~\ref{thm:sharp}(1)--(2), Cors.~\ref{cor:ACMband}--\ref{cor:band} & \texttt{sharp\_local\_obstruction}, \texttt{boundary\_ulrich\_equivalence}, \texttt{acm\_replacement\_band}, \texttt{ulrich\_replacement\_band\_and\_endpoints} & Over \texttt{PolarizedConePackage} + endpoint arith. \\
+Cor.~\ref{cor:products}, Exs.~\ref{ex:products}--\ref{ex:surfacegap} & \texttt{segre\_products\_and\_uncovered\_cones}, \texttt{kummer\_quadrangle\_surfaces\_and\_gap\_cones} & Unconditional (\texttt{Mathlib}; intersection/Euler arith.) \\
+\bottomrule
+\end{tabular}
+\caption{Correspondence between the results of this paper and the sixteen machine-checked theorems in \texttt{Solution.lean}.}
+\label{tab:lean}
+\end{table}
 
 \begin{flushleft}\small\ttfamily\frenchspacing
 def LayerPackingIdentityProp : Prop :=\\
